@@ -1,5 +1,5 @@
 Welcome to the **WREN Recliner Linear Motor Controller** wiki!
 
-These GitHub Wiki pages are work-in-progress, as they are being migrated from our current [ditronix.net/wiki](https://ditronix.net//wiki) pages.
+These pages have been migrated from the original Wiki pages and hopefully they will assist in the required information.
 
-Dave Williams Jan 2023
+![](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%20V2%20Component%20Overview.jpg)
