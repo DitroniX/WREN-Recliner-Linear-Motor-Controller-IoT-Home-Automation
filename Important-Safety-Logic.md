@@ -12,4 +12,6 @@ inputs and sensing the ENx internal collectors of the Overcurrent and Thermal Pr
 
 SFLAG would benefit on an interrupt, in a working environment. Simply check for a high pulse to trigger an alert event.
 
+SFLAG is presented to GPIO 16 on the ESP12S/ESP8266 
+
 **A basic working example is in the Bring Up Code, which will STOP the Linear Motor upon a SFLAG event and shutdown the ESP8266.  It is important to include this safety in your own code.**
