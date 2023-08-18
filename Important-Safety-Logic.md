@@ -1,8 +1,9 @@
 The WREN 2 Safety logic is an important design feature which is designed to trigger upon:
 
-* Over Current
-* Over Temperature
-* Short Circuit
+- Thermal Shutdown
+- Non-dissipative over-current protection
+- Cross Conduction Protection
+- Under Voltage Lockout
 
 ![](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%202.0%20Safety%20Logic.jpg)
 
