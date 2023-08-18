@@ -1,0 +1,27 @@
+**WREN 12S ME SDK**  has been designed around the following technical spec:
+
+-   Flexible Linear Motor Controller
+-   Ability to Reverse Motor Direction
+-   Wide Input Voltage Range 12V to 30 DC
+    -   Output Motor Voltage replicates Input Voltage
+-   Ai-Thinker ESP12S (ESP8266 Series)
+    -   Embedded Firmware
+    -   Supports Development IDE such as Arduino IDE, Platform IO, Eclipse etc.
+    -   Support for Technologies such as MQTT, CloudMQTT, HiveMQ, IFTTT, Mosquitto, Tasmota, Domoticz, Node-Red etc.
+-   Ports
+    -   UART Flashing Port
+    -   DC Supply Pass-Through
+    -   I2C Expansion Port
+-   L6205 Dual DMOS Full Brider Driver
+    -   Output Peak Current 5.6A DC
+    -   Two x 2.8A DC RMS channels
+    -   Paralleled Operation
+-   Built in Electrical Safety Features
+-   Sensors
+    -   Digital Temperature Sensor (MCP9808)
+    -   DC Supply Voltage Sensor (ADC)
+-   Onboard Buck Boost for Regulated 3V3 (Internal Use)
+-   RGB LED
+-   Buttons (Tactile)
+    -   Reset
+    -   Programming (Flashing Mode)
