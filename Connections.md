@@ -1,3 +1,8 @@
+
+![enter image description here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%202.0%20Isolated%20Inputs%20and%20Outputs.jpg)
+
+![enter image description here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%202.0%20DIN%20Connections.jpg)
+
 **Inputs**  (Inputs isolated from Outputs – except supply (1), which is pass through)
 
 -   1 +24V Din1 Green (+12V to +30V)
@@ -16,6 +21,8 @@
 -   5 1A Din4 Black
 -   6 GND DinS White
 
+![enter image description here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%20UART.PNG)
+
 **UART**
 
 -   1 +3V3
@@ -24,6 +31,7 @@
 -   4 DTR (Used to place in auto flash mode)
 -   5 RTS (Used to place in auto flash mode)
 -   6 GND
+
 
 **Expansion**
 
