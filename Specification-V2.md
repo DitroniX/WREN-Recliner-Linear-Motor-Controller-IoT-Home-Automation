@@ -1,5 +1,13 @@
 **WREN** **v2 specification overview:**
 
+WREN has been designed to easily, and safely, retrofit to industry standard Electric Reclining Chairs.
+
+WREN could also be used for a range of other DC controlled applications.
+
+The principle function of WREN, is to interface to existing electric recliner push buttons (or remote hand controller), and provide both existing electric reclining chair functionality, while also allowing control from IoT Home Automation.
+
+
+
 -   Flexible Linear Motor Controller
 -   Wide Input Voltage Range 9V to 38 DC
     -   Output Motor Voltage replicates Input Voltage
@@ -17,6 +25,12 @@
     -   Two x 5.6A DC RMS channels
     -   Paralleled Operation (increased current to a single motor)
 -   Built in Electrical Safety Features
+	- Thermal Shutdown
+	- Non-dissipative over-current protection
+	- Cross Conduction Protection
+	- Under Voltage Lockout
+	- Integrated Fast Free Wheeling Diodes
+	- Isolated DMOS Power Transistors with CMOS and Bi-Polar circuits
 -   Sensors
     -   Digital Temperature Sensor (MCP9808)
     -   DC Supply Voltage Sensor (ADC)
