@@ -1,7 +1,11 @@
 
 ![enter image description here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%202.0%20Isolated%20Inputs%20and%20Outputs.jpg)
 
+Both input and outputs use the 5PIN DIN Connector, which is standard amongst most recliner manufacturers.
+
 ![enter image description here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%202.0%20DIN%20Connections.jpg)
+
+![](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/DIN%20Plug.jpg)
 
 **Inputs**  (Inputs isolated from Outputs – except supply (1), which is pass through)
 
