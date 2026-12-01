@@ -14,7 +14,7 @@ The [WREN BT Demo](WREN%20BT%20Demo/) pairs an Android 13 or later phone with th
 
 | Android | Windows |
 | :---: | :---: |
-| <img src="WREN%20BT%20Demo/WREN%20Demonstration%20Android.png" alt="Android WREN demo connected to the board" height="300"> | <img src="WREN%20BT%20Demo/WREN%20Demonstration%20Windows.png" alt="Windows WREN demo connected to the board" height="300"> |
+| <img src="WREN%20BT%20Demo/WREN%20Demonstration%20Android.png" alt="Android WREN demo connected to the board" height="600"> | <img src="WREN%20BT%20Demo/WREN%20Demonstration%20Windows.png" alt="Windows WREN demo connected to the board" height="600"> |
 
   The purpose of the test code is to cycle through the various main functions of the board, as shown below, as part of board bring up testing.
 
