@@ -9,13 +9,15 @@ Use the WREN C5 Demonstration app to select a board, operate its two actuators, 
 3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app also shows the Bluetooth address and keeps both visible once connected.
 4. If Android opens a pairing prompt, enter the shared demo code 000000. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
 
-![WREN C5 Demonstration phone preview with motor controls and a latched alert](WREN%20BT%20Demo%20Android/preview.png)
+![Android app connected to a WREN board](WREN%20Demonstration%20Android.png)
 
-*Phone screen preview with example readings and a latched alert. This illustration is a mockup.*
+![Windows app connected to a WREN board](WREN%20Demonstration%20Windows.png)
 
-### Telemetry
+## Install the Android app
 
-The footer shows TMP102 board temperature and supply voltage about every two seconds. Voltage uses the ESPHome GPIO4 scale factor of 44.4444. The app marks unavailable readings. USB power supports Bluetooth and the heartbeat, while motor drive requires roughly 10 to 48 V.
+On Android 13 or later, open the [official WREN Bench APK page](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo%20Android/WREN%20Bench.apk) or scan the QR code, then choose **Download raw file**. Open the downloaded APK and follow Android’s install prompts. If asked, allow installation from the app that opened the file. Then launch **WREN C5 Demonstration**.
+
+![QR code for the WREN Bench APK page on GitHub](WREN%20Android%20APK%20QR.png)
 
 ## Operate and test the demonstration
 
@@ -23,7 +25,7 @@ The footer shows TMP102 board temperature and supply voltage about every two sec
 
 Hold a direction button to move. Up extends and Down retracts. Release or tap Stop Bluetooth movement to stop remote motion. A request expires after 350 ms without renewals, and disconnecting stops remote motion.
 
-Hold to Return Upright retracts Motor 1, then Motor 2, for up to 11 seconds each. Release to stop. The actuators have stops at the end of travel. Confirm the retract directions and final chair position during bench testing.
+Hold to Return Upright retracts both motors together for up to 11 seconds with the matching demo firmware. Release to stop. The actuators have stops at the end of travel. Confirm the retract directions and final chair position during bench testing.
 
 Wired controls take priority over Bluetooth. The app shows each wired button as Pressed, Released or Unknown, including during a lockout. Blue marks a direction held on the phone, green marks a wired press, and Stop briefly flashes red. Board command reports the direction applied by the firmware. Verify chair movement and position visually.
 
@@ -47,10 +49,8 @@ At 115200 baud, the PlatformIO monitor shows all four wired input levels and sca
 
 With the motor loads disconnected and the motor supply present, check wired and Android directions, release, Stop, Bluetooth loss, wired priority, LEDs and fault clearing. Verify retract directions and end stops on the demo chair before using Return Upright with an occupant.
 
-### Install the Android app
+### Telemetry
 
-On Android 13 or later, open the [official WREN Bench APK page](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo%20Android/WREN%20Bench.apk) or scan the QR code, then choose **Download raw file**. Open the downloaded APK and follow Android’s install prompts. If asked, allow installation from the app that opened the file. Then launch **WREN C5 Demonstration**.
+The footer shows TMP102 board temperature and supply voltage about every two seconds. Voltage uses the ESPHome GPIO4 scale factor of 44.4444. The app marks unavailable readings. USB power supports Bluetooth and the heartbeat, while motor drive requires roughly 10 to 48 V.
 
-![QR code for the WREN Bench APK page on GitHub](WREN%20Android%20APK%20QR.png)
-
-[ditronix.net](https://ditronix.net)
+[ditronix.net](https://ditronix.net) · Version 1.2612
