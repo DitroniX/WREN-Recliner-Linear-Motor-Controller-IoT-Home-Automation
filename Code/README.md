@@ -13,7 +13,7 @@ This folder contains Example Source Code.
   PlatformIO code will automatically load required libraries and configure board.   See platformio.ini for information,
 
   Remember!  If ESP32-C3 based:
-  - Set the BOARD to ESP32-C3 DEV MODULE (or similar).
+  - Set the BOARD to ESP32-C5 DEV MODULE (or similar).
   - You may set the BAUD rate to 921600 to speed up flashing.
   - The SDK does NOT need external power to flash and will take Power from the USB 5V.
   
