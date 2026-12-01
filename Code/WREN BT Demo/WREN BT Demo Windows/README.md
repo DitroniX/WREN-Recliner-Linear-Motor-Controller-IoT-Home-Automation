@@ -1,0 +1,51 @@
+# WREN BT Demo for Windows
+
+A Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app's Bluetooth protocol and runs as a separate desktop application.
+
+## Run the app
+
+Use a Windows 10 version 2004 or later or Windows 11 PC with Bluetooth Low Energy. The supplied x64 executable uses the .NET 9 Desktop Runtime. Keep it and the accompanying files together.
+
+1. Open **Release 1.26.12.1/WrenBtDemo.exe** and turn on Bluetooth in Windows.
+2. Select **Search for WREN**, choose the board by its Bluetooth name and address, then select **Connect**. Disconnect an Android phone already using the board.
+3. The PIN field starts with the six-zero demo code. Replace it if your board uses a different PIN. Use Show PIN to check the entry. Windows may separately ask you to approve pairing. The app supplies the entered code when Windows asks it for the PIN.
+4. Check that the board reports status, wired inputs and telemetry before moving either motor.
+
+## Controls and readings
+
+- Hold a direction to extend or retract a motor. Releasing the button, leaving it with the pointer, or switching away from the window ends the request. The firmware also expires a request if renewals stop.
+- **Hold to return upright** asks the board to retract both motors together for up to 11 seconds with matching firmware. Release to stop. Confirm the chair position visually.
+- **Stop Bluetooth movement** cancels movement requested by this Windows session. The wired controller has priority.
+- Blue means a direction is held on the PC. Green identifies a pressed wired control. The separate **Board command** line reports the direction applied by firmware.
+- Hold **Alert** for one second when it offers fault acknowledgement. The firmware decides whether the software latch can clear.
+- The footer shows TMP102 temperature, supply voltage and the Windows app version. Stale telemetry closes the connection and disables movement.
+
+## Build and edit
+
+Install the **.NET 9 SDK**. The Windows SDK reference package is restored from NuGet. Visual Studio can open the project with the **.NET desktop development** workload.
+
+From the Windows project folder:
+
+```powershell
+dotnet build .\WrenBtDemo.csproj -c Release
+dotnet run --project .\WrenBtDemo.csproj
+dotnet publish .\WrenBtDemo.csproj -c Release -r win-x64 --self-contained false
+```
+
+The publish output is under **bin/Release/net9.0-windows10.0.19041.0/win-x64/publish**. Run the executable from that folder or copy the full output folder. Neither PlatformIO nor the Android SDK is needed to build the Windows client.
+
+| File | What it does |
+| --- | --- |
+| [Program.cs](Program.cs) | Starts Windows Forms. |
+| [DemoForm.cs](DemoForm.cs) | Screen layout, board picker, presses, colour feedback and command timing. |
+| [WrenLink.cs](WrenLink.cs) | Bluetooth discovery, pairing, characteristic notifications, command writes and telemetry decoding. |
+| [WrenBtDemo.csproj](WrenBtDemo.csproj) | Windows target and version displayed by the app. |
+| [wren_logo.png](wren_logo.png) | The embedded WREN logo. |
+
+If you change the BLE protocol, make matching changes in the clients and firmware. [WREN firmware protocol and build notes](../WREN%20ESP32-C5%20BLE%20Demo/README.md) · [Microsoft Windows GATT client guide](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client)
+
+## Bench check
+
+Start with motor loads disconnected. Pair, check the readings, and exercise the wired buttons to verify their states. With motor power present, verify the direction outputs and confirm they stop on release, Stop, loss of focus and disconnect. Check a supported fault and its acknowledgement before connecting the motor loads. If Windows holds an old pairing record after a firmware change, remove it from Windows Bluetooth settings and search again.
+
+Dave Williams, DitroniX 2019–2026. [ditronix.net](https://ditronix.net)

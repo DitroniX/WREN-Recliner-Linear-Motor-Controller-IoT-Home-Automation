@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+android {
+    namespace 'net.ditronix.wrenbench'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'net.ditronix.wrenbench'
+        minSdk 33
+        targetSdk 34
+        versionCode 24
+        versionName '1.2612.1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
