@@ -41,10 +41,42 @@
 #include <BLESecurity.h>
 #include <Wire.h>
 #include <esp_mac.h>
+#if defined(CONFIG_NIMBLE_ENABLED)
+#include <host/ble_hs.h>
+#endif
 
 namespace {
+#if defined(CONFIG_NIMBLE_ENABLED)
+ble_gap_event_listener diagnosticListener{};
+
+// Report link and security events without logging addresses or pairing secrets.
+int logBluetoothEvent(ble_gap_event *event, void *) {
+    switch (event->type) {
+    case BLE_GAP_EVENT_CONNECT:
+        Serial.printf("BLE connect status=0x%X\n", event->connect.status);
+        break;
+    case BLE_GAP_EVENT_DISCONNECT:
+        Serial.printf("BLE disconnected reason=0x%X\n", event->disconnect.reason);
+        break;
+    case BLE_GAP_EVENT_ENC_CHANGE: {
+        ble_gap_conn_desc link{};
+        const int result = ble_gap_conn_find(event->enc_change.conn_handle, &link);
+        Serial.printf("BLE security status=0x%X lookup=%d encrypted=%u authenticated=%u bonded=%u\n",
+                      event->enc_change.status, result, link.sec_state.encrypted,
+                      link.sec_state.authenticated, link.sec_state.bonded);
+        break;
+    }
+    case BLE_GAP_EVENT_PASSKEY_ACTION:
+        Serial.println("BLE passkey exchange requested");
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
+#endif
 // Update this version for each firmware release. BLE packet versions are managed separately.
-constexpr char firmwareVersion[] = "1.0.0";
+constexpr char firmwareVersion[] = "1.2612.1";
 // BLE identifies the service and its values by UUID. Keep these IDs in sync with the Android app.
 constexpr char serviceUuid[] = "ca3a5000-830c-47ea-9415-a09d6072f241";
 constexpr char commandUuid[] = "ca3a5001-830c-47ea-9415-a09d6072f241";
@@ -71,7 +103,7 @@ constexpr uint8_t outputRegister = 0x01;
 constexpr uint8_t configurationRegister = 0x03;
 constexpr uint8_t enableBits = 0x09;
 constexpr uint8_t alertBit = 0x80;
-constexpr uint8_t directionBits[] = {0x00, 0x02, 0x04, 0x10, 0x20};
+constexpr uint8_t directionBits[] = {0x00, 0x02, 0x04, 0x10, 0x20, 0x00, 0x24};
 constexpr uint32_t directionPauseMs = 50;
 constexpr uint32_t commandTimeoutMs = 350;
 
@@ -79,7 +111,7 @@ constexpr uint32_t commandTimeoutMs = 350;
 enum Command : uint8_t { Stop, Motor1Up, Motor1Down, Motor2Up, Motor2Down, ReturnUpright = 6 };
 constexpr const char *motorNames[] = {
     "Motor outputs stopped", "Motor 1 Extend", "Motor 1 Retract",
-    "Motor 2 Extend", "Motor 2 Retract"
+    "Motor 2 Extend", "Motor 2 Retract", "Reserved", "Both motors retracting"
 };
 constexpr uint32_t uprightTravelMs = 11000;
 constexpr uint8_t uprightSupported = 0x80;
@@ -226,6 +258,9 @@ void setup() {
                  static_cast<unsigned>(bluetoothMac[5]));
     }
     BLEDevice::init(boardName);
+#if defined(CONFIG_NIMBLE_ENABLED)
+    ble_gap_event_listener_register(&diagnosticListener, logBluetoothEvent, nullptr);
+#endif
     Serial.printf("BLE name: %s\n", boardName);
 #if defined(CONFIG_BLUEDROID_ENABLED)
     BLESecurity::setCapability(ESP_IO_CAP_OUT);
@@ -233,7 +268,16 @@ void setup() {
     BLESecurity::setCapability(BLE_HS_IO_DISPLAY_ONLY);
 #endif
     // Use the shared demo passkey. The command characteristic requires authenticated encryption.
-    BLESecurity::setAuthenticationMode(false, true, true);
+#if defined(CONFIG_NIMBLE_ENABLED)
+    // Let the central start pairing after service discovery. The authenticated write
+    // characteristic still enforces encryption and MITM protection in NimBLE.
+    ble_hs_cfg.sm_bonding = 1;
+    ble_hs_cfg.sm_mitm = 1;
+    ble_hs_cfg.sm_sc = 1;
+#else
+    // Save pairing keys and require authenticated writes on Bluedroid too.
+    BLESecurity::setAuthenticationMode(true, true, true);
+#endif
     const auto passkey = BLESecurity::setPassKey(true, 0);
     Serial.printf("WREN BLE pairing code: %06lu\n", static_cast<unsigned long>(passkey));
     BLEServer *server = BLEDevice::createServer();
@@ -369,22 +413,14 @@ void loop() {
     restartAdvertising = false;
     portEXIT_CRITICAL(&stateLock);
 
-    // Convert the request into two timed retract stages. The board has no actuator position feedback.
+    // Retract both motors together while the remote hold remains active.
+    // The board has no actuator position feedback, so cap each hold by time.
     if (requested == ReturnUpright) {
         if (!returningUpright) {
             returningUpright = true;
             uprightStartedAt = now;
         }
-        const uint32_t elapsed = now - uprightStartedAt;
-        if (elapsed < uprightTravelMs) {
-            requested = Motor1Down;
-        } else if (elapsed < uprightTravelMs + directionPauseMs) {
-            requested = Stop;
-        } else if (elapsed < 2 * uprightTravelMs + directionPauseMs) {
-            requested = Motor2Down;
-        } else {
-            requested = Stop;
-        }
+        if (now - uprightStartedAt >= uprightTravelMs) requested = Stop;
     } else {
         returningUpright = false;
     }
@@ -477,13 +513,3 @@ void loop() {
     firstSample = false;
     delay(5);
 }
-
-
-
-
-
-
-
-
-
-
