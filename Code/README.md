@@ -16,7 +16,7 @@ The [WREN BT Demo](WREN%20BT%20Demo/) pairs an Android 13 or later phone with th
 
   PlatformIO code will automatically load required libraries and configure board.   See platformio.ini for information,
 
-  Remember!  If ESP32-C3 based:
+  Remember!  If ESP32-C5 based:
   - Set the BOARD to ESP32-C5 DEV MODULE (or similar).
   - You may set the BAUD rate to 921600 to speed up flashing.
   - The SDK does NOT need external power to flash and will take Power from the USB 5V.
