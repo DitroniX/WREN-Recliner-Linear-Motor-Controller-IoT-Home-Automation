@@ -26,6 +26,8 @@
  - Built In Industry Standard RS-485 Interface.  This can be also be used for DMX / DMX512 Lighting and Audio Automation COntrol.
 
 
+![WREN C5 BT Demo Integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo.png)
+
 ![WREN Board](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/WREN%20-%20Board.png)
 
 ![WREN Overview](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/WREN%20-%20Overview.png)
