@@ -2,6 +2,8 @@
 
 Use the WREN C5 Demonstration app to select a board, operate its two actuators, and see wired button activity, faults and live readings. The app connects directly over Bluetooth Low Energy on Android 13 or later.
 
+![WREN C5 BT Demo Integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo.png)
+
 ## Set up and connect
 
 1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo/WREN%20ESP32-C5%20BLE%20Demo). Install the [supplied WREN Bench APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo%20Android).
