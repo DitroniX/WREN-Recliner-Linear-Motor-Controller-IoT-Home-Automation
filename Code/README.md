@@ -10,7 +10,7 @@ This folder contains Example Source Code.
 
 ## WREN BT Demo
 
-The [WREN BT Demo](WREN%20BT%20Demo/) pairs an Android 13 or later phone with the WREN ESP32-C5 over Bluetooth. The demo includes PlatformIO firmware and an Android app for controlling both actuators, seeing wired button activity and fault status, and checking board temperature and supply voltage. Start with the [operating guide](WREN%20BT%20Demo/WREN%20BT%20Demo%20Operating%20Guide.md), download the [Android APK](WREN%20BT%20Demo/WREN%20BT%20Demo%20Android/WREN%20Bench.apk), or print the [two-page A4 guide with the download QR code](WREN%20BT%20Demo/WREN%20BT%20Demo%20Operating%20Guide%20with%20Android%20Installation.pdf).
+The [WREN BT Demo](WREN%20BT%20Demo/) pairs an Android 13 or later phone with the WREN ESP32-C5 over Bluetooth. The demo includes PlatformIO firmware and an Android app for controlling both actuators, seeing wired button activity and fault status, and checking board temperature and supply voltage. Start with the [operating guide](WREN%20BT%20Demo/Readme.md), download the [Android APK](WREN%20BT%20Demo/WREN%20BT%20Demo%20Android/WREN%20Bench.apk), or print the [two-page A4 guide with the download QR code](WREN%20BT%20Demo/WREN%20BT%20Demo%20Operating%20Guide%20with%20Android%20Installation.pdf).
 
 | Android | Windows |
 | :---: | :---: |
