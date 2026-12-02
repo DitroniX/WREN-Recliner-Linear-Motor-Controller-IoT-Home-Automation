@@ -23,10 +23,9 @@
 
  - The original WREN design is in operation around the World and is straight forward to install.  This WREN C5 is the new design.
 
- - Built In Industry Standard RS-485 Interface.  This can be also be used for DMX / DMX512 Lighting and Audio Automation COntrol.
+ - Built In Industry Standard RS-485 Interface.  This can be also be used for DMX / DMX512 Lighting and Audio Automation Control.
 
-
-![WREN C5 BT Demo Integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo.png)
+[![WREN C5 BT Integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo)
 
 ![WREN Board](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/WREN%20-%20Board.png)
 
@@ -134,6 +133,7 @@ Original WREN 12S SDK V2
 
 ## Updates
 
+-   26-12-01 - BT Integration full working demo released for Android, Windows.
 -   26-06-18 - ESPHome YAML Dev Code released, together with Arduino and Platform IO examples.
 -   26-06-17 - WREN Board in stock, more in the way.
 -   26-06-06 - Boards in Pre-Production.  Estimated availability end of June.
