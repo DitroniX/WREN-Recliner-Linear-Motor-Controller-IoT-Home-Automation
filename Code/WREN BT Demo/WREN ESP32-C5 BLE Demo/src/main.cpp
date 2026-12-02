@@ -103,7 +103,8 @@ constexpr uint8_t outputRegister = 0x01;
 constexpr uint8_t configurationRegister = 0x03;
 constexpr uint8_t enableBits = 0x09;
 constexpr uint8_t alertBit = 0x80;
-constexpr uint8_t directionBits[] = {0x00, 0x02, 0x04, 0x10, 0x20, 0x00, 0x24};
+// Return Upright uses the same two outputs as the individual Down commands.
+constexpr uint8_t directionBits[] = {0x00, 0x04, 0x02, 0x20, 0x10, 0x00, 0x12};
 constexpr uint32_t directionPauseMs = 50;
 constexpr uint32_t commandTimeoutMs = 350;
 
@@ -348,8 +349,10 @@ void loop() {
     Command wiredCommand = Stop;
     for (size_t index = 0; index < sizeof(wiredPins) / sizeof(wiredPins[0]); ++index) {
         if (digitalRead(wiredPins[index]) == HIGH) {
-            buttonMask |= 1 << index;
-            wiredCommand = static_cast<Command>(index + 1);
+            // Each wired button pair is reversed relative to the logical command order.
+            const int logicalIndex = index ^ 1;
+            buttonMask |= 1 << logicalIndex;
+            wiredCommand = static_cast<Command>(logicalIndex + 1);
         }
     }
     const bool conflictingButtons = (buttonMask & (buttonMask - 1)) != 0;
