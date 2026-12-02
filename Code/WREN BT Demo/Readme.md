@@ -4,7 +4,7 @@ Use the WREN C5 Demonstration app to select a board, operate its two actuators, 
 
 ## Set up and connect
 
-1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo/platformio.ini). Install the [supplied WREN Bench APK](WREN%20BT%20Demo%20Android/WREN%20Bench.apk).
+1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo/WREN%20ESP32-C5%20BLE%20Demo). Install the [supplied WREN Bench APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo%20Android).
 2. For the first bench check, disconnect the motor loads and power the board. Open the app, tap Search for WREN and allow Nearby devices.
 3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app also shows the Bluetooth address and keeps both visible once connected.
 4. If Android opens a pairing prompt, enter the shared demo code 000000. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
