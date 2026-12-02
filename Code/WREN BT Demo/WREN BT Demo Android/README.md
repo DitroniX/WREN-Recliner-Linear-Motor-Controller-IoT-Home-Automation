@@ -35,6 +35,8 @@ Further information, details and examples can be found on our website or github.
 
 A native Android 13+ bench app for the WREN C5 BLE firmware. It uses direct BLE and requires no Home Assistant or network connection at runtime.
 
+![WREN BT Android App](../WREN%20BT%20Android%20App.png)
+
 ## What to edit
 
 | File | Changes to make there |
