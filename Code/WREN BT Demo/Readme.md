@@ -1,15 +1,15 @@
 # WREN BT Demo Operating Guide
 
-Use the WREN C5 Demonstration app to select a board, operate its two actuators, and see wired button activity, faults and live readings. The app connects directly over Bluetooth Low Energy on Android 13 or later.
+Use the WREN C5 Demonstration app to select a board, operate its two actuators, and see wired button activity, faults and live readings. The Android and Windows apps connect directly over Bluetooth Low Energy. The phone app requires Android 13 or later. For Windows setup and installation, see the [Windows app README](WREN%20BT%20Demo%20Windows/README.md).
 
-![WREN C5 BT Demo Integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo.png)
+![WREN C5 BT Demo Integration](WREN%20BT%20Demo.png)
 
 ## Set up and connect
 
-1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo/WREN%20ESP32-C5%20BLE%20Demo). Install the [supplied WREN Bench APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo%20Android).
-2. For the first bench check, disconnect the motor loads and power the board. Open the app, tap Search for WREN and allow Nearby devices.
+1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo). Install the [WREN Bench APK](WREN%20BT%20Demo%20Android/WREN%20Bench.apk). See the [Android project folder](WREN%20BT%20Demo%20Android/) for the source code and build instructions.
+2. For the first bench check, disconnect the motor loads and power the board. Open the app, tap **Search for WREN** and allow **Nearby devices**.
 3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app also shows the Bluetooth address and keeps both visible once connected.
-4. If Android opens a pairing prompt, enter the shared demo code 000000. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
+4. If Android opens a pairing prompt, enter the shared demo code `000000`. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
 
 ![Android app connected to a WREN board](WREN%20Demonstration%20Android.png)
 
@@ -17,7 +17,7 @@ Use the WREN C5 Demonstration app to select a board, operate its two actuators, 
 
 ## Install the Android app
 
-On Android 13 or later, open the [official WREN Bench APK page](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo%20Android/WREN%20Bench.apk) or scan the QR code, then choose **Download raw file**. Open the downloaded APK and follow Android’s install prompts. If asked, allow installation from the app that opened the file. Then launch **WREN C5 Demonstration**.
+On Android 13 or later, open the [official WREN Bench APK page](WREN%20BT%20Demo%20Android/WREN%20Bench.apk) or scan the QR code, then choose **Download raw file**. Open the downloaded APK and follow Android’s install prompts. If asked, allow installation from the app that opened the file. Then launch **WREN C5 Demonstration**.
 
 ![QR code for the WREN Bench APK page on GitHub](WREN%20Android%20APK%20QR.png)
 
@@ -33,11 +33,11 @@ Wired controls take priority over Bluetooth. The app shows each wired button as 
 
 ### Board indicators
 
-**Blue heartbeat. **One short flash per second means the board is advertising. Two mean a Bluetooth client is connected. The Android code prompt shows that pairing is in progress.
+**Blue heartbeat.** One short flash per second means the board is advertising. Two mean a Bluetooth client is connected. The Android code prompt shows that pairing is in progress.
 
-**Yellow ALERT. **Flashes for a latched SFLAG, supply outside its limits, conflicting wired buttons or an expander fault if the expander is reachable.
+**Yellow ALERT.** Flashes for a latched SFLAG, supply outside its limits, conflicting wired buttons or an expander fault if the expander is reachable.
 
-**OUT and SFLAG. **OUT follows the direction-output signal. SFLAG follows the live hardware fault signal and may go out when the drive stops while the software latch remains.
+**OUT and SFLAG.** OUT follows the direction-output signal. SFLAG follows the live hardware fault signal and may go out when the drive stops while the software latch remains.
 
 ### Clear a latched SFLAG event
 
@@ -47,7 +47,7 @@ Use a fresh press to move again. After a physical PROGRAM acknowledgement, tap S
 
 ### Serial monitor and bench check
 
-At 115200 baud, the PlatformIO monitor shows all four wired input levels and scaled supply voltage at startup and on input changes. Bluetooth requests, applied outputs and drive faults have separate messages.
+At 115200 baud, the PlatformIO monitor shows all four logical wired button states and scaled supply voltage at startup and on input changes. Bluetooth requests, applied outputs and drive faults have separate messages.
 
 With the motor loads disconnected and the motor supply present, check wired and Android directions, release, Stop, Bluetooth loss, wired priority, LEDs and fault clearing. Verify retract directions and end stops on the demo chair before using Return Upright with an occupant.
 
