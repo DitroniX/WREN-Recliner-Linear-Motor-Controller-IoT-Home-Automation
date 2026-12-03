@@ -12,6 +12,7 @@
 [**For Latest Project Updates - Click Here**](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/README.md#updates)
 
 <br clear="all">
+<br clear="all">
 
 **WREN**, is a compact, Linear Motor Controller Board which can be easily integrated into IoT Home or Industrial Automation systems, via Dual Band 2.4 GHz, 5 GHz Wi-Fi and RS485/DMX/DMX-512 automation.
 
