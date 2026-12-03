@@ -66,7 +66,18 @@ For multiple vents, use a WREN C5 at each vent. Link the controllers over RS-485
 
 Before installation, check that the actuator voltage and current suit the controller and that its stroke and force suit the vent.
 
-![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation.png?raw=true)
+![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation.png?raw=true)
+
+### Adjust solar-panel tilt
+
+WREN C5 can control a compatible low-voltage DC linear actuator to adjust the angle of a hinged solar-panel frame. A configured Home Assistant and ESPHome setup can provide scheduled tilt adjustments, phone control and voice commands. Multiple controllers can communicate over RS-485 or be coordinated through Home Assistant over 2.4 GHz or 5 GHz Wi-Fi.
+
+The illustration shows two actuators lifting the free edge of one rigid panel frame, with the fixed hinges on the opposite edge. A two-actuator mechanism needs suitable position feedback and coordinated motion to keep the frame aligned. This application requires an appropriate control design and configuration.
+
+Check the actuator voltage, current, stroke and force against the controller and mounting system. The frame, hinges and fixings must suit the panels and expected wind loads, with suitable travel limits and a defined safe position.
+
+![WREN C5 solar-panel tilting concept with two linear actuators lifting a rigid frame about fixed front hinges](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-solar-panel-tilting.png?raw=true)
+
 
 ## Top Level Features
 
