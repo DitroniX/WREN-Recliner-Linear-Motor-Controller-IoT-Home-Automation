@@ -66,7 +66,7 @@ For multiple vents, use a WREN C5 at each vent. Link the controllers over RS-485
 
 Before installation, check that the actuator voltage and current suit the controller and that its stroke and force suit the vent.
 
-![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation.png?raw=true)
+![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation.png?raw=true)
 
 ### Adjust solar-panel tilt
 
