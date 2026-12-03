@@ -62,7 +62,7 @@ Before connecting, confirm the number and types of low-voltage DC motors, verify
 
 For a home or farm greenhouse, WREN C5 can drive a compatible low-voltage DC linear actuator to open and close a roof vent. With a temperature sensor and a configured Home Assistant and ESPHome setup, the vent can open as the greenhouse warms and close when it cools. You can also operate the vent from your phone or through a configured voice assistant.
 
-For multiple vents, use a WREN C5 at each vent. Link the controllers over RS-485 for a wired installation, or connect them over Wi-Fi and coordinate them through Home Assistant.
+For multiple vents, use a WREN C5 at each vent. Link the controllers over RS-485 for a wired installation, or connect them over 2.4 GHz or 5 GHz Wi-Fi and coordinate them through Home Assistant.
 
 Before installation, check that the actuator voltage and current suit the controller and that its stroke and force suit the vent.
 
