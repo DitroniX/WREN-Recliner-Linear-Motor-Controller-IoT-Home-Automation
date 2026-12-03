@@ -1,13 +1,19 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 **Supporting STEM Electronic Internet of Things & Home Automation Technology for Smart Energy Monitoring**
 
-[![DitroniX Wiki Pages](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/GitHub%20WiKi.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki)
-
-[![DitroniX FAQ Pages](https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20WiKi%20FAQ.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ)
-
-[![DitroniX Discussions](https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20Discussions.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
-
-[![ESPHome - Home Assistant Integrations](https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true)](https://github.com/DitroniX/Home-Assistant-Dev)
+<table>
+  <tr>
+    <td valign="middle">
+      <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki"><img src="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/GitHub%20WiKi.png?raw=true" alt="Wiki help and tutorials" width="455"></a></p>
+      <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20WiKi%20FAQ.png?raw=true" alt="Frequently asked questions" width="455"></a></p>
+      <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20Discussions.png?raw=true" alt="Community discussions" width="455"></a></p>
+      <p><a href="https://github.com/DitroniX/Home-Assistant-Dev"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true" alt="Home Assistant and ESPHome integrations" width="455"></a></p>
+    </td>
+    <td valign="middle">
+      <img src="Datasheets%20and%20Information/wren-c5-recliner.png" alt="A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="290">
+    </td>
+  </tr>
+</table>
 
 [**For Latest Project Updates - Click Here**](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/README.md#updates)
 
