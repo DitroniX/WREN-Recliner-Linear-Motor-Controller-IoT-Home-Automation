@@ -50,6 +50,14 @@ For a home cinema, fit one WREN C5 per compatible seat. Link the controllers ove
 
 ![Three home cinema recliners, each with its own WREN C5 controller, linked over RS-485](Datasheets%20and%20Information/wren-c5-home-cinema.png)
 
+### Add smart control to an electric adjustable bed
+
+On a compatible electric adjustable bed, WREN C5 can add control through Home Assistant and ESPHome, including voice control through a configured voice assistant. The original handset continues to work as before.
+
+Before connecting, confirm the number and types of low-voltage DC motors, verify that the control interface uses low-voltage DC only, and check the connector and pinout. The bed may use a 5-pin DIN, an 8-pin DIN, or another connector.
+
+![WREN C5 electric bed control with the original handset, Home Assistant, ESPHome, voice control, and a compatibility checklist](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-electric-bed-compatibility.png?raw=true)
+
 ## Top Level Features
 
 The **WREN** SDK board:
