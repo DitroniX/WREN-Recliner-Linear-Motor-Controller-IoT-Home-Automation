@@ -58,6 +58,14 @@ Before connecting, confirm the number and types of low-voltage DC motors, verify
 
 ![WREN C5 electric bed control with the original handset, Home Assistant, ESPHome, voice control, and a compatibility checklist](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-electric-bed-compatibility.png?raw=true)
 
+### Automate greenhouse roof vents
+
+For a home or farm greenhouse, WREN C5 can drive a compatible low-voltage DC linear actuator to open and close a roof vent. With a temperature sensor and a configured Home Assistant and ESPHome setup, the vent can open as the greenhouse warms and close when it cools. You can also operate the vent from your phone or through a configured voice assistant.
+
+Before installation, check that the actuator voltage and current suit the controller and that its stroke and force suit the vent.
+
+![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation.png?raw=true)
+
 ## Top Level Features
 
 The **WREN** SDK board:
