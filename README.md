@@ -1,16 +1,17 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 **Supporting STEM Electronic Internet of Things & Home Automation Technology for Smart Energy Monitoring**
 
-<img align="right" src="Datasheets%20and%20Information/wren-c5-recliner.png" alt="A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="290">
+## Welcome to WREN
+
+<img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="320">
 <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki"><img src="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/GitHub%20WiKi.png?raw=true" alt="Wiki help and tutorials" width="455"></a></p>
 <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20WiKi%20FAQ.png?raw=true" alt="Frequently asked questions" width="455"></a></p>
 <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20Discussions.png?raw=true" alt="Community discussions" width="455"></a></p>
 <p><a href="https://github.com/DitroniX/Home-Assistant-Dev"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true" alt="Home Assistant and ESPHome integrations" width="455"></a></p>
-<br clear="all">
 
 [**For Latest Project Updates - Click Here**](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/README.md#updates)
 
-## Welcome to WREN
+<br clear="all">
 
 **WREN**, is a compact, Linear Motor Controller Board which can be easily integrated into IoT Home or Industrial Automation systems, via Dual Band 2.4 GHz, 5 GHz Wi-Fi and RS485/DMX/DMX-512 automation.
 
