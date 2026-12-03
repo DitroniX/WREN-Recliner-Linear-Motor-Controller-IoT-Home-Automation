@@ -42,13 +42,13 @@ Example Linear Motors can be [found here](https://github.com/DitroniX/WREN-Recli
 
 WREN C5 plugs in line with a compatible electric recliner. Keep using the original wired controls and add phone or voice control through a Home Assistant and ESPHome setup.
 
-![Before and after: a wired recliner control, with WREN C5 added inline for phone and voice control](Datasheets%20and%20Information/wren-c5-plug-and-play.png)
+![Before and after: a wired recliner control, with WREN C5 added inline for phone and voice control](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-plug-and-play-rounded.svg)
 
 ### Connect a row of home cinema recliners
 
 For a home cinema, fit one WREN C5 per compatible seat. Link the controllers over RS-485 to bring the row into your automation setup while keeping the original controls at each seat.
 
-![Three home cinema recliners, each with its own WREN C5 controller, linked over RS-485](Datasheets%20and%20Information/wren-c5-home-cinema.png)
+![Three home cinema recliners, each with its own WREN C5 controller, linked over RS-485](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-home-cinema-rounded.svg)
 
 ### Add smart control to an electric adjustable bed
 
@@ -56,7 +56,7 @@ On a compatible electric adjustable bed, WREN C5 can add control through Home As
 
 Before connecting, confirm the number and types of low-voltage DC motors, verify that the control interface uses low-voltage DC only, and check the connector and pinout. The bed may use a 5-pin DIN, an 8-pin DIN, or another connector.
 
-![WREN C5 electric bed control with the original handset, Home Assistant, ESPHome, voice control, and a compatibility checklist](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-electric-bed-compatibility.png?raw=true)
+![WREN C5 electric bed control with the original handset, Home Assistant, ESPHome, voice control, and a compatibility checklist](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-electric-bed-compatibility-rounded.svg)
 
 ### Automate greenhouse roof vents
 
@@ -66,7 +66,7 @@ For multiple vents, use a WREN C5 at each vent. Link the controllers over RS-485
 
 Before installation, check that the actuator voltage and current suit the controller and that its stroke and force suit the vent.
 
-![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation.png?raw=true)
+![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation-rounded.svg)
 
 ### Adjust solar-panel tilt
 
@@ -76,7 +76,7 @@ The illustration shows two actuators lifting the free edge of one rigid panel fr
 
 Check the actuator voltage, current, stroke and force against the controller and mounting system. The frame, hinges and fixings must suit the panels and expected wind loads, with suitable travel limits and a defined safe position.
 
-![WREN C5 solar-panel tilting concept with two linear actuators lifting a rigid frame about fixed front hinges](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/wren-c5-solar-panel-tilting.png?raw=true)
+![WREN C5 solar-panel tilting concept with two linear actuators lifting a rigid frame about fixed front hinges](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-solar-panel-tilting-rounded.svg)
 
 
 ## Top Level Features
