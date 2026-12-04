@@ -2,22 +2,28 @@
 
 ## Welcome to WREN C5
 
-Add smart control to a compatible electric recliner and keep using its original buttons or wired handset. **WREN C5** is a compact ESP32-C5 controller with two independent channels for low-voltage DC linear actuators. With Home Assistant and ESPHome configured, you can control the recliner from your phone or through a voice assistant.
+WREN C5 lets you control a compatible electric recliner from your phone. If you use Home Assistant, you can also set up voice control. The buttons or wired handset you already use still work.
 
-Start with a single recliner or link a row of home cinema seats over RS-485. The examples below also show how WREN C5 can be adapted for adjustable beds, greenhouse vents and tilting solar panels.
+- ✅ **One recliner** — Add smart control to your favourite chair.
+- ✅ **Multiple recliners** — Bring several chairs into the same smart home setup.
+- ✅ **Home cinema** — Control a row of seats while keeping the controls at each seat.
+
+The examples below also cover adjustable beds, greenhouse vents and tilting solar panels.
 
 <a href="https://ditronix.net/products/wren-kit-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="300"></a>
 
-**Check your setup:** [FAQ](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ) and [Connector and wiring](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-DIN-Connections).\
-**Start building:** [Setup guides](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki) or [Code examples](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code).
 <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki"><img src="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/GitHub%20WiKi.png?raw=true" alt="Wiki help and tutorials" width="480"></a></p>
 <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20WiKi%20FAQ.png?raw=true" alt="Frequently asked questions" width="480"></a></p>
 <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20Discussions.png?raw=true" alt="Community discussions" width="480"></a></p>
 <p><a href="https://github.com/DitroniX/Home-Assistant-Dev"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true" alt="Home Assistant and ESPHome integrations" width="480"></a></p>
 
+**Start building:** [Setup guides](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki) or [Code examples](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code).
+
 [**For Latest Project Updates - Click Here**](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/README.md#updates)
 
 <br clear="all">
+
+[Bluetooth demo apps](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo) for Android and Windows let you test motor movement and check board readings during setup.
 
 [![WREN C5 BT Integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo)
 
