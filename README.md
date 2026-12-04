@@ -1,6 +1,6 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
-## Welcome to WREN
+## Welcome to WREN C5
 
 Add smart control to a compatible electric recliner and keep using its original buttons or wired handset. **WREN C5** is a compact ESP32-C5 controller with two independent channels for low-voltage DC linear actuators. With Home Assistant and ESPHome configured, you can control the recliner from your phone or through a voice assistant.
 
