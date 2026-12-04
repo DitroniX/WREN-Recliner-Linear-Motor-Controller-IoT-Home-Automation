@@ -73,6 +73,9 @@ Enter the shared demo pairing code 000000 if Android prompts for it. The serial 
 | Board status | ca3a5002-830c-47ea-9415-a09d6072f241 | Read and notify |
 | Telemetry | ca3a5003-830c-47ea-9415-a09d6072f241 | Read and notify every two seconds |
 | Wired inputs | ca3a5004-830c-47ea-9415-a09d6072f241 | Read and notify on change |
+| Firmware version | ca3a5005-830c-47ea-9415-a09d6072f241 | Read the firmware version as ASCII |
+
+The BLE scan response also includes the firmware version after the board name. Apps can use this value if the version characteristic is unavailable.
 
 Wired inputs are reported separately from the applied motor command. Bits 0 through 3 of the input byte represent Motor 1 Up, Motor 1 Down, Motor 2 Up and Motor 2 Down, respectively. Updates are sent when the input mask changes, including during faults. Bit 7 advertises support for command 06.
 

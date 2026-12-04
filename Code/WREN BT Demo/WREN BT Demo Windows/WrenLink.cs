@@ -55,7 +55,7 @@ internal enum BoardFlags : byte
     WiredActive = 16, Conflicting = 32, CanAcknowledge = 64, Simulator = 128
 }
 
-internal sealed record BoardChoice(ulong Address, BluetoothAddressType AddressType, string Name)
+internal sealed record BoardChoice(ulong Address, BluetoothAddressType AddressType, string Name, string? FirmwareVersion)
 {
     internal string AddressText => string.Join(":", Enumerable.Range(0, 6)
         .Select(i => ((Address >> ((5 - i) * 8)) & 0xff).ToString("X2")));
@@ -69,6 +69,8 @@ internal sealed class WrenLink : IDisposable
     internal static readonly Guid StatusId = Id("5002");
     internal static readonly Guid TelemetryId = Id("5003");
     internal static readonly Guid WiredId = Id("5004");
+    private static readonly Guid FirmwareVersionId = Id("5005");
+    internal string? FirmwareVersion { get; private set; }
     private static readonly Guid ControlId = Id("5001");
     private BluetoothLEDevice? device;
     private GattSession? session;
@@ -179,6 +181,29 @@ internal sealed class WrenLink : IDisposable
 
         ConnectionStep = "verifying authenticated command access";
         await WriteAsync(Command.Stop, token);
+
+        // A board that did not send its scan response can still report the version over GATT.
+        // Older firmware omits the characteristic and remains fully usable.
+        var version = chars.FirstOrDefault(c => c.Uuid == FirmwareVersionId);
+        if (choice.FirmwareVersion is null && version is not null)
+        {
+            using var versionTimeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+            versionTimeout.CancelAfter(TimeSpan.FromSeconds(1));
+            try
+            {
+                var result = await version.ReadValueAsync(BluetoothCacheMode.Uncached).AsTask(versionTimeout.Token);
+                if (result.Status == GattCommunicationStatus.Success)
+                {
+                    var value = System.Text.Encoding.ASCII.GetString(Bytes(result.Value));
+                    if (System.Text.RegularExpressions.Regex.IsMatch(value, @"^[0-9]+(?:\.[0-9]+){1,3}\z"))
+                        FirmwareVersion = value;
+                }
+            }
+            catch (Exception exception) when (exception is OperationCanceledException or System.Runtime.InteropServices.COMException)
+            {
+                token.ThrowIfCancellationRequested();
+            }
+        }
     }
 
     internal async Task WriteAsync(Command command, CancellationToken token)

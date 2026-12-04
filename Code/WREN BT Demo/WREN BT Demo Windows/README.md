@@ -6,7 +6,7 @@ A Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the An
 
 Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or Windows 11. The supplied x64 executable uses the .NET 9 Desktop Runtime. Keep the executable and its accompanying files together.
 
-1. Turn on Bluetooth in Windows, then open **WrenBtDemo.exe** from the [release folder](Release%201.26.12.1/).
+1. Turn on Bluetooth in Windows, then open **WrenBtDemo.exe** from the [release folder](Release%201.26.12.2/).
 2. Disconnect any Android phone already using the board. Select **Search for WREN**. The first result is preselected. Check its Bluetooth name and address or choose another board, then select **Connect**.
 3. The PIN field starts with the six-zero demo code. Replace it if your board uses a different PIN. Use **Show PIN** to check the entry. Windows may separately ask you to approve pairing. The app supplies the entered code when Windows asks it for the PIN.
 4. Check that the board reports status, wired inputs and telemetry before moving either motor.
@@ -18,7 +18,7 @@ Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or 
 - **Stop Bluetooth movement** cancels movement requested by this Windows session. The wired controller has priority.
 - A green outline marks an enabled motor button. A solid green button indicates a wired press. Blue marks a direction held in the app or a direction the board reports during Return Upright. The separate **Board command** line reports the direction applied by firmware.
 - Hold **Alert** for one second when it offers fault acknowledgement. The firmware decides whether the software latch can clear.
-- The footer shows TMP102 temperature, supply voltage and the Windows app version. Stale telemetry closes the connection and disables movement.
+- The footer shows TMP102 temperature, supply voltage, the board firmware version and the Windows app version. Older firmware may display “Board version unavailable”. Stale telemetry closes the connection and disables movement.
 
 ## Build and edit
 

@@ -63,6 +63,7 @@ internal sealed class DemoForm : Form
     private readonly Label state = TextFor("Safety status unknown");
     private readonly Label wired = TextFor("Wired inputs unavailable");
     private readonly Label temperature = TextFor("TMP102 temperature: unavailable");
+    private readonly Label boardVersion = TextFor("Board version unavailable");
     private readonly Label voltage = TextFor("Supply voltage: unavailable");
     private BluetoothLEAdvertisementWatcher? watcher;
     private WrenLink? link;
@@ -165,12 +166,14 @@ internal sealed class DemoForm : Form
         content.Controls.Add(actions);
         BindHold(upright, Command.ReturnUpright);
         content.Controls.Add(temperature);
-        var footer = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 2 };
+        var footer = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 3 };
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         footer.Controls.Add(voltage, 0, 0);
+        footer.Controls.Add(boardVersion, 1, 0);
         var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
-        footer.Controls.Add(TextFor($"App v{version}"), 1, 0);
+        footer.Controls.Add(TextFor($"App v{version}"), 2, 0);
         content.Controls.Add(footer);
 
         search.Click += (_, _) => { if (watcher is null) StartSearch(); else StopSearch(); };
@@ -238,6 +241,11 @@ internal sealed class DemoForm : Form
     private void OnAdvertisement(BluetoothLEAdvertisementWatcher sender, BluetoothLEAdvertisementReceivedEventArgs args)
     {
         var name = args.Advertisement.LocalName;
+        // New firmware includes its version in the complete local name in the scan response.
+        var versionedName = System.Text.RegularExpressions.Regex.Match(name,
+            @"^(WREN C5 [0-9A-Fa-f]{6}) v([0-9]+(?:\.[0-9]+){1,3})\z");
+        var advertisedVersion = versionedName.Success ? versionedName.Groups[2].Value : null;
+        if (versionedName.Success) name = versionedName.Groups[1].Value;
         var address = args.BluetoothAddress;
         var addressType = args.BluetoothAddressType;
         var hasService = args.Advertisement.ServiceUuids.Contains(WrenLink.ServiceId);
@@ -250,12 +258,20 @@ internal sealed class DemoForm : Form
                 return;
             if (index >= 0)
             {
-                if (!string.IsNullOrWhiteSpace(name) && boards.Items[index] is BoardChoice previous && previous.Name != name)
-                    boards.Items[index] = new BoardChoice(address, addressType, name);
+                if (boards.Items[index] is BoardChoice previous && !string.IsNullOrWhiteSpace(name))
+                {
+                    var updated = previous with { Name = name, FirmwareVersion = advertisedVersion ?? previous.FirmwareVersion };
+                    if (updated != previous)
+                    {
+                        var selectedIndex = boards.SelectedIndex;
+                        boards.Items[index] = updated;
+                        boards.SelectedIndex = selectedIndex;
+                    }
+                }
                 return;
             }
             boards.Items.Add(new BoardChoice(address, addressType,
-                string.IsNullOrWhiteSpace(name) ? $"WREN C5 {address & 0xffffff:X6}" : name));
+                string.IsNullOrWhiteSpace(name) ? $"WREN C5 {address & 0xffffff:X6}" : name, advertisedVersion));
             if (boards.SelectedIndex < 0) boards.SelectedIndex = 0;
             connection.Text = "Select Connect or choose another WREN board.";
         });
@@ -307,6 +323,8 @@ internal sealed class DemoForm : Form
         {
             await session.OpenAsync(selected, pin.Text, connectTimeout.Token);
             if (link != session) return;
+            var firmware = session.FirmwareVersion ?? selected.FirmwareVersion;
+            boardVersion.Text = firmware is null ? "Board version unavailable" : $"Board v{firmware}";
             ready = true;
             connection.Text = $"Connected to {selected}";
             Render();
@@ -466,6 +484,7 @@ internal sealed class DemoForm : Form
         lastTelemetry = -1;
         temperature.Text = "TMP102 temperature: unavailable";
         voltage.Text = "Supply voltage: unavailable";
+        boardVersion.Text = "Board version unavailable";
         connection.Text = reason;
         Render();
     }

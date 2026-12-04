@@ -31,9 +31,9 @@ Further information, details and examples can be found on our website or github.
 * hackster.io/DitroniX/
 * hackster.io/DitroniX/wren-esp32-c5-recliner-linear-motor-controller-iot-rs485-e2b397
 
-# WREN C5 Demonstration for Android
+# WREN C5 SDK Demo for Android
 
-A native Android 13+ bench app for the WREN C5 BLE firmware. It uses direct BLE and requires no Home Assistant or network connection at runtime.
+A native Android 13+ bench app for the WREN C5 BLE firmware. The GitHub APK uses direct Bluetooth and requires no Google Play services, Home Assistant or network connection at runtime.
 
 ![WREN BT Android App](../WREN%20BT%20Android%20App.png)
 
@@ -48,17 +48,17 @@ A native Android 13+ bench app for the WREN C5 BLE firmware. It uses direct BLE 
 
 ## Build a test APK
 
-1. Open the WREN BT Demo Android directory in Android Studio. In SDK Manager, install **Android SDK Platform 35**. Install **Android SDK Platform-Tools** if you want to deploy using ADB.
-2. Use **JDK 17** for Gradle. The project uses **Android Gradle Plugin 8.7.3** and **Gradle 8.9**. The project has no Gradle wrapper, so select a local Gradle 8.9 distribution if Android Studio asks for one. Sync the project and let it resolve the build dependencies.
-3. Build the debug APK in Android Studio or run this from the project root with Gradle 8.9 on your PATH:
+1. Open the WREN BT Demo Android directory in Android Studio. In SDK Manager, install **Android SDK Platform 36**. Install **Android SDK Platform-Tools** if you want to deploy using ADB.
+2. Use **JDK 17** for Gradle. The project uses **Android Gradle Plugin 8.10.1** and **Gradle 8.11.1**. The project has no Gradle wrapper, so select a local Gradle 8.11.1 distribution if Android Studio asks for one. Sync the project and let it resolve the build dependencies.
+3. Build the debug APK in Android Studio or run this from the project root with Gradle 8.11.1 on your PATH:
 
    ```sh
    gradle :app:assembleDebug
    ```
 
-   The output is **app/build/outputs/apk/debug/app-debug.apk**. Platform 35 is the compile SDK. The phone itself needs **Android 13 or later** because the minimum SDK is 33.
+   The output is **app/build/outputs/apk/debug/app-debug.apk**. Platform 36 is the compile SDK. The phone itself needs **Android 13 or later** because the minimum SDK is 33.
 
-See [Android Gradle Plugin 8.7 compatibility](https://developer.android.com/build/releases/agp-8-7-0-release-notes) and [Android command line builds](https://developer.android.com/build/building-cmdline).
+See [Android Gradle Plugin 8.10 compatibility](https://developer.android.com/build/releases/agp-8-10-0-release-notes) and [Android command line builds](https://developer.android.com/build/building-cmdline).
 
 ## Install and test on the phone
 
@@ -76,7 +76,7 @@ See [Android device deployment](https://developer.android.com/studio/run/device)
 
 ## Update and sign the APK
 
-Increase **versionCode** for each published update and set **versionName** to the version people should see. The app displays the installed versionName at the right of the supply voltage row. Android checks the application ID and signing certificate when replacing an installed app. A debug APK built on another PC usually has a different certificate from the supplied demo APK. Keep the original signing key if you need to update it in place. If you are switching to a different key, uninstall the existing demo first, which clears its app data.
+Increase **versionCode** for each published update and set **versionName** to the version people should see. The app displays the installed versionName in the footer alongside the board firmware version when available. Android checks the application ID and signing certificate when replacing an installed app. A debug APK built on another PC usually has a different certificate from the supplied demo APK. Keep the original signing key if you need to update it in place. If you are switching to a different key, uninstall the existing demo first, which clears its app data.
 
 For a public GitHub release, use Android Studio’s **Generate Signed Bundle / APK** option, choose **APK** and sign the release build with a maintained release key. Back up the keystore privately and reuse the same key for later releases. Keep the keystore and its passwords out of GitHub. Install and test the exact signed APK before attaching it to the release.
 
@@ -86,7 +86,7 @@ See [Android app signing](https://developer.android.com/studio/publish/app-signi
 1. Start with the motor loads disconnected. Power the WREN.
 2. Open WREN C5 Demonstration, tap Search for WREN, and allow Nearby devices. Tap the intended board in the results. Match the short name to the BLE name printed by the board on serial. Each result also shows the Bluetooth address. Enter the shared demo code 000000 if Android prompts for pairing. Older firmware still uses the random code printed at boot.
 3. Check the status display. It reports the live SFLAG input, the firmware's latched trip, motor supply and expander faults, and wired control activity. A disconnected phone shows unknown safety status. The footer updates TMP102 temperature and supply voltage every two seconds with the matching firmware. Unavailable sensor readings are marked explicitly.
-4. Hold a direction button to request movement. Release it or use Stop Bluetooth movement to stop remote motion. A direction button turns blue while held on the phone. Green shows that its corresponding wired button is pressed, even if the board is locked out. The Stop button briefly highlights red when tapped. The board retains priority for wired inputs and expires a remote request if the phone stops renewing it.
+4. Hold a direction button to request movement. Release it or use Stop app movement to stop remote motion. A direction button turns blue while held on the phone. Green shows that its corresponding wired button is pressed, even if the board is locked out. The Stop button briefly highlights red when tapped. The board retains priority for wired inputs and expires a remote request if the phone stops renewing it.
 5. With firmware that supports it, Hold to return upright retracts both motors together for up to 11 seconds with the matching firmware. Release to stop at any time. The board reports the active direction and does not measure chair position.
 6. After a latched trip, the app Alert control flashes. Once SFLAG is low and the board is idle and healthy, hold Alert for one second to clear the software latch. This requires the firmware with BLE acknowledgement support. PROGRAM remains available at the board. Confirm that acknowledging the alert leaves the motors stopped and a fresh press is needed for movement. Test release, loss of Bluetooth, app backgrounding and wired control priority before connecting the motor loads.
 

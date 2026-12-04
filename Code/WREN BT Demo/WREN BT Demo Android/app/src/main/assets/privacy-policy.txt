@@ -1,0 +1,7 @@
+WREN C5 SDK Demo privacy policy
+
+The app uses Android Nearby devices permission to discover and connect to compatible WREN boards over Bluetooth. It displays the board name, Bluetooth address, button and fault status, temperature and supply voltage on the device.
+
+The app does not send this information to DitroniX or to third parties. It has no account, advertising or analytics features. Android manages Bluetooth pairing records in system settings.
+
+For privacy questions, contact DitroniX at https://ditronix.net/contact/.
