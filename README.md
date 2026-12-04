@@ -1,7 +1,13 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
-**Supporting STEM Electronic Internet of Things & Home Automation Technology for Smart Energy Monitoring**
 
 ## Welcome to WREN
+
+Add smart control to a compatible electric recliner and keep using its original buttons or wired handset. **WREN C5** is a compact ESP32-C5 controller with two independent channels for low-voltage DC linear actuators. With Home Assistant and ESPHome configured, you can control the recliner from your phone or through a voice assistant.
+
+Start with a single recliner or link a row of home cinema seats over RS-485. The examples below also show how WREN C5 can be adapted for adjustable beds, greenhouse vents and tilting solar panels.
+
+- **Check your setup:** [Read the FAQ](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ) and [check your connector and wiring](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-DIN-Connections).
+- **Start building:** [Browse the setup guides](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki) or [explore the code examples](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code).
 
 <a href="https://ditronix.net/products/wren-kit-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="320"></a>
 <p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki"><img src="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/GitHub%20WiKi.png?raw=true" alt="Wiki help and tutorials" width="480"></a></p>
@@ -13,18 +19,6 @@
 
 <br clear="all">
 <br clear="all">
-
-**WREN**, is a compact, Linear Motor Controller Board which can be easily integrated into IoT Home or Industrial Automation systems, via Dual Band 2.4 GHz, 5 GHz Wi-Fi and RS485/DMX/DMX-512 automation.
-
- - Home or Industrial Automation, IOT control, could be local, or cloud based, to suite the user needs.
-
- - The on-board powerful ESP32-C5 enables use of Standard Arduino Code, Platform IO, ESPHome etc.
-
- - Full Electronic Control, with Safety Hardware Lockouts (not using Relays).
-
- - The original WREN design is in operation around the World and is straight forward to install.  This WREN C5 is the new design.
-
- - Built In Industry Standard RS-485 Interface.  This can be also be used for DMX / DMX512 Lighting and Audio Automation Control.
 
 [![WREN C5 BT Integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20BT%20Demo/WREN%20BT%20Demo.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo)
 
@@ -152,24 +146,11 @@ Example connections are [shown here](https://github.com/DitroniX/WREN-Recliner-L
 The latest release of **WREN** includes:
 
  - ESP32-C5 (2.4 GHz and 5 GHz Wi-Fi)
- - RS485 Interface (Allowing Groups of Chairs to Communicate)
- - USB Type C UART Interface (Easier Code Development and Firmware Flashing)
+ - RS-485 for linking multiple controllers, with DMX512 support through suitable firmware
+ - USB-C UART for firmware flashing and serial diagnostics
  - Increased on-board Voltage Power Supply to facilitate up to 52V Linear Motors.
 
-## Origins
-
-The original **WREN**, launched back in 2020, was ESP8266 based and is in use around the World.
-
-A national furniture store was also looking at the **WREN** with a view to adding the much needed Home Automation to i's Electric Recliners and Home Cinema Chairs.  This concept faded with the company's administration, back in 2020.
-
-In 2021, the **WREN** 12S was released, which included an upgraded hardware electronic safety lockout and new board layout for fitting into the enclosure.
-
-The **WREN** project was updated to an ESP32 but this stayed in R&D, whilst awaiting the new ESP32-C5, with the much anticipated dual band 2.4 GHz and 5 GHz Wi-Fi.   In addition, RS485 integration would allow multiple **WREN**'s to directly communicate in installations like Home Cinemas, so offering a great user experience.  **Welcome to WREN C5.**
-
-Original WREN 12S SDK V2
-
-![Display-Type-B](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%20V2%20Component%20Overview.jpg?raw=true)
-
+Looking for the original ESP8266 board? See the [WREN 12S project](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller).
 
 ## Updates
 
