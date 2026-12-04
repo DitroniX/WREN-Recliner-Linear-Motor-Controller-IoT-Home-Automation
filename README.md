@@ -33,6 +33,8 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
 
 **WREN** controls Linear Motors, which are typically used to raise/lower, Electric Recliners and Beds, or open/close Window Vents on Greenhouses.
 
+**Mains and battery power.** WREN C5 can control compatible electric recliners powered by a mains adapter or a rechargeable battery pack. In either setup, WREN connects to the low-voltage DC side of the recliner. If the chair has battery backup, it can still recline when unplugged or during a power cut, provided the battery supplies the same DC connection used by WREN. Check the supply voltage, available motor current and connector pinout before fitting.
+
 Example Linear Motors can be [found here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Linear-Motor-Kit)
 
 ### Add smart control to a single recliner
