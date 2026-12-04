@@ -99,16 +99,14 @@ internal sealed class DemoForm : Form
         content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         scroll.Controls.Add(content);
         Controls.Add(scroll);
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("WrenBtDemo.Logo");
-        if (stream is not null)
-        {
-            using var source = Image.FromStream(stream);
-            content.Controls.Add(new PictureBox
-            {
-                Image = new Bitmap(source), Height = 76, Dock = DockStyle.Top,
-                SizeMode = PictureBoxSizeMode.Zoom, AccessibleName = "WREN Linear Motor Controller"
-            });
-        }
+        // Equal side columns keep the original banner centred beside the Demo badge.
+        var branding = new TableLayoutPanel { Dock = DockStyle.Top, Height = 82, ColumnCount = 3 };
+        branding.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76));
+        branding.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        branding.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76));
+        branding.Controls.Add(BrandImage("WrenBtDemo.Logo", "WREN Linear Motor Controller"), 1, 0);
+        branding.Controls.Add(BrandImage("WrenBtDemo.DemoLogo", "Demo WREN C5"), 2, 0);
+        content.Controls.Add(branding);
         var title = TextFor("WREN C5 Demonstration");
         title.Font = new Font("Segoe UI Semibold", 22);
         title.Margin = new Padding(3, 12, 3, 8);
@@ -194,6 +192,21 @@ internal sealed class DemoForm : Form
 
     private static Label TextFor(string text) =>
         new() { Text = text, AutoSize = true, Margin = new Padding(3, 6, 3, 6) };
+
+    private static PictureBox BrandImage(string resourceName, string description)
+    {
+        var picture = new PictureBox
+        {
+            Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom, AccessibleName = description
+        };
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName);
+        if (stream is null) return picture;
+        using var source = Image.FromStream(stream);
+        var bitmap = new Bitmap(source);
+        picture.Image = bitmap;
+        picture.Disposed += (_, _) => bitmap.Dispose();
+        return picture;
+    }
 
     private static Button ButtonFor(string text) => new()
     {
