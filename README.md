@@ -2,9 +2,9 @@
 
 > [!NOTE]
 > **Original WREN 12S (ESP8266)**
-> If your board is marked **WREN 12S**, use the SDK examples, wiring information and documentation in this repository.
+> If your board is marked **WREN 12S**, use the original SDK examples, wiring information and documentation in this repository.
 >
-> For the **WREN C5 (ESP32-C5)**, visit the [WREN C5 project](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation) for its firmware examples, hardware documentation and [setup guides](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki).
+> For the NEW **WREN C5 (ESP32-C5)**, visit the [WREN C5 project](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation) for its firmware examples, hardware documentation and [setup guides](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki).
 
 DitroniX WREN, is an IoT Linear Motor Controller SDK.  It was initially designed to easily, and safely, retrofit (plug and play), to industry standard Electric Reclining Chairs, with continued use of existing push buttons (or remote hand controller), through isolated input and outputs, whilst also allowing simultaneous electrical control from Smart Home Automation.
 
