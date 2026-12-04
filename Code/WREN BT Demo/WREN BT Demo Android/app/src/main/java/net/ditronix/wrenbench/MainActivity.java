@@ -51,15 +51,20 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.BitmapFactory;
 import java.io.IOException;
+import android.net.Uri;
 import android.os.*;
 import android.view.Gravity;
 import android.view.MotionEvent;
+import android.view.WindowInsets;
 
 import android.widget.*;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.List;
 import java.util.Set;
 import java.util.Locale;
@@ -73,6 +78,10 @@ public final class MainActivity extends Activity {
     private static final UUID STATUS = uuid("5002");
     private static final UUID TELEMETRY = uuid("5003");
     private static final UUID WIRED_INPUTS = uuid("5004");
+    private static final UUID FIRMWARE_VERSION = uuid("5005");
+    private static final Pattern ADVERTISED_VERSION = Pattern.compile(
+        "^(WREN C5 [0-9A-F]{6}) v([0-9]{1,5}(?:\\.[0-9]{1,5}){1,3})$");
+    private final Map<String, String> scanVersions = new HashMap<>();
     private static final UUID CCCD = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
     private static final String[] PERMISSIONS = {
         Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT
@@ -89,6 +98,7 @@ public final class MainActivity extends Activity {
     // Update both the screen and the connection state on the main Android thread.
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Button[] motion = new Button[4];
+    private final CheckBox[] reverseMotor = new CheckBox[2];
     private BluetoothLeScanner scanner;
     private ScanCallback scan;
     private LinearLayout boardChoices;
@@ -97,7 +107,7 @@ public final class MainActivity extends Activity {
     private String selectedAddress;
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic control;
-    private TextView connection, status, temperatureReading, supplyReading;
+    private TextView connection, status, temperatureReading, supplyReading, versionReading;
     private BluetoothGattCharacteristic report;
     private final Runnable telemetryTimeout = () -> showTelemetry(null);
     private Button connect, stop, clearFault, returnUpright;
@@ -173,6 +183,9 @@ public final class MainActivity extends Activity {
     // Build a scrollable screen so the controls also fit on smaller phones.
     @Override public void onCreate(Bundle savedState) {
         super.onCreate(savedState);
+        var preferences = getPreferences(MODE_PRIVATE);
+        boolean keepAwake = preferences.getBoolean("keep_screen_awake", true);
+        applyKeepScreenAwake(keepAwake);
         registerReceiver(bondReceiver, new IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED),
             Context.RECEIVER_EXPORTED);
         ScrollView scroll = new ScrollView(this);
@@ -180,34 +193,53 @@ public final class MainActivity extends Activity {
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(16), dp(8), dp(16), dp(12));
         scroll.addView(column);
+        // Keep the controls clear of the system bars on Android 15 and later.
+        if (Build.VERSION.SDK_INT >= 35) {
+            scroll.setOnApplyWindowInsetsListener((view, insets) -> {
+                var safe = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                return insets;
+            });
+        }
         setContentView(scroll);
 
         try (var logoFile = getAssets().open("wren_logo.png")) {
             ImageView logo = new ImageView(this);
             logo.setImageBitmap(BitmapFactory.decodeStream(logoFile));
             logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            logo.setContentDescription("WREN Linear Motor Controller");
+            logo.setContentDescription("Open the WREN project on GitHub");
+            logo.setFocusable(true);
+            logo.setOnClickListener(view -> openWebsite("https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation"));
             column.addView(logo, new LinearLayout.LayoutParams(-1, dp(52)));
         } catch (IOException ignored) {
             // The screen title is visible even if the logo asset is missing.
         }
         TextView title = new TextView(this);
-        title.setText("WREN C5 Demonstration");
+        title.setText("WREN C5 SDK Demo");
         title.setTextSize(23);
         title.setGravity(Gravity.CENTER_HORIZONTAL);
         column.addView(title, new LinearLayout.LayoutParams(-1, -2));
         connection = new TextView(this);
-        connection.setTextSize(15);
+        connection.setTextSize(12);
         connection.setText("Disconnected");
-        column.addView(connection);
+
         connect = new Button(this);
-        setSearchAction("Search for WREN", true);
+        connect.setTextSize(13);
+        connect.setAllCaps(false);
+        setSearchAction("Search", true);
         connect.setOnClickListener(view -> {
             if (gatt != null || pendingReconnect != null) close("Disconnected");
             else if (scan != null) finishSearch();
             else beginConnection();
         });
-        column.addView(connect);
+        // Keep the connection action and the board identity together at the top.
+        LinearLayout connectionRow = new LinearLayout(this);
+        connectionRow.setGravity(Gravity.CENTER_VERTICAL);
+        connectionRow.addView(connect, new LinearLayout.LayoutParams(dp(114), dp(48)));
+        LinearLayout.LayoutParams statusLayout = new LinearLayout.LayoutParams(0, -2, 1);
+        statusLayout.setMarginStart(dp(8));
+        connectionRow.addView(connection, statusLayout);
+        column.addView(connectionRow);
         boardChoices = new LinearLayout(this);
         boardChoices.setOrientation(LinearLayout.VERTICAL);
         column.addView(boardChoices);
@@ -217,13 +249,14 @@ public final class MainActivity extends Activity {
         status.setPadding(0, dp(5), 0, dp(5));
         column.addView(status);
         clearFault = new Button(this);
+        clearFault.setAllCaps(false);
         // Require a continuous one-second hold. Lifting or moving off the control cancels it.
         clearFault.setOnTouchListener((view, event) -> {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     if (canClearFault()) {
                         holdingAlert = true;
-                        clearFault.setText("Keep holding to clear");
+                        updateAlertButton();
                         main.postDelayed(acknowledgeAlert, 1000);
                     }
                     return true;
@@ -261,39 +294,32 @@ public final class MainActivity extends Activity {
             }
         }
         stop = new Button(this);
-        stop.setText("Stop Bluetooth movement");
+        stop.setText("Stop app movement");
+        stop.setContentDescription("Stop app movement. The wired controller remains active.");
         stop.setOnClickListener(view -> {
             stopHighlight = true;
             main.removeCallbacks(endStopHighlight);
             main.postDelayed(endStopHighlight, 250);
             requestStop();
         });
-        stop.setText("Stop Bluetooth");
-        column.addView(stop, new LinearLayout.LayoutParams(-1, dp(48)));
+
+        LinearLayout.LayoutParams stopLayout = new LinearLayout.LayoutParams(-1, dp(48));
+        stopLayout.bottomMargin = dp(6);
+        column.addView(stop, stopLayout);
         returnUpright = new Button(this);
-        returnUpright.setText("Hold to return upright");
+        returnUpright.setText("Hold to return upright or reset");
         returnUpright.setAllCaps(false);
         returnUpright.setTextSize(16);
         bindHold(returnUpright, RETURN_UPRIGHT);
         column.addView(returnUpright, new LinearLayout.LayoutParams(-1, motionButtonHeight));
         temperatureReading = new TextView(this);
-        temperatureReading.setTextSize(16);
-        temperatureReading.setPadding(0, dp(6), 0, 0);
-        column.addView(temperatureReading);
-
-        LinearLayout footer = new LinearLayout(this);
-        footer.setGravity(Gravity.TOP);
-        column.addView(footer);
         supplyReading = new TextView(this);
-        supplyReading.setTextSize(16);
-        footer.addView(supplyReading, new LinearLayout.LayoutParams(0, -2, 1));
-
-        TextView version = new TextView(this);
-        version.setTextSize(16);
-        version.setGravity(Gravity.END);
-        version.setPadding(dp(8), 0, 0, 0);
-        version.setText(appVersionLabel());
-        footer.addView(version, new LinearLayout.LayoutParams(-2, -2));
+        TextView appVersion = new TextView(this);
+        appVersion.setText(appVersionLabel());
+        versionReading = new TextView(this);
+        showFirmwareVersion(null);
+        addFooterRow(column, temperatureReading, appVersion);
+        addFooterRow(column, supplyReading, versionReading);
 
         TextView integration = new TextView(this);
         integration.setText("WREN supports Home Assistant via ESPHome");
@@ -315,6 +341,74 @@ public final class MainActivity extends Activity {
         }
         integrationRow.addView(integration, new LinearLayout.LayoutParams(0, -2, 1));
         column.addView(integrationRow);
+
+        Button privacy = new Button(this);
+        privacy.setText("Privacy policy");
+        privacy.setAllCaps(false);
+        privacy.setTextSize(12);
+        privacy.setOnClickListener(view -> {
+            try (var stream = getAssets().open("privacy-policy.txt")) {
+                new android.app.AlertDialog.Builder(this)
+                    .setTitle("Privacy policy")
+                    .setMessage(new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8))
+                    .setPositiveButton("Close", null)
+                    .show();
+            } catch (IOException ignored) {
+                new android.app.AlertDialog.Builder(this)
+                    .setMessage("Privacy information is available at ditronix.net/contact.")
+                    .setPositiveButton("Close", null)
+                    .show();
+            }
+        });
+        Button website = new Button(this);
+        website.setText("ditronix.net");
+        website.setAllCaps(false);
+        website.setTextSize(12);
+        website.setOnClickListener(view -> openWebsite("https://ditronix.net/"));
+        paintButton(privacy, 0xffe5e8ec, 0xff9aa5b1, 0xff1c1f23);
+        paintButton(website, 0xffe5e8ec, 0xff9aa5b1, 0xff1c1f23);
+        LinearLayout footerLinks = new LinearLayout(this);
+        footerLinks.setGravity(Gravity.CENTER_HORIZONTAL);
+        footerLinks.addView(website, new LinearLayout.LayoutParams(dp(108), dp(40)));
+        LinearLayout.LayoutParams privacyLayout = new LinearLayout.LayoutParams(dp(116), dp(40));
+        privacyLayout.setMarginStart(dp(6));
+        footerLinks.addView(privacy, privacyLayout);
+        column.addView(footerLinks);
+
+        LinearLayout options = new LinearLayout(this);
+        options.setGravity(Gravity.CENTER_VERTICAL);
+        for (int index = 0; index < reverseMotor.length; index++) {
+            int motor = index;
+            CheckBox reverse = new CheckBox(this);
+            reverse.setText(motor == 0 ? "M1 reverse" : "M2 reverse");
+            reverse.setContentDescription("Reverse app controls for motor " + (motor + 1));
+            reverse.setTextSize(12);
+            reverse.setMinHeight(dp(48));
+            reverse.setOnClickListener(view -> {
+                if (canChangeDirectionMapping()) {
+                    preferences.edit().putBoolean(reverseKey(motor), reverse.isChecked()).apply();
+                    updateAlertButton();
+                } else {
+                    reverse.setChecked(selectedAddress != null
+                        && preferences.getBoolean(reverseKey(motor), false));
+                }
+            });
+            reverseMotor[motor] = reverse;
+            options.addView(reverse, new LinearLayout.LayoutParams(0, -2, 1));
+        }
+
+        CheckBox keepScreenAwake = new CheckBox(this);
+        keepScreenAwake.setText("Keep awake");
+        keepScreenAwake.setContentDescription("Keep screen awake");
+        keepScreenAwake.setTextSize(12);
+        keepScreenAwake.setMinHeight(dp(48));
+        keepScreenAwake.setChecked(keepAwake);
+        keepScreenAwake.setOnCheckedChangeListener((view, enabled) -> {
+            preferences.edit().putBoolean("keep_screen_awake", enabled).apply();
+            applyKeepScreenAwake(enabled);
+        });
+        options.addView(keepScreenAwake, new LinearLayout.LayoutParams(0, -2, 1));
+        column.addView(options);
         showTelemetry(null);
         render();
     }
@@ -357,6 +451,46 @@ public final class MainActivity extends Activity {
         } catch (PackageManager.NameNotFoundException e) {
             return "App version unknown";
         }
+    }
+
+    private void applyKeepScreenAwake(boolean enabled) {
+        int flag = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
+        if (enabled) getWindow().addFlags(flag);
+        else getWindow().clearFlags(flag);
+    }
+
+    private void openWebsite(String url) {
+        if (held != STOP) requestStop();
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (android.content.ActivityNotFoundException ignored) {
+            Toast.makeText(this, "No browser is available", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void addFooterRow(LinearLayout column, TextView reading, TextView version) {
+        reading.setTextSize(13);
+        version.setTextSize(13);
+        version.setGravity(Gravity.END);
+        var row = new LinearLayout(this);
+        row.setGravity(Gravity.TOP);
+        row.addView(reading, new LinearLayout.LayoutParams(0, -2, 1));
+        var versionLayout = new LinearLayout.LayoutParams(-2, -2);
+        versionLayout.setMarginStart(dp(8));
+        row.addView(version, versionLayout);
+        column.addView(row);
+    }
+
+    private void paintButton(Button button, int fill, int border, int text) {
+        var face = new android.graphics.drawable.GradientDrawable();
+        face.setCornerRadius(dp(16));
+        face.setColor(fill);
+        face.setStroke(dp(2), border);
+        var ripple = new android.graphics.drawable.RippleDrawable(
+            ColorStateList.valueOf(0x33000000), face, null);
+        button.setBackgroundTintList(null);
+        button.setBackground(new android.graphics.drawable.InsetDrawable(ripple, 0, dp(2), 0, dp(2)));
+        button.setTextColor(text);
     }
 
     private int dp(int value) {
@@ -417,6 +551,7 @@ public final class MainActivity extends Activity {
         }
         boardChoices.removeAllViews();
         discoveredAddresses.clear();
+        scanVersions.clear();
         scan = new ScanCallback() {
             @Override public void onScanResult(int kind, ScanResult result) {
                 main.post(() -> {
@@ -433,7 +568,7 @@ public final class MainActivity extends Activity {
                 });
             }
         };
-        connection.setText("Scanning for WREN");
+        connection.setText("Scanning for WREN C5");
         setSearchAction("Stop search", true);
         try {
             scanner.startScan(List.of(new ScanFilter.Builder()
@@ -461,9 +596,17 @@ public final class MainActivity extends Activity {
     private void addBoard(ScanResult result) {
         BluetoothDevice device = result.getDevice();
         String address = device.getAddress();
-        if (!discoveredAddresses.add(address)) return;
         ScanRecord advertisement = result.getScanRecord();
         String advertisedName = advertisement == null ? null : advertisement.getDeviceName();
+        if (advertisedName != null) {
+            var description = ADVERTISED_VERSION.matcher(advertisedName);
+            if (description.matches()) {
+                scanVersions.put(address, description.group(2));
+                advertisedName = description.group(1);
+            }
+        }
+        // A scan response may arrive after the first packet for this board.
+        if (!discoveredAddresses.add(address)) return;
         String name = advertisedName == null
             ? "WREN C5 " + address.replace(":", "").substring(6)
             : advertisedName;
@@ -474,7 +617,7 @@ public final class MainActivity extends Activity {
         // Make each discovered board look like a selectable control, with feedback on touch.
         android.graphics.drawable.GradientDrawable outline = new android.graphics.drawable.GradientDrawable();
         outline.setColor(Color.rgb(237, 248, 241));
-        outline.setCornerRadius(dp(10));
+        outline.setCornerRadius(dp(16));
         outline.setStroke(dp(2), Color.rgb(0, 110, 69));
         choice.setBackgroundTintList(null);
         choice.setBackground(new android.graphics.drawable.RippleDrawable(
@@ -486,7 +629,7 @@ public final class MainActivity extends Activity {
         choiceLayout.topMargin = dp(6);
         boardChoices.addView(choice, choiceLayout);
         setSearchAction("Stop search", false);
-        connection.setText("Tap a WREN board below to connect");
+        connection.setText("Tap a WREN C5 board below to connect");
     }
 
     // Stop the scan before connecting and keep the selected board identity available for display.
@@ -501,8 +644,12 @@ public final class MainActivity extends Activity {
         boardChoices.removeAllViews();
         selectedName = name;
         selectedAddress = address;
+        for (int index = 0; index < reverseMotor.length; index++) {
+            reverseMotor[index].setChecked(getPreferences(MODE_PRIVATE).getBoolean(reverseKey(index), false));
+        }
+        showFirmwareVersion(scanVersions.get(address));
         connection.setText((reconnecting ? "Reconnecting to " : "Connecting to ") + selectedName);
-        setSearchAction("Cancel connection", false);
+        setSearchAction("Cancel", false);
         try {
             gatt = device.connectGatt(this, false, callbacks, BluetoothDevice.TRANSPORT_LE);
             if (gatt == null) close("Could not connect to WREN");
@@ -514,16 +661,15 @@ public final class MainActivity extends Activity {
 
     private void finishSearch() {
         stopScan();
-        connection.setText(discoveredAddresses.isEmpty() ? "No WREN boards found" : "Tap a WREN board below to connect");
+        connection.setText(discoveredAddresses.isEmpty() ? "No WREN C5 boards found" : "Tap a WREN C5 board below to connect");
         setSearchAction("Search again", discoveredAddresses.isEmpty());
     }
 
     // Green marks the next action until discovered boards are ready to select.
     private void setSearchAction(String label, boolean highlight) {
         connect.setText(label);
-        connect.setBackgroundTintList(ColorStateList.valueOf(highlight
-            ? Color.rgb(0, 110, 69) : Color.rgb(229, 232, 236)));
-        connect.setTextColor(highlight ? Color.WHITE : Color.rgb(28, 31, 35));
+        paintButton(connect, highlight ? 0xff006e45 : 0xffe5e8ec,
+            highlight ? 0xff006e45 : 0xff9aa5b1, highlight ? Color.WHITE : 0xff1c1f23);
     }
 
     private void stopScan() {
@@ -551,6 +697,12 @@ public final class MainActivity extends Activity {
                     connection.setText("Reading WREN services");
                     if (!link.discoverServices()) close("Could not discover WREN services");
                 }
+            });
+        }
+
+        @Override public void onServiceChanged(BluetoothGatt link) {
+            main.post(() -> {
+                if (gatt == link) reconnectOnce("WREN services changed. Search for WREN C5 to reconnect.");
             });
         }
 
@@ -592,7 +744,7 @@ public final class MainActivity extends Activity {
                 }
                 if (WIRED_INPUTS.equals(uuid) && result == BluetoothGatt.GATT_SUCCESS
                     && link.readCharacteristic(characteristic)) return;
-                if (!link.readCharacteristic(report)) close("Could not read WREN status");
+                readFirmwareThenStatus(link, characteristic.getService());
             });
         }
 
@@ -603,6 +755,14 @@ public final class MainActivity extends Activity {
                 if (gatt != link) return;
                 if (WIRED_INPUTS.equals(characteristic.getUuid())) {
                     if (result == BluetoothGatt.GATT_SUCCESS) applyWiredInputs(data);
+                    readFirmwareThenStatus(link, characteristic.getService());
+                    return;
+                }
+                if (FIRMWARE_VERSION.equals(characteristic.getUuid())) {
+                    if (result == BluetoothGatt.GATT_SUCCESS) {
+                        String firmware = new String(data, java.nio.charset.StandardCharsets.UTF_8);
+                        if (firmware.matches("[0-9]{1,5}(\\.[0-9]{1,5}){1,3}")) showFirmwareVersion(firmware);
+                    }
                     if (!link.readCharacteristic(report)) close("Could not read WREN status");
                     return;
                 }
@@ -644,7 +804,8 @@ public final class MainActivity extends Activity {
                     return;
                 }
                 authenticated = true;
-                connection.setText("Connected to " + selectedName + " (" + selectedAddress + ")");
+                connection.setText("Connected · " + selectedAddress);
+                connection.setContentDescription("Connected to " + selectedName + ", " + selectedAddress);
                 setSearchAction("Disconnect", false);
                 if (stopQueued) {
                     stopQueued = false;
@@ -699,6 +860,18 @@ public final class MainActivity extends Activity {
     }
 
     // Decode the little-endian sensor packet. Mark readings unavailable if updates stop arriving.
+    private void readFirmwareThenStatus(BluetoothGatt link, BluetoothGattService service) {
+        // Older firmware has no version characteristic. Continue the normal setup in that case.
+        BluetoothGattCharacteristic firmware = service.getCharacteristic(FIRMWARE_VERSION);
+        if (firmware != null && link.readCharacteristic(firmware)) return;
+        if (!link.readCharacteristic(report)) close("Could not read WREN status");
+    }
+
+    private void showFirmwareVersion(String firmware) {
+        versionReading.setText("Board version " +
+            (firmware == null ? "unavailable" : "v" + firmware));
+    }
+
     private void showTelemetry(byte[] data) {
         main.removeCallbacks(telemetryTimeout);
         String temperature = "Unavailable";
@@ -712,7 +885,7 @@ public final class MainActivity extends Activity {
             }
             main.postDelayed(telemetryTimeout, 6000);
         }
-        temperatureReading.setText("TMP102 temperature: " + temperature);
+        temperatureReading.setText("Board Temp: " + temperature);
         supplyReading.setText("Supply voltage: " + voltage);
     }
 
@@ -737,10 +910,13 @@ public final class MainActivity extends Activity {
     }
 
     private void tintAlert() {
-        int color = !hasAlert() ? Color.rgb(221, 226, 230)
-            : alertBright ? Color.rgb(255, 193, 7) : Color.rgb(237, 219, 158);
-        clearFault.setBackgroundTintList(ColorStateList.valueOf(color));
-        clearFault.setTextColor(Color.rgb(30, 30, 30));
+        if (!hasAlert()) {
+            clearFault.setBackgroundColor(Color.TRANSPARENT);
+            clearFault.setTextColor(0xff535a60);
+            return;
+        }
+        int color = alertBright ? 0xffffc107 : 0xffeddb9e;
+        paintButton(clearFault, color, 0xffa07100, 0xff1e1e1e);
     }
 
     private void cancelAlertHold() {
@@ -755,11 +931,21 @@ public final class MainActivity extends Activity {
             main.removeCallbacks(acknowledgeAlert);
             holdingAlert = false;
         }
-        if (holdingAlert) clearFault.setText("Keep holding to clear");
-        else if (canClear) clearFault.setText("Alert: hold 1 second to clear");
+        boolean latched = flags != UNKNOWN && (flags & 0x02) != 0;
+        if (holdingAlert) clearFault.setText("Safety trip latched\nKeep holding to clear");
+        else if (canClear) clearFault.setText("Safety trip latched\nHold 1 second to clear");
+        else if (latched) clearFault.setText((flags & 0x40) == 0
+            ? "Safety trip latched\nUse PROGRAM at the board" : "Safety trip latched");
         else if (hasAlert()) clearFault.setText("Alert");
         else if (flags == UNKNOWN) clearFault.setText("Alert status unknown");
-        else clearFault.setText("No alert reported");
+        else if (!authenticated) clearFault.setText("Checking board status");
+        else {
+            String normalStatus = "Board status normal";
+            boolean motorOneReversed = reverseMotor[0].isChecked();
+            if (motorOneReversed) normalStatus += "\nM1 reversed";
+            if (reverseMotor[1].isChecked()) normalStatus += motorOneReversed ? " · M2 reversed" : "\nM2 reversed";
+            clearFault.setText(normalStatus);
+        }
         clearFault.setEnabled(canClear);
         if (foreground && hasAlert()) {
             if (!main.hasCallbacks(alertFlash)) {
@@ -791,6 +977,23 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private String reverseKey(int motor) {
+        return "reverse_motor_" + motor + "_" + selectedAddress;
+    }
+
+    private boolean canChangeDirectionMapping() {
+        return selectedAddress != null && canMove() && held == STOP
+            && boardDirection == STOP && pendingWrite == UNKNOWN;
+    }
+
+    private int mappedDirection(int direction) {
+        // Change only the four individual app requests. Stop and Return Upright retain
+        // their firmware meaning, and wired inputs still go directly to the board.
+        if (direction < 1 || direction > 4) return direction;
+        int index = direction - 1;
+        return reverseMotor[index / 2].isChecked() ? (index ^ 1) + 1 : direction;
+    }
+
     // Begin each fresh hold with Stop. This also meets the firmware requirement for a Stop after fault acknowledgement.
     private void writeNeutralBeforeHold() {
         if (pendingWrite == UNKNOWN) write(STOP);
@@ -802,7 +1005,7 @@ public final class MainActivity extends Activity {
     private void sendHeld() {
         main.removeCallbacks(renew);
         if (held == STOP || !canMove()) return;
-        if (pendingWrite == UNKNOWN && !stopQueued) write(held);
+        if (pendingWrite == UNKNOWN && !stopQueued) write(mappedDirection(held));
         if (held != STOP) main.postDelayed(renew, 100);
     }
 
@@ -840,8 +1043,14 @@ public final class MainActivity extends Activity {
     // and any hold before reconnecting. Connection setup only verifies access with Stop.
     private void handleWriteTimeout() {
         android.util.Log.w("WrenDemo", "Bluetooth write timed out for command " + pendingWrite);
-        if (!authenticated || !foreground || reconnectUsed || gatt == null) {
-            close("Bluetooth write timed out. Search for WREN to reconnect.");
+        String message = "Bluetooth write timed out. Search for WREN C5 to reconnect.";
+        if (authenticated) reconnectOnce(message);
+        else close(message);
+    }
+
+    private void reconnectOnce(String failureMessage) {
+        if (!foreground || reconnectUsed || gatt == null) {
+            close(failureMessage);
             return;
         }
         BluetoothDevice device = gatt.getDevice();
@@ -849,7 +1058,7 @@ public final class MainActivity extends Activity {
         String address = selectedAddress;
         reconnectUsed = true;
         close("Reconnecting to " + name);
-        setSearchAction("Cancel reconnect", false);
+        setSearchAction("Cancel", false);
         pendingReconnect = () -> {
             pendingReconnect = null;
             if (foreground) connectBoard(device, name, address, true);
@@ -884,8 +1093,10 @@ public final class MainActivity extends Activity {
         discoveredAddresses.clear();
         selectedName = null;
         selectedAddress = null;
+        for (CheckBox reverse : reverseMotor) reverse.setChecked(false);
         control = null;
         report = null;
+        showFirmwareVersion(null);
         showTelemetry(null);
         held = STOP;
         pendingWrite = UNKNOWN;
@@ -897,8 +1108,9 @@ public final class MainActivity extends Activity {
         uprightSupported = false;
         stopHighlight = false;
         main.removeCallbacks(endStopHighlight);
+        connection.setContentDescription(null);
         connection.setText(message);
-        setSearchAction("Search for WREN", true);
+        setSearchAction("Search", true);
         render();
     }
 
@@ -916,14 +1128,9 @@ public final class MainActivity extends Activity {
             message.append("Safety status unknown");
         } else {
             if ((flags & 0x01) != 0) message.append("SFLAG active\n");
-            if ((flags & 0x02) != 0) {
-                message.append((flags & 0x40) != 0
-                    ? "Safety trip latched\n" : "Safety trip latched. Use PROGRAM at the board.\n");
-            }
             if ((flags & 0x04) != 0) message.append("Motor supply outside limits\n");
             if ((flags & 0x08) != 0) message.append("Expander fault\n");
             if ((flags & 0x20) != 0) message.append("Conflicting wired inputs\n");
-            if ((flags & 0x2f) == 0) message.append('\n'); // Reserve the fault row.
             message.append((flags & 0x80) != 0 ? "Simulator: " : "Board command: ");
             message.append(boardDirection == RETURN_UPRIGHT ? "Both motors down" : DIRECTIONS[boardDirection]);
             if ((flags & 0x10) != 0) message.append(" · Wired");
@@ -935,6 +1142,7 @@ public final class MainActivity extends Activity {
         message.append("  |  Retract: ").append(wiredState(3));
         status.setText(message);
         boolean wiredActive = flags != UNKNOWN && (flags & 0x10) != 0;
+        for (CheckBox reverse : reverseMotor) reverse.setEnabled(canChangeDirectionMapping());
         for (int index = 0; index < motion.length; index++) {
             Button button = motion[index];
             boolean wired = wiredActive && (wiredButtons & (1 << index)) != 0;
@@ -943,26 +1151,24 @@ public final class MainActivity extends Activity {
                 || (held == RETURN_UPRIGHT && (boardDirection == index + 1
                     || (boardDirection == RETURN_UPRIGHT && (index == 1 || index == 3))));
             button.setEnabled(canMove());
-            android.graphics.drawable.GradientDrawable face = new android.graphics.drawable.GradientDrawable();
-            face.setCornerRadius(dp(10));
-            face.setColor(wired ? Color.rgb(0, 110, 69)
-                : appHeld ? Color.rgb(0, 91, 173) : Color.rgb(229, 232, 236));
-            if (button.isEnabled() || wired) face.setStroke(dp(2), Color.rgb(0, 110, 69));
-            button.setBackgroundTintList(null);
-            button.setBackground(face);
-            button.setTextColor(wired || appHeld ? Color.WHITE
-                : canMove() ? Color.rgb(28, 31, 35) : Color.rgb(83, 90, 96));
+            // Use a distinct idle colour for each motor. Active input colours take precedence.
+            boolean motorOne = index < 2;
+            int idleFill = motorOne ? 0xffdcecfb : 0xfffff2c2;
+            int idleBorder = motorOne ? 0xff286783 : 0xffa07818;
+            boolean enabled = button.isEnabled();
+            paintButton(button, wired ? 0xff006e45 : appHeld ? 0xff005bad : enabled ? idleFill : 0xffe5e8ec,
+                wired ? 0xff006e45 : appHeld ? 0xff005bad : enabled ? idleBorder : 0xff9aa5b1,
+                wired || appHeld ? Color.WHITE : enabled ? 0xff1c1f23 : 0xff535a60);
             button.setContentDescription(DIRECTIONS[index + 1] + (wired ? ", wired button pressed" : ""));
         }
         returnUpright.setEnabled(canMove() && uprightSupported);
-        returnUpright.setBackgroundTintList(ColorStateList.valueOf(held == RETURN_UPRIGHT
-            ? Color.rgb(0, 91, 173) : Color.rgb(229, 232, 236)));
-        returnUpright.setTextColor(held == RETURN_UPRIGHT ? Color.WHITE : Color.rgb(83, 90, 96));
+        boolean returning = held == RETURN_UPRIGHT;
+        paintButton(returnUpright, returning ? 0xff005bad : 0xffe5e8ec,
+            returnUpright.isEnabled() ? 0xff006e45 : 0xff9aa5b1,
+            returning ? Color.WHITE : returnUpright.isEnabled() ? 0xff1c1f23 : 0xff535a60);
         stop.setEnabled(authenticated);
-        stop.setBackgroundTintList(new ColorStateList(
-            new int[][] {{android.R.attr.state_pressed}, {}},
-            new int[] {Color.rgb(255, 161, 151), stopHighlight ? Color.rgb(255, 161, 151)
-                : Color.rgb(229, 232, 236)}));
+        paintButton(stop, stopHighlight ? 0xffffa197 : authenticated ? 0xffffeeee : 0xffe5e8ec,
+            authenticated ? 0xffad3932 : 0xff9aa5b1, authenticated ? 0xff892b26 : 0xff535a60);
         updateAlertButton();
     }
 }

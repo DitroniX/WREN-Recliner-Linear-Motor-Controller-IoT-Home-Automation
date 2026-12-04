@@ -76,12 +76,13 @@ int logBluetoothEvent(ble_gap_event *event, void *) {
 }
 #endif
 // Update this version for each firmware release. BLE packet versions are managed separately.
-constexpr char firmwareVersion[] = "1.2612.1";
+constexpr char firmwareVersion[] = "1.2612.2";
 // BLE identifies the service and its values by UUID. Keep these IDs in sync with the Android app.
 constexpr char serviceUuid[] = "ca3a5000-830c-47ea-9415-a09d6072f241";
 constexpr char commandUuid[] = "ca3a5001-830c-47ea-9415-a09d6072f241";
 constexpr char statusUuid[] = "ca3a5002-830c-47ea-9415-a09d6072f241";
 constexpr char wiredInputsUuid[] = "ca3a5004-830c-47ea-9415-a09d6072f241";
+constexpr char firmwareVersionUuid[] = "ca3a5005-830c-47ea-9415-a09d6072f241";
 constexpr char telemetryUuid[] = "ca3a5003-830c-47ea-9415-a09d6072f241";
 // The temperature sensor address and the supply scaling factor match the WREN ESPHome configuration.
 constexpr uint8_t tmp102Address = 0x4a;
@@ -313,9 +314,19 @@ void setup() {
     wiredInputs->setValue(&initialWired, sizeof(initialWired));
     uint8_t initialStatus[] = {1, 0x44, Stop};
     status->setValue(initialStatus, sizeof(initialStatus));
+    // Report the running build version without changing the status packet.
+    auto *version = service->createCharacteristic(firmwareVersionUuid, BLECharacteristic::PROPERTY_READ);
+    version->setValue(firmwareVersion);
     service->start();
     BLEDevice::getAdvertising()->addServiceUUID(serviceUuid);
+    // Send the version in the scan response so a paired phone can read it even
+    // when it is still using an older Bluetooth service table.
+    char scanName[30];
+    snprintf(scanName, sizeof(scanName), "%s v%s", boardName, firmwareVersion);
+    BLEAdvertisementData scanResponse;
+    scanResponse.setName(scanName);
     BLEDevice::getAdvertising()->setScanResponse(true);
+    BLEDevice::getAdvertising()->setScanResponseData(scanResponse);
 
     // Publish the first sampled state before advertising.
     Serial.println("WREN BLE bench controller: wired and BLE motor inputs");
