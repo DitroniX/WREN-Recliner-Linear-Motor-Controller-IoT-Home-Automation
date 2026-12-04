@@ -2,7 +2,7 @@
 
 ## Welcome to WREN C5
 
-WREN C5 lets you control a compatible electric recliner from your phone. If you use Home Assistant, you can also set up voice control. Your existing buttons or wired handset will continue to work exactly as they do now.
+WREN C5 lets you control a compatible electric recliner from your phone, tablet, computer or compatible assistive technology. With Home Assistant, for example, you can also set up voice control. Your existing buttons and any wired handset will continue to work exactly as they do now.
 
 <a href="https://ditronix.net/products/wren-kit-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="310"></a>
 
