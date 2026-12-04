@@ -35,6 +35,18 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
 
 **Mains and battery power.** WREN C5 can control compatible electric recliners powered by a mains adapter or a rechargeable battery pack. In either setup, WREN connects to the low-voltage DC side of the recliner. If the chair has battery backup, it can still recline when unplugged or during a power cut, provided the battery supplies the same DC connection used by WREN. Check the supply voltage, available motor current and connector pinout before fitting.
 
+#### Assistive technology and chair controls
+
+WREN C5 can add another way to adjust a compatible electric recliner if reaching the side buttons or holding the handset is difficult. The existing controls remain available.
+
+- **Original buttons or wired handset.** Use the controls already fitted to the chair.
+- **Phone, tablet or computer.** With Home Assistant and ESPHome configured, a dashboard can present clearly labelled controls for the actions the chair supports, such as raising the footrest or adjusting the backrest. [Home Assistant dashboards](https://www.home-assistant.io/dashboards/)
+- **Voice control.** A configured voice assistant can give hands-free access to chair controls that you choose to make available. [Home Assistant Assist](https://www.home-assistant.io/voice_control/)
+- **Adaptive switches or other input devices.** A compatible switch can operate an accessible dashboard through the accessibility features of a phone, tablet or computer. For example, an iPad can use Switch Control to select an on-screen chair control. [Apple Switch Control](https://support.apple.com/en-in/119835)
+- **Bluetooth.** The WREN demo apps for Android and Windows can test motor movement over Bluetooth with the matching demo firmware. [WREN Bluetooth demo](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo)
+
+Choose controls the person can activate deliberately and make sure they can stop movement easily. Test the chosen controls with the chair in view before relying on them.
+
 ### Add smart control to a single recliner
 
 WREN C5 plugs in line with a compatible electric recliner. Keep using the original wired controls and add phone or voice control through a Home Assistant and ESPHome setup.
