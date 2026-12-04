@@ -75,14 +75,16 @@ The illustration shows two actuators lifting the free edge of one rigid panel fr
 
 Check the actuator voltage, current, stroke and force against the controller and mounting system. The frame, hinges and fixings must suit the panels and expected wind loads, with suitable travel limits and a defined safe position.
 
+Example Linear Motors can be [found here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Linear-Motor-Kit)
+
 ![WREN C5 solar-panel tilting concept with two linear actuators lifting a rigid frame about fixed front hinges](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-solar-panel-tilting-rounded.svg)
 
 
 ## Top Level Features
 
-The **WREN** SDK board:
+The **WREN C5 SDK board**:
 
- - Is designed to easily, and safely, retrofit (plug and play), to industry standard Electric Reclining Chairs.
+ - Is designed to fit inline with compatible DC-powered electric reclining chairs.
  - Allows continued use of any existing push buttons, or remote hand controller, through isolated input and outputs.
  - Enables simultaneous electrical control from Smart Home Automation.
  - Includes electronic [Hardware Safety Lockout](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Bench-Safety-Circuit-Testing) and Shutdown.
@@ -93,9 +95,9 @@ The **WREN** SDK board:
  
 ### Dual Control
 
-**WREN** provides two independent Linear Motor fully electronic controllers, all on one board and via one cable.
+WREN C5 can control two DC linear motors independently. In a two-motor recliner, this lets you move the backrest and footrest separately. In a single-motor chair, use one channel. The existing side buttons or wired handset continue to work.
 
-Depending on how many linear motors are fitted to the Electric Reclining Chair, the dual control option is able to facilitate both options.
+With the appropriate firmware, you can also control the motors over Bluetooth from an Android phone or Windows computer using the [WREN Bluetooth demo apps](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20BT%20Demo). For smart home control, WREN C5 can integrate with [Home Assistant through ESPHome](https://github.com/DitroniX/Home-Assistant-Dev).
 
 ## Typical Uses
 
