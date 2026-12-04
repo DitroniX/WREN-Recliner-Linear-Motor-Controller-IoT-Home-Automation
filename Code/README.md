@@ -30,7 +30,7 @@ The [WREN BT Demo](WREN%20BT%20Demo/) pairs an Android 13 or later phone with th
 
 ## **Further Information**
 
-Additional information, and other technical details on this project, maybe found in the related repository pages.
+Additional information, and other technical details on this project, may be found in the related repository pages.
 
 **Repository Folders**
 

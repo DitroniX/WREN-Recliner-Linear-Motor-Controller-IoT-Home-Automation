@@ -109,7 +109,7 @@ The standard Electric Reclining Chairs, have a Single Linear Motor, which allows
 
 More advanced Electric Reclining Chairs, have Dual Linear Motors, often called 'Lift and Recline'.  These are typically used to aid mobility.
 
-This additional Linear Motor maybe used to;
+This additional Linear Motor may be used to;
 
  - Tilt Forward, to aid mobility to get out of the chair
  - Back Rests or Foot Rests to move independently.
@@ -163,10 +163,10 @@ Looking for the original ESP8266 board? See the [WREN 12S project](https://githu
 
 -   26-12-01 - BT Integration full working demo released for Android, Windows.
 -   26-06-18 - ESPHome YAML Dev Code released, together with Arduino and Platform IO examples.
--   26-06-17 - WREN Board in stock, more in the way.
+-   26-06-17 - WREN Board in stock, more on the way.
 -   26-06-06 - Boards in Pre-Production.  Estimated availability end of June.
 -   26-05-30 - Slight delay in finalising the proto testing due to other projects in line.  Now expected early June.  Production End June.
--   26-May - WREN C5 Proto board now in full test, in preperation for production end of month.
+-   26-May - WREN C5 Proto board now in full test, in preparation for production end of month.
 -   26-Apr - WREN C5 Prototyping and Testing
 -   26-Mar - WREN C5 Research & Development, Design
 -   21-Sep - WREN 12S V2.03 Released
@@ -182,7 +182,7 @@ Looking for the original ESP8266 board? See the [WREN 12S project](https://githu
 
 ## **Further Information**
 
-Additional information, and other technical details on this project, maybe found in the related repository pages.
+Additional information, and other technical details on this project, may be found in the related repository pages.
 
 **Repository Folders**
 
