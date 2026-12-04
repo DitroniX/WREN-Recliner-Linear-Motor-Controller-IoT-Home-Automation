@@ -1,6 +1,6 @@
 # WREN BT Demo Operating Guide
 
-Use the WREN C5 Demonstration app to select a board, operate its two actuators, and see wired button activity, faults and live readings. The Android and Windows apps connect directly over Bluetooth Low Energy. The phone app requires Android 13 or later. For Windows setup and installation, see the [Windows app README](WREN%20BT%20Demo%20Windows/README.md).
+Use the WREN C5 SDK Demo app to select a board, operate its two actuators, and see wired button activity, faults and live readings. The Android and Windows apps connect directly over Bluetooth Low Energy. The phone app requires Android 13 or later. For Windows setup and installation, see the [Windows app README](WREN%20BT%20Demo%20Windows/README.md).
 
 ![WREN C5 BT Demo Integration](WREN%20BT%20Demo.png)
 
@@ -8,7 +8,7 @@ Use the WREN C5 Demonstration app to select a board, operate its two actuators, 
 
 1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo). Install the [WREN Bench APK](WREN%20BT%20Demo%20Android/WREN%20Bench.apk). See the [Android project folder](WREN%20BT%20Demo%20Android/) for the source code and build instructions.
 2. For the first bench check, disconnect the motor loads and power the board. Open the app, tap **Search for WREN** and allow **Nearby devices**.
-3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app also shows the Bluetooth address and keeps both visible once connected.
+3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app shows the board's Bluetooth address once connected.
 4. If Android opens a pairing prompt, enter the shared demo code `000000`. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
 
 ![Android app connected to a WREN board](WREN%20Demonstration%20Android.png)
@@ -17,7 +17,7 @@ Use the WREN C5 Demonstration app to select a board, operate its two actuators, 
 
 ## Install the Android app
 
-On Android 13 or later, open the [official WREN Bench APK page](WREN%20BT%20Demo%20Android/WREN%20Bench.apk) or scan the QR code, then choose **Download raw file**. Open the downloaded APK and follow Android’s install prompts. If asked, allow installation from the app that opened the file. Then launch **WREN C5 Demonstration**.
+On Android 13 or later, open the [official WREN Bench APK page](WREN%20BT%20Demo%20Android/WREN%20Bench.apk) or scan the QR code, then choose **Download raw file**. Open the downloaded APK and follow Android’s install prompts. If asked, allow installation from the app that opened the file. Then launch **WREN C5 SDK Demo**.
 
 ![QR code for the WREN Bench APK page on GitHub](WREN%20Android%20APK%20QR.png)
 
@@ -25,9 +25,9 @@ On Android 13 or later, open the [official WREN Bench APK page](WREN%20BT%20Demo
 
 ### Phone and wired controls
 
-Hold a direction button to move. Up extends and Down retracts. Release or tap Stop Bluetooth movement to stop remote motion. A request expires after 350 ms without renewals, and disconnecting stops remote motion.
+Hold a direction button to move. Up extends and Down retracts. Release or tap Stop App Movement to stop remote motion. A request expires after 350 ms without renewals, and disconnecting stops remote motion.
 
-Hold to Return Upright retracts both motors together for up to 11 seconds with the matching demo firmware. Release to stop. The actuators have stops at the end of travel. Confirm the retract directions and final chair position during bench testing.
+Hold to return upright or reset retracts both motors together for up to 11 seconds with the matching demo firmware. Release to stop. The actuators have stops at the end of travel. Confirm the retract directions and final chair position during bench testing.
 
 Wired controls take priority over Bluetooth. The app shows each wired button as Pressed, Released or Unknown, including during a lockout. Blue marks a direction held on the phone, green marks a wired press, and Stop briefly flashes red. Board command reports the direction applied by the firmware. Verify chair movement and position visually.
 
@@ -53,6 +53,6 @@ With the motor loads disconnected and the motor supply present, check wired and 
 
 ### Telemetry
 
-The footer shows TMP102 board temperature and supply voltage about every two seconds. Voltage uses the ESPHome GPIO4 scale factor of 44.4444. The app marks unavailable readings. USB power supports Bluetooth and the heartbeat, while motor drive requires roughly 10 to 48 V.
+The footer shows board temperature and supply voltage. Both apps also show their app version and, with compatible firmware, the board firmware version. Voltage uses the ESPHome GPIO4 scale factor of 44.4444. The app marks unavailable readings. USB power supports Bluetooth and the heartbeat, while motor drive requires roughly 10 to 48 V.
 
 [ditronix.net](https://ditronix.net) · Version 1.2612
