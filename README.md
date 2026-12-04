@@ -14,7 +14,7 @@ DitroniX WREN, is an IoT Linear Motor Controller SDK.  It was initially designed
 
 DitroniX launched the original ESP8266-based WREN in 2020 to add home automation to electric recliners while retaining their existing controls. A national furniture retailer also explored using it for electric recliners and home cinema seats. That project ended when the retailer went into administration in 2020.
 
-The WREN 12S followed in 2021 with an upgraded electronic safety lockout and a revised board layout to fit the enclosure. Development later moved to the ESP32-C5, adding dual-band Wi-Fi and RS-485 for linking controllers in installations such as home cinemas.
+The WREN 12S followed in 2021 with an upgraded electronic safety lockout and a revised board layout to fit the enclosure. Development later moved to the [ESP32-C5](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation), adding dual-band Wi-Fi and RS-485 for linking controllers in installations such as home cinemas.
 
 ## WREN 12S SDK examples
 
