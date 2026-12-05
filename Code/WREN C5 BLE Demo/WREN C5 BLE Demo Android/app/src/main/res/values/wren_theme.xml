@@ -1,0 +1,9 @@
+<resources>
+    <style name="WrenDarkTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorBackground">#292136</item>
+        <item name="android:colorBackgroundFloating">#372A48</item>
+        <item name="android:windowBackground">#292136</item>
+        <item name="android:statusBarColor">#201A2B</item>
+        <item name="android:navigationBarColor">#201A2B</item>
+    </style>
+</resources>
