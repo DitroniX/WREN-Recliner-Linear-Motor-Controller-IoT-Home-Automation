@@ -10,7 +10,7 @@ This folder contains Example Source Code.
 
 ## WREN C5 BLE Demo
 
-The [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) pairs an Android 13 or later phone with the WREN ESP32-C5 over Bluetooth. The demo includes PlatformIO firmware and an Android app for controlling both actuators, seeing wired button activity and fault status, and checking board temperature and supply voltage. Start with the [operating guide](WREN%20C5%20BLE%20Demo/Readme.md), download the [Google Play closed test](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo), or print the [two-page A4 guide with the download QR code](WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf).
+The [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) pairs an Android 13 or later phone with the WREN ESP32-C5 over Bluetooth. The demo includes PlatformIO firmware and an Android app for controlling both actuators, seeing wired button activity and fault status, and checking board temperature and supply voltage. Start with the [operating guide](WREN%20C5%20BLE%20Demo/Readme.md), download the [interim Android APK (1.2612.2)](WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20Bench%20Legacy.apk), or print the [two-page A4 guide with the download QR code](WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf).
 
 | Android | Windows |
 | :---: | :---: |

@@ -6,7 +6,7 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 
 ## Set up and connect
 
-1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo). Install the [Google Play closed test](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo). See the [Android project folder](WREN%20C5%20BLE%20Demo%20Android/) for the source code and build instructions.
+1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo). Install the [interim GitHub APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20Bench%20Legacy.apk). See the [Android project folder](WREN%20C5%20BLE%20Demo%20Android/) for the source code and build instructions.
 2. For the first bench check, disconnect the motor loads and power the board. Open the app, tap **Search for WREN** and allow **Nearby devices**.
 3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app shows the board's Bluetooth address once connected.
 4. If Android opens a pairing prompt, enter the shared demo code `000000`. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
@@ -17,9 +17,9 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 
 ## Install the Android app
 
-On Android 13 or later, open the [Google Play closed test](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo) or scan the QR code. Sign in using an approved tester account, opt in, and install the app from Google Play.
+On Android 13 or later, open the [interim GitHub APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20Bench%20Legacy.apk) or scan the QR code, then choose **Download raw file**. This APK is version 1.2612.2 and appears as **WREN C5 SDK Demo**. It predates **Hold to Open**.
 
-![QR code for the WREN C5 BLE Demo closed test](WREN%20Android%20Closed%20Test%20QR.png)
+![QR code for the interim GitHub APK](WREN%20Android%20APK%20QR.png)
 
 ## Operate and test the demonstration
 
