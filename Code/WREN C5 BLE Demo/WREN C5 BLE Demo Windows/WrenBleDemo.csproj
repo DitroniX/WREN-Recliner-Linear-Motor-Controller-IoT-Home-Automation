@@ -6,7 +6,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.2612.6</Version>
+    <Version>1.2612.7</Version>
     <ApplicationIcon>wren_demo.ico</ApplicationIcon>
     <AssemblyName>WrenBleDemo</AssemblyName>
   </PropertyGroup>
