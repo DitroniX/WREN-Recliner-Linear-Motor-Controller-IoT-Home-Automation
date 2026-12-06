@@ -49,7 +49,8 @@ internal sealed class DemoForm : Form
         "Motor 2 extend", "Motor 2 retract", "Reserved", "Both motors retracting", "Both motors extending"];
     private const string Website = "https://ditronix.net/";
     private const string Project = "https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation";
-    private const string AndroidDownload = Project + "/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk";
+    private const string AndroidCode = Project + "/tree/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android";
+    private const int MotionButtonHeight = 46;
     private static string Copyright => $"Copyright 2019 - {DateTime.Now.Year} DitroniX";
     private static Color Rgb(int value) => Color.FromArgb(unchecked((int)0xff000000) | value);
     private static readonly Color Ink = Rgb(0x1c1f23);
@@ -106,38 +107,44 @@ internal sealed class DemoForm : Form
     {
         Text = "WREN C5 BLE Demo";
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(700, 790);
-        MinimumSize = new Size(500, 565);
+        ClientSize = new Size(700, 740);
+        MinimumSize = new Size(620, 750);
         AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Segoe UI", 10F);
         ForeColor = Ink;
         BackColor = Color.FromArgb(248, 250, 252);
 
-        // Build an ordinary scrolling Windows form. Its controls remain usable at larger text sizes.
-        var scroll = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(22, 16, 22, 16) };
+        Padding = new Padding(22, 12, 22, 12);
         var content = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 1 };
         content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        scroll.Controls.Add(content);
-        Controls.Add(scroll);
+        Controls.Add(content);
         // Equal side columns keep the original banner centred beside the Demo badge.
-        var branding = new TableLayoutPanel { Dock = DockStyle.Top, Height = 82, ColumnCount = 3 };
+        var branding = new TableLayoutPanel { Dock = DockStyle.Top, Height = 66, ColumnCount = 3 };
         branding.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76));
         branding.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         branding.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76));
         branding.Controls.Add(BrandImage("WrenBtDemo.Logo", "WREN Linear Motor Controller"), 1, 0);
-        branding.Controls.Add(dark, 2, 0);
+        var badge = BrandImage("WrenBtDemo.DemoLogo", "Demo WREN C5");
+        branding.Controls.Add(badge, 2, 0);
+        dark.Anchor = AnchorStyles.None;
+        branding.Controls.Add(dark, 0, 0);
         content.Controls.Add(branding);
         var title = TextFor("WREN C5 BLE Demo");
         title.Anchor = AnchorStyles.None;
         title.Font = new Font("Segoe UI Semibold", 22);
-        title.Margin = new Padding(3, 12, 3, 8);
+        title.Margin = new Padding(3, 5, 3, 5);
         content.Controls.Add(title);
+        connection.MinimumSize = new Size(0, Font.Height * 2);
         content.Controls.Add(connection);
 
         var devices = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 3 };
         devices.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         devices.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         devices.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        boards.Dock = DockStyle.None;
+        boards.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        boards.Margin = search.Margin;
+        search.Anchor = connect.Anchor = AnchorStyles.None;
         boards.AccessibleName = "Nearby WREN boards";
         boards.DrawMode = DrawMode.OwnerDrawFixed;
         boards.DrawItem += (_, args) =>
@@ -163,8 +170,14 @@ internal sealed class DemoForm : Form
         showPin.CheckedChanged += (_, _) => pin.UseSystemPasswordChar = !showPin.Checked;
         pairing.Controls.Add(showPin);
         content.Controls.Add(pairing);
-        content.Controls.Add(state);
-        content.Controls.Add(wired);
+        state.MinimumSize = new Size(0, Font.Height * 2);
+        wired.MinimumSize = new Size(0, Font.Height * 3);
+        var boardStatus = TwoColumns();
+        boardStatus.Controls.Add(state, 0, 0);
+        boardStatus.Controls.Add(wired, 1, 0);
+        content.Controls.Add(boardStatus);
+        alert.Dock = DockStyle.Top;
+        alert.MinimumSize = new Size(0, 42);
         content.Controls.Add(alert);
         BindHold(alert, Command.ClearFault);
 
@@ -181,7 +194,7 @@ internal sealed class DemoForm : Form
         {
             var command = (Command)(index + 1);
             var button = ButtonFor($"MOTOR {index / 2 + 1} {(index % 2 == 0 ? "UP" : "DOWN")}");
-            button.MinimumSize = new Size(0, 56);
+            button.MinimumSize = new Size(0, MotionButtonHeight);
             button.Dock = DockStyle.Top;
             movement[index] = button;
             grid.Controls.Add(button, index / 2, index % 2);
@@ -194,21 +207,23 @@ internal sealed class DemoForm : Form
         actions.Controls.Add(upright, 0, 0);
         actions.Controls.Add(open, 1, 0);
         upright.Dock = open.Dock = DockStyle.Top;
+        upright.MinimumSize = open.MinimumSize = new Size(0, MotionButtonHeight);
         content.Controls.Add(actions);
         BindHold(upright, Command.ReturnUpright);
         BindHold(open, Command.ExtendBoth);
 
         var links = TwoColumns();
-        links.Margin = new Padding(0, 14, 0, 6);
+        links.Margin = new Padding(0, 5, 0, 3);
         links.Controls.Add(LinkButton("ditronix.net", Website), 0, 0);
         links.Controls.Add(LinkButton("GitHub", Project), 1, 0);
         links.Controls.Add(LinkButton("Privacy policy", Website + "policies/privacy-policy"), 0, 1);
         var about = ButtonFor("About");
         about.Dock = DockStyle.Top;
+        PaintButton(about, Idle);
         about.Click += (_, _) => ShowAbout();
         links.Controls.Add(about, 1, 1);
         content.Controls.Add(links);
-        AddAndroidDownload(content);
+        content.Controls.Add(LinkButton("Android app on GitHub", AndroidCode, Mint, Green));
 
         var footer = TwoColumns();
         footer.Controls.Add(voltage, 0, 0);
@@ -221,6 +236,24 @@ internal sealed class DemoForm : Form
         dark.CheckedChanged += (_, _) => { CancelHold(false); ApplyTheme(); };
         ApplyTheme();
         ApplyKeepAwake();
+        void FitContent()
+        {
+            int requiredHeight = content.Height + Padding.Vertical;
+            int minimumHeight = requiredHeight + Height - ClientSize.Height;
+            if (MinimumSize.Height != minimumHeight)
+                MinimumSize = new Size(MinimumSize.Width, minimumHeight);
+            if (ClientSize.Height < requiredHeight)
+                ClientSize = new Size(ClientSize.Width, requiredHeight);
+        }
+
+        Shown += (_, _) => FitContent();
+        content.SizeChanged += (_, _) =>
+        {
+            connection.MaximumSize = new Size(Math.Max(1, content.ClientSize.Width - connection.Margin.Horizontal), 0);
+            foreach (var label in new[] { state, wired })
+                label.MaximumSize = new Size(Math.Max(1, content.ClientSize.Width / 2 - label.Margin.Horizontal), 0);
+            if (Visible) FitContent();
+        };
 
         search.Click += (_, _) => { if (watcher is null) StartSearch(); else StopSearch(); };
         connect.Click += async (_, _) => { if (link is not null) Drop("Disconnected"); else await ConnectAsync(); };
@@ -241,7 +274,7 @@ internal sealed class DemoForm : Form
     }
 
     private static Label TextFor(string text) =>
-        new() { Text = text, AutoSize = true, Margin = new Padding(3, 6, 3, 6) };
+        new() { Text = text, AutoSize = true, Margin = new Padding(3, 3, 3, 3) };
 
     private static PictureBox BrandImage(string resourceName, string description)
     {
@@ -260,7 +293,7 @@ internal sealed class DemoForm : Form
 
     private static Button ButtonFor(string text) => new RoundedButton()
     {
-        Text = text, AutoSize = true, MinimumSize = new Size(0, 36), FlatStyle = FlatStyle.Flat,
+        Text = text, AutoSize = true, MinimumSize = new Size(0, 34), FlatStyle = FlatStyle.Flat,
         Margin = new Padding(3, 3, 3, 4), Padding = new Padding(7, 0, 7, 0)
     };
 
@@ -292,19 +325,23 @@ internal sealed class DemoForm : Form
         BackColor = Rgb(dark.Checked ? 0x292136 : 0xf7f7f7);
         ForeColor = Rgb(dark.Checked ? 0xc4c0cb : 0x535a60);
         Render();
+        Invalidate(true);
     }
 
-    private static void AddAndroidDownload(TableLayoutPanel content)
+    private static void AddAndroidCode(TableLayoutPanel content)
     {
         var qrRow = TwoColumns();
-        var qr = BrandImage("WrenBtDemo.AndroidQr", "Download the Android app from GitHub");
+        var qr = BrandImage("WrenBtDemo.AndroidQr", "Open the Android source and downloads on GitHub");
         qr.Dock = DockStyle.None;
         qr.Anchor = AnchorStyles.None;
-        qr.Size = new Size(104, 104);
+        qr.Size = new Size(112, 112);
         qr.Cursor = Cursors.Hand;
-        qr.Click += (_, _) => OpenPage(AndroidDownload);
+        qr.Click += (_, _) => OpenPage(AndroidCode);
         qrRow.Controls.Add(qr, 0, 0);
-        qrRow.Controls.Add(LinkButton("Android app on GitHub", AndroidDownload, Mint, Green), 1, 0);
+        var android = LinkButton("Android app on GitHub", AndroidCode, Mint, Green);
+        android.Dock = DockStyle.None;
+        android.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        qrRow.Controls.Add(android, 1, 0);
         content.Controls.Add(qrRow);
 
     }
@@ -315,22 +352,26 @@ internal sealed class DemoForm : Form
         using var dialog = new Form
         {
             Text = "About WREN C5 BLE Demo", StartPosition = FormStartPosition.CenterParent,
-            ClientSize = new Size(530, 680), MinimumSize = new Size(460, 500), Font = Font,
+            ClientSize = new Size(530, 590), MinimumSize = new Size(460, 580), Font = Font,
+            MaximizeBox = false, MinimizeBox = false,
             BackColor = dark.Checked ? Rgb(0x372a48) : Color.White, ForeColor = ForeColor
         };
         var scroll = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(18) };
         var content = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 1 };
+        content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         scroll.Controls.Add(content);
         dialog.Controls.Add(scroll);
         var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
         content.Controls.Add(TextFor($"App v{version}\n{boardVersion.Text}"));
-        content.Controls.Add(TextFor("Bluetooth Low Energy control for one or two linear motors on a compatible WREN C5 board."));
+        var description = TextFor("Bluetooth Low Energy control for one or two linear motors on a compatible WREN C5 board.");
+        content.SizeChanged += (_, _) => description.MaximumSize = new Size(Math.Max(1, content.ClientSize.Width - description.Margin.Horizontal), 0);
+        content.Controls.Add(description);
         content.Controls.Add(LinkButton("DitroniX shop", Website + "collections/all", Rgb(0xdcecfb), Rgb(0x286783)));
         content.Controls.Add(LinkButton("WREN project on GitHub", Project, Rgb(0xeee3f8), Rgb(0x80549b)));
         content.Controls.Add(LinkButton("Contact us", Website + "pages/contact", Rgb(0xe0f2e8), Rgb(0x34745a)));
         content.Controls.Add(LinkButton("Home Assistant via ESPHome", "https://github.com/DitroniX/Home-Assistant-Dev"));
 
-        AddAndroidDownload(content);
+        AddAndroidCode(content);
 
         content.Controls.Add(TextFor("Configuration"));
         var options = TwoColumns();
@@ -769,10 +810,13 @@ internal sealed class DemoForm : Form
 
     private sealed class RoundedButton : Button
     {
+        public RoundedButton() => DoubleBuffered = true;
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var canvas = e.Graphics;
-            canvas.Clear(Parent?.BackColor ?? SystemColors.Control);
+            using var surface = new SolidBrush(FindForm()?.BackColor ?? SystemColors.Control);
+            canvas.FillRectangle(surface, ClientRectangle);
             if (Width < 4 || Height < 4) return;
             canvas.SmoothingMode = SmoothingMode.AntiAlias;
             var bounds = new Rectangle(1, 1, Width - 3, Height - 3);

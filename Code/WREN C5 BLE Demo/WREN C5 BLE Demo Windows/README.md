@@ -2,6 +2,8 @@
 
 A Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app's Bluetooth protocol and runs as a separate desktop application.
 
+![Windows app connected to a WREN board](../WREN%20Demonstration%20Windows.png)
+
 ## Run the app
 
 Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or Windows 11. The supplied x64 executable uses the .NET 9 Desktop Runtime. Keep the executable and its accompanying files together.
@@ -20,6 +22,7 @@ Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or 
 - Hold **Alert** for one second when it offers fault acknowledgement. The firmware decides whether the software latch can clear.
 - The footer shows board temperature, supply voltage and copyright. Stale telemetry closes the connection and disables movement.
 - Open **About** for the app and board versions, support links, the Android download and the configuration options. **Motor 1 reverse** and **Motor 2 reverse** swap the individual Up and Down controls for the selected board until the Windows app closes. The combined controls still use the board’s retract and extend commands.
+- **Android app on GitHub** and the QR code in **About** open the Android code and APK folder on GitHub.
 - Use **Dark** to switch the theme. A theme change ends any held movement request and keeps the BLE connection open.
 
 ## Build and edit
