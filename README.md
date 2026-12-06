@@ -27,18 +27,17 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
 
 [![WREN C5 BLE Demo Android app gallery](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20app%20gallery.png)](Code/WREN%20C5%20BLE%20Demo/)
 
-<p align="center">
-  <a href="Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/README.md"><img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Windows%20connected%202026-12-06.png" alt="WREN C5 BLE Demo for Windows connected to a board" width="350"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20APK%20QR.png" alt="Scan to join the Android Google Play Alpha test" width="144"></a>
-</p>
+<p><a href="Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/README.md"><img align="left" src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Windows%20connected%202026-12-06.png" alt="WREN C5 BLE Demo for Windows connected to a board" width="350"></a></p>
 
 <p align="center">
   <strong>Download WREN C5 BLE Demo</strong><br>
-  <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.7/WREN%20C5%20BLE%20Demo%201.2612.7%20Setup%20x64.msi">Windows installer (.msi)</a> &nbsp;·&nbsp;
-  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Google Play Alpha</a> &nbsp;·&nbsp;
-  <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk">Direct Android APK</a>
+  <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.7/WREN%20C5%20BLE%20Demo%201.2612.7%20Setup%20x64.msi">Windows installer (.msi)</a><br>
+  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Google Play Alpha</a><br>
+  <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk">Direct Android APK</a><br><br>
+  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20APK%20QR.png" alt="Scan to join the Android Google Play Alpha test" width="144"></a>
 </p>
+
+<br clear="all">
 
 [![WREN Board](Datasheets%20and%20Information/WREN%20-%20Board.png)](https://ditronix.net/collections/all?filter.v.price.lte=&product_search=wren)
 
