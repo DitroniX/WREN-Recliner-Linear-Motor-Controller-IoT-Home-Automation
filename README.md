@@ -4,7 +4,7 @@
 
 WREN C5 lets you control a compatible electric recliner from your phone, tablet, computer or compatible assistive technology. With Home Assistant, for example, you can also set up voice control. Your existing buttons and any wired handset will continue to work exactly as they do now.
 
-<a href="https://ditronix.net/products/wren-kit-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="310"></a>
+<a href="https://ditronix.net/collections/all?filter.v.price.lte=&amp;product_search=wren"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="310"></a>
 
 - ✅ **One recliner** — Add smart control to your favourite chair.
 - ✅ **Multiple recliners** — Bring several chairs into the same smart home setup.
@@ -23,13 +23,13 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
 
 <br clear="all">
 
-[![WREN C5 BLE Demo integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20C5%20BLE%20Demo/Images/WREN%20C5%20BLE%20Demo.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20BLE%20Demo)
+[![WREN C5 BLE Demo integration](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20C5%20BLE%20Demo.png)](Code/WREN%20C5%20BLE%20Demo/)
 
-[![Eight WREN Android app images showing connection, board discovery, a motor fault, four example applications, and integrations](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20app%20gallery.png)](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20app%20gallery.png)
+[![WREN C5 BLE Demo Android app gallery](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20app%20gallery.png)](Code/WREN%20C5%20BLE%20Demo/)
 
-[<img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Windows%20connected%202026-12-06.png" alt="WREN C5 BLE Demo for Windows connected to a board" width="350">](Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows)
+[<img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Windows%20connected%202026-12-06.png" alt="WREN C5 BLE Demo for Windows connected to a board" width="350">](Code/WREN%20C5%20BLE%20Demo/)
 
-![WREN Board](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/WREN%20-%20Board.png)
+[![WREN Board](Datasheets%20and%20Information/WREN%20-%20Board.png)](https://ditronix.net/collections/all?filter.v.price.lte=&product_search=wren)
 
 
 
@@ -234,6 +234,8 @@ Electronics Engineer | Software Developer | R&D Support | RF Engineering | Produ
 Life is one long exciting learning curve, help others by setting the seed to knowledge.
 
 ![DitroniX Supporting STEM](https://hackster.imgix.net/uploads/attachments/1606838/stem_ambassador_-_100_volunteer_badge_edxfxlrfbc1_bjdqharfoe1_xbqi2KUcri.png?auto=compress%2Cformat&w=540&fit=max)
-Dave Williams | G8PUO | DitroniX 1981-2024 | ditronix.net
-
 Tags, 2.4 GHz, 5 GHz, 5 Pin DIN, 8 Pin DIN, Animal Flaps, DIN Connection, Electric Chair, Electric Recliner, Electric Recliner Bed, Electric Recliner Chair, ESP32-C5, Greenhouse Vent Windows, Home Automation, Home Cinema, IoT, Linear Motor, Linear Motor Controller, Optical Tracking, Recliner, Robotics, Solar Panels, Solar Panels Tilting, Stage Automation, Sun Tracking, Thread, Tilting, Wi-Fi, WREN, Zigbee
+
+---
+
+Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net/) · 2019 - 2026

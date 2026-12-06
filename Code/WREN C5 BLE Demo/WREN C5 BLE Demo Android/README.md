@@ -100,4 +100,4 @@ See [Android app signing](https://developer.android.com/studio/publish/app-signi
 
 ---
 
-Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net)
+Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net/) · 2019 - 2026

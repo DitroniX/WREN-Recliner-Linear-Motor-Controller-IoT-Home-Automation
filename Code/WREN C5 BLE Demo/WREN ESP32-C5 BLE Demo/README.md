@@ -79,4 +79,4 @@ Firmware v1.2612.5 reports the output active at the first SFLAG edge of a latche
 
 ---
 
-Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net)
+Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net/) · 2019 - 2026
