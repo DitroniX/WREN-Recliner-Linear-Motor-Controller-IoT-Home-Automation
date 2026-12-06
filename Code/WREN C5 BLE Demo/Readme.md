@@ -2,7 +2,9 @@
 
 Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and see wired button activity, faults and live readings. The Android and Windows apps connect directly over Bluetooth Low Energy. The phone app requires Android 13 or later. For Windows setup and installation, see the [Windows app README](WREN%20C5%20BLE%20Demo%20Windows/README.md).
 
-![WREN C5 BLE Demo integration](WREN%20C5%20BLE%20Demo.png)
+![WREN C5 BLE Demo integration](Images/WREN%20C5%20BLE%20Demo.png)
+
+[Operating guide (PDF)](Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf) · [Operating guide (Word)](Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.docx)
 
 ## Set up and connect
 
@@ -11,15 +13,15 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 3. On Windows, use the [Windows x64 v1.2612.6 release](WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.6/) and the .NET 9 Desktop Runtime. End any existing app connection to the board, open **WrenBleDemo.exe**, and choose **Search for WREN**. The first result is highlighted light green. Check the name and address, then choose **Connect** and approve any Windows pairing prompt. The demo PIN field starts at `000000`.
 4. Check the green connected address, board status, wired button states, supply voltage and board temperature. Open **About** to confirm the app and board firmware versions. See the [Android](WREN%20C5%20BLE%20Demo%20Android/README.md) and [Windows](WREN%20C5%20BLE%20Demo%20Windows/README.md) instructions for platform-specific setup.
 
-[![Eight WREN Android app images showing connection, board discovery, a motor fault, four example applications, and integrations](WREN%20Android%20app%20gallery.png)](WREN%20Android%20app%20gallery.png)
+[![Eight WREN Android app images showing connection, board discovery, a motor fault, four example applications, and integrations](Images/WREN%20Android%20app%20gallery.png)](Images/WREN%20Android%20app%20gallery.png)
 
-![Windows app connected to a WREN board](WREN%20Windows%20connected%202026-12-06.png)
+![Windows app connected to a WREN board](Images/WREN%20Windows%20connected%202026-12-06.png)
 
 ## Install the Android app
 
 On Android 13 or later, open the [Android APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk) or scan the QR code, then choose **Download raw file**. This APK is version 1.2612.6 and appears as **WREN C5 BLE Demo**.
 
-![QR code for the Android APK](WREN%20Android%20APK%20QR.png)
+![QR code for the Android APK](Images/WREN%20Android%20APK%20QR.png)
 
 ## Operate and test the demonstration
 
@@ -66,13 +68,13 @@ The About captures show **Android app v1.2612.5** and **board firmware v1.2612.5
 <table>
 <thead><tr><th scope="col">Screen</th><th scope="col">What to check</th></tr></thead>
 <tbody>
-<tr><td><a href="Android%20screenshots/01%20Disconnected.png"><img src="Android%20screenshots/01%20Disconnected.png" alt="Disconnected" width="120"></a></td><td><strong>Disconnected</strong><br>Tap Search to find a nearby WREN. The alert banner reads Not connected.</td></tr>
-<tr><td><a href="Android%20screenshots/02%20Find%20your%20WREN.png"><img src="Android%20screenshots/02%20Find%20your%20WREN.png" alt="Find your WREN" width="120"></a></td><td><strong>Find your WREN</strong><br>Choose the board by name and Bluetooth address.</td></tr>
-<tr><td><a href="Android%20screenshots/03%20Connected%20in%20dark%20theme.png"><img src="Android%20screenshots/03%20Connected%20in%20dark%20theme.png" alt="Connected in dark theme" width="120"></a></td><td><strong>Connected in dark theme</strong><br>Check board status, wired inputs, supply voltage and board temperature.</td></tr>
-<tr><td><a href="Android%20screenshots/04%20About%20in%20dark%20theme.png"><img src="Android%20screenshots/04%20About%20in%20dark%20theme.png" alt="About in dark theme" width="120"></a></td><td><strong>About in dark theme</strong><br>Check app and board versions, open support links and view configuration.</td></tr>
-<tr><td><a href="Android%20screenshots/05%20Motor%20drive%20fault.png"><img src="Android%20screenshots/05%20Motor%20drive%20fault.png" alt="Motor drive fault" width="120"></a></td><td><strong>Motor drive fault</strong><br>Read the fault and check which motor output was active at the trip.</td></tr>
-<tr><td><a href="Android%20screenshots/06%20Connected%20in%20light%20theme.png"><img src="Android%20screenshots/06%20Connected%20in%20light%20theme.png" alt="Connected in light theme" width="120"></a></td><td><strong>Connected in light theme</strong><br>Switch themes while the board stays connected. Use a fresh press to resume movement.</td></tr>
-<tr><td><a href="Android%20screenshots/07%20About%20in%20light%20theme.png"><img src="Android%20screenshots/07%20About%20in%20light%20theme.png" alt="About in light theme" width="120"></a></td><td><strong>About in light theme</strong><br>Change the motor mapping, Keep awake and Dark theme options.</td></tr>
+<tr><td><a href="Images/Android%20screenshots/01%20Disconnected.png"><img src="Images/Android%20screenshots/01%20Disconnected.png" alt="Disconnected" width="120"></a></td><td><strong>Disconnected</strong><br>Tap Search to find a nearby WREN. The alert banner reads Not connected.</td></tr>
+<tr><td><a href="Images/Android%20screenshots/02%20Find%20your%20WREN.png"><img src="Images/Android%20screenshots/02%20Find%20your%20WREN.png" alt="Find your WREN" width="120"></a></td><td><strong>Find your WREN</strong><br>Choose the board by name and Bluetooth address.</td></tr>
+<tr><td><a href="Images/Android%20screenshots/03%20Connected%20in%20dark%20theme.png"><img src="Images/Android%20screenshots/03%20Connected%20in%20dark%20theme.png" alt="Connected in dark theme" width="120"></a></td><td><strong>Connected in dark theme</strong><br>Check board status, wired inputs, supply voltage and board temperature.</td></tr>
+<tr><td><a href="Images/Android%20screenshots/04%20About%20in%20dark%20theme.png"><img src="Images/Android%20screenshots/04%20About%20in%20dark%20theme.png" alt="About in dark theme" width="120"></a></td><td><strong>About in dark theme</strong><br>Check app and board versions, open support links and view configuration.</td></tr>
+<tr><td><a href="Images/Android%20screenshots/05%20Motor%20drive%20fault.png"><img src="Images/Android%20screenshots/05%20Motor%20drive%20fault.png" alt="Motor drive fault" width="120"></a></td><td><strong>Motor drive fault</strong><br>Read the fault and check which motor output was active at the trip.</td></tr>
+<tr><td><a href="Images/Android%20screenshots/06%20Connected%20in%20light%20theme.png"><img src="Images/Android%20screenshots/06%20Connected%20in%20light%20theme.png" alt="Connected in light theme" width="120"></a></td><td><strong>Connected in light theme</strong><br>Switch themes while the board stays connected. Use a fresh press to resume movement.</td></tr>
+<tr><td><a href="Images/Android%20screenshots/07%20About%20in%20light%20theme.png"><img src="Images/Android%20screenshots/07%20About%20in%20light%20theme.png" alt="About in light theme" width="120"></a></td><td><strong>About in light theme</strong><br>Change the motor mapping, Keep awake and Dark theme options.</td></tr>
 </tbody>
 </table>
 
