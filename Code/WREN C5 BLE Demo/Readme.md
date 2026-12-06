@@ -6,10 +6,10 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 
 ## Set up and connect
 
-1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo). Install the [Android APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk). See the [Android project folder](WREN%20C5%20BLE%20Demo%20Android/) for the source code and build instructions.
-2. For the first bench check, disconnect the motor loads and power the board. Open the app, tap **Search for WREN** and allow **Nearby devices**.
-3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app shows the board's Bluetooth address once connected.
-4. If Android opens a pairing prompt, enter the shared demo code `000000`. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
+1. With the motor loads disconnected, flash the **esp32c5** environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo/README.md). The board firmware is **v1.2612.5**. USB power is enough for discovery and pairing. Motor operation requires an in-range motor supply.
+2. On Android 13 or later, install [Android v1.2612.6, build 29](WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk). Turn on Bluetooth, tap **Search**, and allow **Nearby devices** if prompted. In **Find your WREN**, select the intended board by its six-character suffix and Bluetooth address. Enter the demo PIN `000000` if Android asks. Wait for **Connected** after the app checks command access.
+3. On Windows, use the [Windows x64 v1.2612.6 release](WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.6/) and the .NET 9 Desktop Runtime. End any existing app connection to the board, open **WrenBleDemo.exe**, and choose **Search for WREN**. The first result is highlighted light green. Check the name and address, then choose **Connect** and approve any Windows pairing prompt. The demo PIN field starts at `000000`.
+4. Check the green connected address, board status, wired button states, supply voltage and board temperature. Open **About** to confirm the app and board firmware versions. See the [Android](WREN%20C5%20BLE%20Demo%20Android/README.md) and [Windows](WREN%20C5%20BLE%20Demo%20Windows/README.md) instructions for platform-specific setup.
 
 [![Eight WREN Android app images showing connection, board discovery, a motor fault, four example applications, and integrations](WREN%20Android%20app%20gallery.png)](WREN%20Android%20app%20gallery.png)
 
@@ -23,13 +23,13 @@ On Android 13 or later, open the [Android APK](WREN%20C5%20BLE%20Demo%20Android/
 
 ## Operate and test the demonstration
 
-### Phone and wired controls
+### App and wired controls
 
-Hold a direction button to move. Up extends and Down retracts. Release or tap Stop App Movement to stop remote motion. A request expires after 350 ms without renewals, and disconnecting stops remote motion.
-
-**Hold to Close** retracts both motors. **Hold to Open** extends both motors on compatible firmware. Either command runs while held, for up to 11 seconds. Release to stop. The board does not measure actuator position.
-
-Wired controls take priority over Bluetooth. The app shows each wired button as Pressed, Released or Unknown, including during a lockout. Blue marks a direction held on the phone, green marks a wired press, and Stop briefly flashes red. Board command reports the direction applied by the firmware. Verify chair movement and position visually.
+- Hold **Motor 1 Up/Down** or **Motor 2 Up/Down** to request movement. Up extends and Down retracts with the default mapping. Release the button or use **Stop App Movement** to end the app request. The board expires a request after 350 ms without renewals and stops app movement on disconnect.
+- Hold **Hold to Close** to retract both motors or **Hold to Open** to extend both. Compatible firmware runs either command only while held, for up to 11 seconds. Verify the travel directions and end stops on the bench because the board has no position feedback.
+- The wired buttons take priority and remain usable independently of the apps. Light blue and yellow identify the available Motor 1 and Motor 2 controls. Blue shows an app-held direction and solid green shows a wired press. **Board command** reports the applied output. **Wired button states** reports physical button input separately, including during a fault.
+- In **About**, change **Motor 1 reverse** or **Motor 2 reverse** while the board is idle and ready. This swaps that motor’s individual app controls. The wired inputs and combined open and close commands keep their normal mapping. Android remembers the mapping per board. Windows keeps it until the app closes.
+- Both apps offer light and dark themes, with dark selected by default, and **Keep awake** in **About**. Changing themes keeps the BLE session connected, ends an active hold and requires a fresh press to move again. Windows also ends a hold when the pointer leaves the button or the window loses focus.
 
 ### Board indicators
 
@@ -41,7 +41,9 @@ Wired controls take priority over Bluetooth. The app shows each wired button as 
 
 ### Clear a latched SFLAG event
 
-Release the wired buttons and let the outputs stop. With live SFLAG low, the supply in range and the expander healthy, hold the flashing Alert control in the app or hold PROGRAM on the board for one second. Release it and confirm the alert clears with the motors stopped.
+The alert names the reported fault, such as **Motor drive fault**, **Supply voltage low** or **Supply voltage high**. With v1.2612.5 firmware, a drive trip can also show which output was active when SFLAG latched. The shared fault signal does not identify which motor caused it.
+
+Release the wired buttons and let the outputs stop. With live SFLAG low, the supply in range and the expander healthy, hold the alert for one second when it offers **Hold 1 second to clear**, or hold **PROGRAM** on the board for one second. Release it and confirm the alert clears with the motors stopped.
 
 Use a fresh press to move again. After a physical PROGRAM acknowledgement, tap Stop in the app or reconnect if needed. Active faults still need correction. For a latched expander fault, fix the cause and reset the board. Hardware protection remains active during acknowledgement.
 
@@ -49,7 +51,7 @@ Use a fresh press to move again. After a physical PROGRAM acknowledgement, tap S
 
 At 115200 baud, the PlatformIO monitor shows all four logical wired button states and scaled supply voltage at startup and on input changes. Bluetooth requests, applied outputs and drive faults have separate messages.
 
-With the motor loads disconnected and the motor supply present, check wired and Android directions, release, Stop, Bluetooth loss, wired priority, LEDs and fault clearing. Verify retract directions and end stops on the demo chair before using either combined hold on the chair.
+With the motor loads disconnected and the motor supply present, check wired and app directions, release, Stop, Bluetooth loss, wired priority, LEDs and fault clearing. Verify retract directions and end stops on the demo chair before using either combined hold on the chair.
 
 ### Telemetry
 
