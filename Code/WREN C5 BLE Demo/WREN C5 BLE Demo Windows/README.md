@@ -67,7 +67,7 @@ For a portable setup, download all files in the [release folder](Release%201.261
 
 Install the **.NET 9 SDK**. The Windows SDK reference package is restored from NuGet. Visual Studio can open the project with the **.NET desktop development** workload.
 
-From the Windows project folder:
+Open the [Source folder](Source/) and run:
 
 ```powershell
 dotnet build .\WrenBleDemo.csproj -c Release
@@ -77,7 +77,7 @@ dotnet publish .\WrenBleDemo.csproj -c Release -r win-x64 --self-contained false
 
 The publish output is under **bin/Release/net9.0-windows10.0.19041.0/win-x64/publish**. Run the executable from that folder or copy the full output folder. Neither PlatformIO nor the Android SDK is needed to build the Windows client.
 
-To rebuild the MSI, install the [WiX 5.0.2 CLI](https://www.nuget.org/packages/wix/5.0.2) and run these commands from the Windows project folder. The [installer definition](Installer/Package.wxs) packages the self-contained x64 output.
+To rebuild the MSI, install the [WiX 5.0.2 CLI](https://www.nuget.org/packages/wix/5.0.2) and run these commands from the Source folder. The [installer definition](Source/Installer/Package.wxs) packages the self-contained x64 output.
 
 ```powershell
 dotnet publish .\WrenBleDemo.csproj -c Release -r win-x64 --self-contained true -o .\bin\installer-payload
@@ -87,11 +87,11 @@ wix build .\Installer\Package.wxs -arch x64 -d "Payload=$payload" -d "AppIcon=./
 
 | File | What it does |
 | --- | --- |
-| [Program.cs](Program.cs) | Starts Windows Forms. |
-| [DemoForm.cs](DemoForm.cs) | Screen layout, board selection, button handling, colour feedback and command timing. |
-| [WrenLink.cs](WrenLink.cs) | Bluetooth discovery, pairing, characteristic notifications, command writes and telemetry decoding. |
-| [WrenBleDemo.csproj](WrenBleDemo.csproj) | Windows target and version displayed by the app. |
-| [wren_logo.png](Images/wren_logo.png) | The embedded WREN logo. |
+| [Program.cs](Source/Program.cs) | Starts Windows Forms. |
+| [DemoForm.cs](Source/DemoForm.cs) | Screen layout, board selection, button handling, colour feedback and command timing. |
+| [WrenLink.cs](Source/WrenLink.cs) | Bluetooth discovery, pairing, characteristic notifications, command writes and telemetry decoding. |
+| [WrenBleDemo.csproj](Source/WrenBleDemo.csproj) | Windows target and version displayed by the app. |
+| [wren_logo.png](Source/Images/wren_logo.png) | The embedded WREN logo. |
 
 If you change the BLE protocol, make matching changes in the clients and firmware. [WREN firmware protocol and build notes](../WREN%20ESP32-C5%20BLE%20Demo%20Board/README.md) · [Microsoft Windows GATT client guide](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client)
 
