@@ -31,7 +31,7 @@ Use the prebuilt image to restore the standard firmware, or use PlatformIO if yo
    .\Flash-WREN-C5.ps1
    ```
 
-   The script selects the USB serial port automatically when there is only one. If several are listed, choose the WREN port, or specify it with `-Port COM5`.
+   The script flashes at **921600 baud** and selects the USB serial port automatically when there is only one. If several are listed, choose the WREN port, or specify it with `-Port COM5`.
 
 4. After a successful flash, the script opens the same port at **115200 baud**. Look for `WREN C5 BLE Demo firmware v1.2612.5` and the advertised **WREN C5** name. If the board booted before the monitor opened, press **RESET** while the monitor is open to replay the startup output. Press **Ctrl+]** to exit the monitor. If an old Bluetooth pairing prevents reconnection, forget that WREN entry on the phone or PC, then pair again.
 
@@ -40,7 +40,7 @@ Use the prebuilt image to restore the standard firmware, or use PlatformIO if yo
 1. Download and extract the [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/all). Open its `.exe` and select **ESP32-C5**, **Develop**, and **UART**.
 2. Connect the WREN C5 with a USB data cable. Under **Ports (COM & LPT)** in Windows Device Manager, find the board’s COM port.
 3. Browse to the downloaded `WREN-C5-BLE-Demo-1.2612.5-factory.bin` in the first row. Tick that row, set its address to **`0x0`**, and tick **DoNotChgBin** to retain the image’s flash settings.
-4. Select the board’s COM port, choose **460800 baud**, and click **START**. Wait for **FINISH**.
+4. Select the board’s COM port, choose **921600 baud**, and click **START**. Wait for **FINISH**. If flashing is unreliable at this speed, retry at **460800 baud**.
 5. Close the flash tool to free the COM port. Open a serial monitor at **115200 baud** and press **RESET** on the board to see the firmware version and advertised BLE name.
 
 [Espressif’s ESP32-C5 Windows flashing instructions](https://docs.espressif.com/projects/esp-at/en/latest/esp32c5/Get_Started/Downloading_guide.html#windows)
