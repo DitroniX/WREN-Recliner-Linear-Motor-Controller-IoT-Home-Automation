@@ -35,20 +35,20 @@ Further information, details and examples can be found on our website or github.
 
 A native Android 13+ bench app for the WREN C5 BLE firmware. The app uses direct Bluetooth and requires no Google Play services, Home Assistant or network connection at runtime.
 
-![WREN BLE Android App](../WREN%20BLE%20Android%20App.png)
+[![WREN C5 BLE Demo Android screenshot gallery](../WREN%20Android%20app%20gallery.png)](../WREN%20Android%20app%20gallery.png)
 
 ## What to edit
 
 | File | Changes to make there |
 | --- | --- |
-| [MainActivity.java](app/src/main/java/net/ditronix/wrenbench/MainActivity.java) | Screen text, buttons, colours and layout are created in onCreate and render. The BLE callbacks handle scanning, pairing and live updates. The UUIDs and command values at the top must match the board firmware. |
+| [MainActivity.java](app/src/main/java/net/ditronix/wrenbench/MainActivity.java) | The screen is built in buildScreen and live states are displayed by render. The BLE callbacks handle scanning, pairing and live updates. The UUIDs and command values at the top must match the board firmware. |
 | [AndroidManifest.xml](app/src/main/AndroidManifest.xml) | Launcher name, activity, and Nearby devices permissions. |
 | [wren_logo.png](app/src/main/assets/wren_logo.png) | Image shown at the top of the screen. |
 | [app/build.gradle](app/build.gradle) | Android SDK levels, package ID, versionCode and versionName. Keep the package ID for an in-place update. |
 
 ## Download the Android app
 
-The [signed APK](WREN%20C5%20BLE%20Demo.apk) installs WREN C5 BLE Demo v1.2612.6 on Android 13 or later.
+The [signed APK](WREN%20C5%20BLE%20Demo.apk) installs WREN C5 BLE Demo v1.2612.6 (build 29) on Android 13 or later.
 
 ## Build a test APK
 
@@ -85,13 +85,13 @@ Increase **versionCode** for each published update and set **versionName** to th
 For a public GitHub release, use Android Studio’s **Generate Signed Bundle / APK** option, choose **APK** and sign the release build with a maintained release key. Back up the keystore privately and reuse the same key for later releases. Keep the keystore and its passwords out of GitHub. Install and test the exact signed APK before attaching it to the release.
 
 See [Android app signing](https://developer.android.com/studio/publish/app-signing).
-## Bench check
+## Connect and bench test
 
-1. Start with the motor loads disconnected. Power the WREN.
-2. Open WREN C5 BLE Demo, tap Search for WREN, and allow Nearby devices. Tap the intended board in the search pop-up. Match the short name to the BLE name printed by the board on serial. Each result also shows the Bluetooth address. Enter the shared demo code 000000 if Android prompts for pairing. Older firmware still uses the random code printed at boot.
-3. Check the status display. It reports the live SFLAG input, the firmware's latched trip, motor supply and expander faults, and wired control activity. A disconnected phone shows unknown safety status. The footer updates TMP102 temperature and supply voltage every two seconds with the matching firmware. Unavailable sensor readings are marked explicitly.
-4. Hold a direction button to request movement. Release it or use Stop app movement to stop remote motion. A direction button turns blue while held on the phone. Green shows that its corresponding wired button is pressed, even if the board is locked out. The Stop button briefly highlights red when tapped. The board retains priority for wired inputs and expires a remote request if the phone stops renewing it.
-5. Use **Hold to Close** to retract both motors or **Hold to Open** to extend both motors on supported firmware. Release to stop. The 11-second maximum hold is timed, and the board does not measure actuator position.
-6. After a latched trip, the app Alert control flashes. Once SFLAG is low and the board is idle and healthy, hold Alert for one second to clear the software latch. This requires the firmware with BLE acknowledgement support. PROGRAM remains available at the board. Confirm that acknowledging the alert leaves the motors stopped and a fresh press is needed for movement. Test release, loss of Bluetooth, app backgrounding and wired control priority before connecting the motor loads.
+1. Power the board with the motor loads disconnected. On the phone, turn on Bluetooth, open the app, tap **Search**, and allow **Nearby devices**. Select the name and address in **Find your WREN**. Enter the demo PIN `000000` if prompted. Wait for command access to be verified. If verification fails, follow the in-app reconnect guidance.
+2. Check the connected address, board command, wired button states and footer readings. The disconnected alert banner says **Not connected**. The connected banner can name a motor drive, supply voltage, expander or conflicting-input fault. Firmware v1.2612.5 can report the output active at a motor drive trip.
+3. Hold an individual Up/Down button or a supported **Hold to Close** or **Hold to Open** control. Release or tap **Stop App Movement** to end the app request. The combined commands retract or extend both motors while held, for up to 11 seconds. Confirm the wired controls take priority and the app request stops when the phone disconnects or the app goes into the background.
+4. Open **About** for firmware and app versions, support links, **Keep awake**, **Dark theme**, and the per-board motor reverse options. Change reverse settings only while the board is idle and ready. The options swap individual Up/Down commands and keep the wired and combined commands in their normal directions.
+5. Switch between light and dark using the checkbox on the main screen or in **About**. The app keeps its Bluetooth connection and stops any existing app hold. Use a fresh press to move again.
+6. If the alert offers **Hold 1 second to clear**, release the wired controls, check that the cause has cleared, and hold for one second. The board must be idle, with SFLAG low, the supply in range and the expander healthy. **PROGRAM** remains available at the board. Confirm that acknowledgement leaves the outputs stopped.
 
-The firmware can drive the motors when supplied with motor power. The app reports the command selected by the board, which does not measure physical movement.
+See the [operating guide](../Readme.md) and [board firmware protocol](../WREN%20ESP32-C5%20BLE%20Demo/README.md).

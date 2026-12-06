@@ -1,39 +1,6 @@
-Dave Williams, DitroniX 2019-2026 (ditronix.net)
-WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
+# WREN ESP32-C5 BLE Demo Firmware
 
-Example code for demonstrating and testing the WREN C5 over Bluetooth.
-
-Remember!
-- Set the BOARD to Use ESP32C5 Dev Module (or similar).
-- You can also set the BAUD rate up to 921600 to speed up flashing.
-- The SDK does NOT need external power to flash.  It will take Power from the USB 5V.
-- The Serial Monitor is configured for BAUD 115200
-
-The purpose of this test code is to cycle through the various main functions of the board during board bring-up.
-
-This test code is OPEN SOURCE and formatted for easier viewing.  You may use or modify it for bench testing.
-It is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-
-For board configuration, see:
-
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Arduino-IDE
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/PlatformIO-ESP32%E2%80%90C5
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome
-* github.com/DitroniX/Home-Assistant-Dev
-
-Further information, details and examples can be found on our website or github.com/DitroniX
-
-* ditronix.net
-* github.com/DitroniX
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ
-* hackster.io/DitroniX/
-* hackster.io/DitroniX/wren-esp32-c5-recliner-linear-motor-controller-iot-rs485-e2b397
-
-# WREN ESP32-C5 BLE Bench
-
-PlatformIO bench firmware for WREN revision 1.2611.105. The firmware uses the Arduino WREN_C5_SDK_Test_SFLAG_ISR_2606 sketch as a hardware reference. The demo firmware defines the wired button and motor output mapping. Start with the motor loads disconnected. The updated firmware can drive the motors when the supply is in range.
+Firmware **v1.2612.5** for WREN hardware revision **1.2611.105**. Use it with the Android and Windows apps **v1.2612.6**. The firmware has its own release version and still reports BLE status protocol version **01**. The firmware uses the Arduino WREN_C5_SDK_Test_SFLAG_ISR_2606 sketch as a hardware reference. The demo firmware defines the wired button and motor output mapping. Start with the motor loads disconnected. The updated firmware can drive the motors when the supply is in range.
 
 ## Indicators and inputs
 
@@ -62,6 +29,7 @@ pio device monitor --baud 115200
 ```
 
 If PlatformIO selects the wrong port, add **--upload-port PORT** to the upload command and **--port PORT** to the monitor command, replacing PORT with the board’s device name. At startup, check the firmware version, BLE name and status in the monitor. Update firmwareVersion near the top of src/main.cpp when making a new firmware release. The BLE status packet has its own protocol version. With the loads still disconnected, check each output, stopping on release or disconnect, wired priority, and the fault indication and acknowledgement.
+
 ## BLE protocol
 
 Enter the shared demo pairing code 000000 if Android prompts for it. The serial monitor remains available at 115200 baud for boot status and diagnostics. Search for WREN C5 followed by its six-character Bluetooth ID. The firmware prints the exact advertised name at boot. The command characteristic requires authenticated pairing.
@@ -74,14 +42,15 @@ Enter the shared demo pairing code 000000 if Android prompts for it. The serial 
 | Telemetry | ca3a5003-830c-47ea-9415-a09d6072f241 | Read and notify every two seconds |
 | Wired inputs | ca3a5004-830c-47ea-9415-a09d6072f241 | Read and notify on change |
 | Firmware version | ca3a5005-830c-47ea-9415-a09d6072f241 | Read the firmware version as ASCII |
+| Output active at drive trip | ca3a5006-830c-47ea-9415-a09d6072f241 | Read and notify |
 
 The BLE scan response also includes the firmware version after the board name. Apps can use this value if the version characteristic is unavailable.
 
-Wired inputs are reported separately from the applied motor command. Bits 0 through 3 of the input byte represent Motor 1 Up, Motor 1 Down, Motor 2 Up and Motor 2 Down, respectively. Updates are sent when the input mask changes, including during faults. Bit 7 advertises support for command 06.
+Wired inputs are reported separately from the applied motor command. Bits 0 through 3 of the input byte represent Motor 1 Up, Motor 1 Down, Motor 2 Up and Motor 2 Down, respectively. Bits 4 and 5 indicate low and high motor supply. Interpret them only while the supply fault status flag is active. Bits 6 and 7 advertise support for commands 07 and 06 respectively. The board notifies clients when the input status byte changes, including during faults.
 
 Telemetry is little-endian. The first four bytes are supply millivolts, scaled from GPIO4 by 44.4444 as in ESPHome. The final two bytes are the signed TMP102 temperature in sixteenths of a degree Celsius. The value -32768 marks an unavailable sensor.
 
-Write one byte. Use 00 for Stop, 01 for Motor 1 Up, 02 for Motor 1 Down, 03 for Motor 2 Up, 04 for Motor 2 Down, 05 to acknowledge a latched SFLAG, 06 to return upright, and 07 to extend both motors. Commands 06 and 07 drive both motors in the specified direction for up to 11 seconds while the client renews the command. These are timed commands with no position feedback. Acknowledgement requires SFLAG low, supply in range, a healthy expander, idle outputs, and released wired controls. Renew a held command about every 100 ms. The firmware clears the BLE command on disconnect, an invalid write, a wired input, a fault, or 350 ms without renewal.
+Write one byte. Use 00 for Stop, 01 for Motor 1 Up, 02 for Motor 1 Down, 03 for Motor 2 Up, 04 for Motor 2 Down, 05 to acknowledge a latched SFLAG, 06 to retract both motors (**Hold to Close**), and 07 to extend both motors (**Hold to Open**). Commands 06 and 07 drive both motors in the specified direction for up to 11 seconds while the client renews the command. These are timed commands with no position feedback. Acknowledgement requires SFLAG low, supply in range, a healthy expander, idle outputs, and released wired controls. Renew a held command about every 100 ms. The firmware clears the BLE command on disconnect, an invalid write, a wired input, a fault, or 350 ms without renewal.
 
 Status is three bytes. Byte 0 is protocol version 01. Byte 1 contains the flags below. Byte 2 reports the applied command. Values 00 through 04 indicate Stop or an individual motor direction. Values 06 and 07 indicate both motors retracting and extending, respectively. It does not confirm physical movement. Read status on connection and subscribe to changes. After PROGRAM clears an SFLAG latch, an already connected phone must send Stop or reconnect before it can request another movement.
 
@@ -100,6 +69,6 @@ On the bench, check the LED patterns, verify each wired and Bluetooth output wit
 
 At 115200 baud, the serial monitor reports the four logical wired button states at startup and whenever any input changes. Bluetooth movement requests and actual output changes have separate messages. An SFLAG latch is reported as a motor drive fault. Repeated Bluetooth renewals do not repeat the request line.
 
-On firmware 1.2612.4, the wired-input byte retains bits 0–3 for the buttons and bit 7 for Return Upright support. Bit 6 signals Extend Both support. Bits 4 and 5 indicate low and high supply voltage, respectively. Clients should use these voltage details only while the supply fault status flag is active.
+Firmware v1.2612.5 reports the output active at the first SFLAG edge of a latched trip through characteristic 5006. The single byte uses the applied command values from status. Zero means no active output was captured or the active output is unknown. The value clears with the latch. A shared SFLAG identifies a drive trip. The recorded output identifies which motor or motors were active at that instant.
 
-Firmware 1.2612.5 adds an optional read/notify characteristic (suffix 5006). Its single byte contains the last confirmed applied command captured on the first SFLAG edge of a latched trip. Zero means unknown or no active output was captured. It is cleared with the latch. Read it alongside the latch flag to identify the active output at the time of the trip. The shared SFLAG cannot identify which motor caused the fault.
+[Operating guide](../Readme.md) · [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) · [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md)

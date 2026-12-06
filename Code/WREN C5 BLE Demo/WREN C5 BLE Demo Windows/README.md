@@ -1,6 +1,6 @@
 # WREN C5 BLE Demo for Windows
 
-A Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app's Bluetooth protocol and runs as a separate desktop application.
+Windows app **v1.2612.6** is a Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app’s Bluetooth protocol. The main window keeps the controls and telemetry in view in both light and dark themes.
 
 ![Windows app connected to a WREN board](../WREN%20Windows%20connected%202026-12-06.png)
 
@@ -11,7 +11,7 @@ Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or 
 1. Turn on Bluetooth in Windows, then open **WrenBleDemo.exe** from the [release folder](Release%201.2612.6/).
 2. Disconnect any Android phone already using the board. Select **Search for WREN**. The first result is preselected and highlighted in light green. Check its Bluetooth name and address or choose another board, then select **Connect**.
 3. The PIN field starts with the six-zero demo code. Replace it if your board uses a different PIN. Use **Show PIN** to check the entry. Windows may separately ask you to approve pairing. The app supplies the entered code when Windows asks it for the PIN.
-4. Check that the board reports status, wired inputs and telemetry before moving either motor.
+4. Check the green connected address, board status, wired inputs and footer telemetry before moving either motor. The board firmware version is in **About**.
 
 ## Controls and readings
 
@@ -19,11 +19,11 @@ Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or 
 - **Hold to Close** retracts both motors and **Hold to Open** extends both motors for up to 11 seconds while held, with compatible firmware. Release to stop. The board has no position feedback. Confirm the chair position visually.
 - **Stop app movement** cancels movement requested by this Windows session. The wired controller has priority.
 - Motor 1 uses a light-blue button and Motor 2 uses a yellow button when movement is available. A solid green button indicates a wired press. Blue marks a direction held in the app or a direction the board reports during a combined hold. The separate **Board command** line reports the direction applied by firmware.
-- Hold **Alert** for one second when it offers fault acknowledgement. The firmware decides whether the software latch can clear.
+- The alert shows **Not connected** while disconnected and names the reported fault when connected. If it offers **Hold 1 second to clear**, release the wired controls and hold it once the board is idle and the fault condition has cleared. Firmware v1.2612.5 can also report which output was active at the motor drive trip.
 - The footer shows board temperature, supply voltage and copyright. Stale telemetry closes the connection and disables movement.
 - Open **About** for the app and board versions, support links, the Android download and the configuration options. **Motor 1 reverse** and **Motor 2 reverse** swap the individual Up and Down controls for the selected board until the Windows app closes. The combined controls still use the board’s retract and extend commands.
 - **Android app on GitHub** and the QR code in **About** open the Android code and APK folder on GitHub.
-- Use **Dark** to switch the theme. A theme change ends any held movement request and keeps the BLE connection open.
+- Use **Dark** to switch the theme. Dark is the default. A theme change ends any held movement request and keeps the BLE connection open. Movement requires a fresh press. **Keep awake** in **About** keeps the display awake while using the app.
 
 ## Build and edit
 
