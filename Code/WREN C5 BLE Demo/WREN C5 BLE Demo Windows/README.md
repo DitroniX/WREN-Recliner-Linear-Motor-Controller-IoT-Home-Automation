@@ -12,7 +12,7 @@ Use an x64 PC with Bluetooth Low Energy running Windows 10 version 2004 or later
 
 1. Download and open the [Windows x64 installer (.msi)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.6/WREN%20C5%20BLE%20Demo%201.2612.6%20Setup%20x64.msi). It installs v1.2612.6 with the required .NET runtime and adds **WREN C5 BLE Demo** to Start.
 2. Follow the installer prompts. Installation requires administrator approval.
-3. Open **WREN C5 BLE Demo** from Start.
+3. Open **WREN C5 BLE Demo** from Start or use the desktop shortcut with the round purple WREN icon.
 
 ### If Windows SmartScreen appears
 
@@ -26,6 +26,10 @@ The v1.2612.6 MSI is unsigned. Follow these steps if you downloaded it from the 
   <tr>
     <td><a href="../Images/WREN-Windows-SmartScreen-Run-anyway.png"><img src="../Images/WREN-Windows-SmartScreen-Run-anyway.png" width="200" alt="SmartScreen showing the WREN MSI and Run anyway button"></a></td>
     <td><strong>2. Select Run anyway.</strong> First check that the application shown is <strong>WREN C5 BLE Demo 1.2612.6 Setup x64.msi</strong>. Windows shows <strong>Unknown publisher</strong> for this build.</td>
+  </tr>
+  <tr>
+    <td><a href="../Images/WREN-Windows-UAC.png"><img src="../Images/WREN-Windows-UAC.png" width="200" alt="Windows User Account Control prompt for the WREN installer, with the local username redacted"></a></td>
+    <td><strong>3. Approve User Account Control.</strong> Windows may ask for administrator permission. If the prompt names the WREN MSI you downloaded from the official link, select <strong>Yes</strong> to continue installing.</td>
   </tr>
 </table>
 
@@ -76,7 +80,7 @@ To rebuild the MSI, install the [WiX 5.0.2 CLI](https://www.nuget.org/packages/w
 ```powershell
 dotnet publish .\WrenBleDemo.csproj -c Release -r win-x64 --self-contained true -o .\bin\installer-payload
 $payload = (Resolve-Path .\bin\installer-payload).Path
-wix build .\Installer\Package.wxs -arch x64 -d "Payload=$payload" -o ".\bin\WREN C5 BLE Demo 1.2612.6 Setup x64.msi"
+wix build .\Installer\Package.wxs -arch x64 -d "Payload=$payload" -d "AppIcon=./wren_demo.ico" -o ".\bin\WREN C5 BLE Demo 1.2612.6 Setup x64.msi"
 ```
 
 | File | What it does |
