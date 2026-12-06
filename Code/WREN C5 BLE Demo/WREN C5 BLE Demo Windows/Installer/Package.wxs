@@ -1,0 +1,25 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="WREN C5 BLE Demo" Manufacturer="DitroniX" Version="1.26.1206"
+           UpgradeCode="C62378BB-BBE7-499C-908A-FC9B29D54754" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of WREN C5 BLE Demo is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="WREN C5 BLE Demo">
+        <Component Id="Launcher">
+          <File Id="WrenExecutable" Source="$(Payload)\WrenBleDemo.exe" KeyPath="yes">
+            <Shortcut Id="StartWren" Name="WREN C5 BLE Demo" Directory="ProgramMenuFolder"
+                      Advertise="yes" WorkingDirectory="INSTALLFOLDER" />
+          </File>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="Demo" Title="WREN C5 BLE Demo">
+      <ComponentRef Id="Launcher" />
+      <Files Include="$(Payload)\**" Directory="INSTALLFOLDER">
+        <Exclude Files="$(Payload)\WrenBleDemo.exe" />
+        <Exclude Files="$(Payload)\**\*.pdb" />
+      </Files>
+    </Feature>
+  </Package>
+</Wix>

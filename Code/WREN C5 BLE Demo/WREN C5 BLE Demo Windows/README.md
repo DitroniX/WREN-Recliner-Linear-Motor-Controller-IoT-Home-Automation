@@ -1,14 +1,23 @@
 # WREN C5 BLE Demo for Windows
 
-Windows app **v1.2612.6** is a Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app’s Bluetooth protocol. The main window keeps the controls and telemetry in view in both light and dark themes. Use the [BLE Demo quick start](../Readme.md) if you still need to set up the board.
+Windows app **v1.2612.6** is a Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app’s Bluetooth protocol. The main window keeps the controls and telemetry in view in both light and dark themes.
+
+Use the [BLE Demo quick start](../Readme.md) if you still need to set up the board.
 
 ![Windows app connected to a WREN board](../Images/WREN%20Windows%20connected%202026-12-06.png)
 
-## Run the app
+## Install the Windows app
 
-Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or Windows 11. The supplied x64 executable uses the .NET 9 Desktop Runtime. Keep the executable and its accompanying files together.
+Use an x64 PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or Windows 11.
 
-1. Turn on Bluetooth in Windows, then open **WrenBleDemo.exe** from the [release folder](Release%201.2612.6/).
+1. Download and open the [Windows x64 installer](Release%201.2612.6/WREN%20C5%20BLE%20Demo%201.2612.6%20Setup%20x64.msi). It installs v1.2612.6 with the required .NET runtime and adds **WREN C5 BLE Demo** to Start.
+2. Open **WREN C5 BLE Demo** from Start. Installation requires administrator approval. Windows may show an unknown publisher because the MSI is unsigned.
+
+For a portable setup, download all files in the [release folder](Release%201.2612.6/) except the MSI, keep them together, and run **WrenBleDemo.exe**. The portable files require the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/9.0).
+
+## Connect to WREN
+
+1. Turn on Bluetooth in Windows and start WREN C5 BLE Demo.
 2. Disconnect any Android phone already using the board. Select **Search for WREN**. The first result is preselected and highlighted in light green. Check its Bluetooth name and address or choose another board, then select **Connect**.
 3. The PIN field starts with the six-zero demo code. Replace it if your board uses a different PIN. Use **Show PIN** to check the entry. Windows may separately ask you to approve pairing. The app supplies the entered code when Windows asks it for the PIN.
 4. Check the green connected address, board status, wired inputs and footer telemetry before moving either motor. The board firmware version is in **About**.
@@ -46,6 +55,14 @@ dotnet publish .\WrenBleDemo.csproj -c Release -r win-x64 --self-contained false
 
 The publish output is under **bin/Release/net9.0-windows10.0.19041.0/win-x64/publish**. Run the executable from that folder or copy the full output folder. Neither PlatformIO nor the Android SDK is needed to build the Windows client.
 
+To rebuild the MSI, install the [WiX 5.0.2 CLI](https://www.nuget.org/packages/wix/5.0.2) and run these commands from the Windows project folder. The [installer definition](Installer/Package.wxs) packages the self-contained x64 output.
+
+```powershell
+dotnet publish .\WrenBleDemo.csproj -c Release -r win-x64 --self-contained true -o .\bin\installer-payload
+$payload = (Resolve-Path .\bin\installer-payload).Path
+wix build .\Installer\Package.wxs -arch x64 -d "Payload=$payload" -o ".\bin\WREN C5 BLE Demo 1.2612.6 Setup x64.msi"
+```
+
 | File | What it does |
 | --- | --- |
 | [Program.cs](Program.cs) | Starts Windows Forms. |
@@ -56,4 +73,6 @@ The publish output is under **bin/Release/net9.0-windows10.0.19041.0/win-x64/pub
 
 If you change the BLE protocol, make matching changes in the clients and firmware. [WREN firmware protocol and build notes](../WREN%20ESP32-C5%20BLE%20Demo/README.md) · [Microsoft Windows GATT client guide](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client)
 
-Dave Williams, DitroniX 2019–2026. [ditronix.net](https://ditronix.net)
+---
+
+Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net)
