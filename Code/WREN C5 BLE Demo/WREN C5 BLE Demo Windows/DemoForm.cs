@@ -35,6 +35,8 @@
 
 using System.Diagnostics;
 using System.Reflection;
+using System.Drawing.Drawing2D;
+using System.Runtime.InteropServices;
 using Windows.Devices.Bluetooth.Advertisement;
 
 namespace WrenBtDemo;
@@ -45,27 +47,42 @@ internal sealed class DemoForm : Form
         BoardFlags.SupplyFault | BoardFlags.ExpanderFault | BoardFlags.WiredActive | BoardFlags.Conflicting;
     private static readonly string[] Direction = ["Stopped", "Motor 1 extend", "Motor 1 retract",
         "Motor 2 extend", "Motor 2 retract", "Reserved", "Both motors retracting", "Both motors extending"];
-    private static readonly Color Ink = Color.FromArgb(22, 38, 53);
-    private static readonly Color Blue = Color.FromArgb(0, 83, 160);
-    private static readonly Color Green = Color.FromArgb(0, 105, 69);
-    private static readonly Color Idle = Color.FromArgb(230, 237, 244);
+    private const string Website = "https://ditronix.net/";
+    private const string Project = "https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation";
+    private const string AndroidDownload = Project + "/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk";
+    private static string Copyright => $"Copyright 2019 - {DateTime.Now.Year} DitroniX";
+    private static Color Rgb(int value) => Color.FromArgb(unchecked((int)0xff000000) | value);
+    private static readonly Color Ink = Rgb(0x1c1f23);
+    private static readonly Color Outline = Rgb(0x9aa5b1);
+    private static readonly Color Mint = Rgb(0xeaf6ee);
+    private static readonly Color ActiveAddress = Rgb(0x81dab0);
+    private readonly CheckBox dark = new() { Text = "Dark", Checked = true, AutoSize = true };
+    private readonly Dictionary<ulong, (bool MotorOne, bool MotorTwo)> reverse = new();
+    private bool keepAwake = true;
+    [DllImport("kernel32.dll")]
+    private static extern uint SetThreadExecutionState(uint flags);
+    private (bool MotorOne, bool MotorTwo) MotorReverse =>
+        boards.SelectedItem is BoardChoice board ? reverse.GetValueOrDefault(board.Address) : default;
+    private static readonly Color Blue = Rgb(0x005bad);
+    private static readonly Color Green = Rgb(0x006e45);
+    private static readonly Color Idle = Rgb(0xe5e8ec);
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private readonly System.Windows.Forms.Timer timer = new() { Interval = 35 };
     private readonly ComboBox boards = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
     private readonly TextBox pin = new() { Text = "000000", MaxLength = 6, Width = 84, UseSystemPasswordChar = true };
     private readonly Button search = ButtonFor("Search for WREN");
     private readonly Button connect = ButtonFor("Connect");
-    private readonly Button stop = ButtonFor("Stop Bluetooth movement");
+    private readonly Button stop = ButtonFor("STOP APP MOVEMENT");
     private readonly Button upright = ButtonFor("Hold to Close");
     private readonly Button open = ButtonFor("Hold to Open");
     private readonly Button alert = ButtonFor("Alert status unknown");
     private readonly Button[] movement = new Button[4];
     private readonly Label connection = TextFor("Disconnected");
     private readonly Label state = TextFor("Safety status unknown");
-    private readonly Label wired = TextFor("Wired inputs unavailable");
-    private readonly Label temperature = TextFor("TMP102 temperature: unavailable");
+    private readonly Label wired = TextFor("Wired button states unknown");
+    private readonly Label temperature = TextFor("Board Temp: Unavailable");
     private readonly Label boardVersion = TextFor("Board version unavailable");
-    private readonly Label voltage = TextFor("Supply voltage: unavailable");
+    private readonly Label voltage = TextFor("Supply voltage: Unavailable");
     private BluetoothLEAdvertisementWatcher? watcher;
     private WrenLink? link;
     private CancellationTokenSource? lifetime;
@@ -89,7 +106,7 @@ internal sealed class DemoForm : Form
     {
         Text = "WREN C5 BLE Demo";
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(700, 690);
+        ClientSize = new Size(700, 790);
         MinimumSize = new Size(500, 565);
         AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Segoe UI", 10F);
@@ -108,9 +125,10 @@ internal sealed class DemoForm : Form
         branding.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         branding.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76));
         branding.Controls.Add(BrandImage("WrenBtDemo.Logo", "WREN Linear Motor Controller"), 1, 0);
-        branding.Controls.Add(BrandImage("WrenBtDemo.DemoLogo", "Demo WREN C5"), 2, 0);
+        branding.Controls.Add(dark, 2, 0);
         content.Controls.Add(branding);
         var title = TextFor("WREN C5 BLE Demo");
+        title.Anchor = AnchorStyles.None;
         title.Font = new Font("Segoe UI Semibold", 22);
         title.Margin = new Padding(3, 12, 3, 8);
         content.Controls.Add(title);
@@ -121,6 +139,17 @@ internal sealed class DemoForm : Form
         devices.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         devices.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         boards.AccessibleName = "Nearby WREN boards";
+        boards.DrawMode = DrawMode.OwnerDrawFixed;
+        boards.DrawItem += (_, args) =>
+        {
+            if (args.Index < 0) return;
+            bool selected = args.Index == boards.SelectedIndex || args.State.HasFlag(DrawItemState.Selected);
+            using var fill = new SolidBrush(selected ? Mint : Idle);
+            args.Graphics.FillRectangle(fill, args.Bounds);
+            TextRenderer.DrawText(args.Graphics, boards.Items[args.Index]?.ToString(), boards.Font,
+                args.Bounds, selected ? Green : Ink, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            args.DrawFocusRectangle();
+        };
         devices.Controls.Add(boards, 0, 0);
         devices.Controls.Add(search, 1, 0);
         devices.Controls.Add(connect, 2, 0);
@@ -151,34 +180,47 @@ internal sealed class DemoForm : Form
         for (int index = 0; index < movement.Length; index++)
         {
             var command = (Command)(index + 1);
-            var button = ButtonFor(Direction[index + 1]);
+            var button = ButtonFor($"MOTOR {index / 2 + 1} {(index % 2 == 0 ? "UP" : "DOWN")}");
+            button.MinimumSize = new Size(0, 56);
             button.Dock = DockStyle.Top;
             movement[index] = button;
             grid.Controls.Add(button, index / 2, index % 2);
             BindHold(button, command);
         }
         content.Controls.Add(grid);
-        var actions = new FlowLayoutPanel
-        {
-            AutoSize = true, Anchor = AnchorStyles.None, WrapContents = false,
-            Margin = new Padding(0, 12, 0, 6)
-        };
-        actions.Controls.Add(stop);
-        actions.Controls.Add(upright);
-        actions.Controls.Add(open);
+        stop.Dock = DockStyle.Top;
+        content.Controls.Add(stop);
+        var actions = TwoColumns();
+        actions.Controls.Add(upright, 0, 0);
+        actions.Controls.Add(open, 1, 0);
+        upright.Dock = open.Dock = DockStyle.Top;
         content.Controls.Add(actions);
         BindHold(upright, Command.ReturnUpright);
         BindHold(open, Command.ExtendBoth);
-        content.Controls.Add(temperature);
-        var footer = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 3 };
-        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+
+        var links = TwoColumns();
+        links.Margin = new Padding(0, 14, 0, 6);
+        links.Controls.Add(LinkButton("ditronix.net", Website), 0, 0);
+        links.Controls.Add(LinkButton("GitHub", Project), 1, 0);
+        links.Controls.Add(LinkButton("Privacy policy", Website + "policies/privacy-policy"), 0, 1);
+        var about = ButtonFor("About");
+        about.Dock = DockStyle.Top;
+        about.Click += (_, _) => ShowAbout();
+        links.Controls.Add(about, 1, 1);
+        content.Controls.Add(links);
+        AddAndroidDownload(content);
+
+        var footer = TwoColumns();
         footer.Controls.Add(voltage, 0, 0);
-        footer.Controls.Add(boardVersion, 1, 0);
-        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
-        footer.Controls.Add(TextFor($"App v{version}"), 2, 0);
+        temperature.Anchor = AnchorStyles.Right;
+        footer.Controls.Add(temperature, 1, 0);
         content.Controls.Add(footer);
+        var credit = TextFor(Copyright);
+        credit.Anchor = AnchorStyles.None;
+        content.Controls.Add(credit);
+        dark.CheckedChanged += (_, _) => { CancelHold(false); ApplyTheme(); };
+        ApplyTheme();
+        ApplyKeepAwake();
 
         search.Click += (_, _) => { if (watcher is null) StartSearch(); else StopSearch(); };
         connect.Click += async (_, _) => { if (link is not null) Drop("Disconnected"); else await ConnectAsync(); };
@@ -189,6 +231,7 @@ internal sealed class DemoForm : Form
         {
             closing = true;
             timer.Stop();
+            SetThreadExecutionState(0x80000000);
             StopSearch();
             Drop("Disconnected");
         };
@@ -215,11 +258,124 @@ internal sealed class DemoForm : Form
         return picture;
     }
 
-    private static Button ButtonFor(string text) => new()
+    private static Button ButtonFor(string text) => new RoundedButton()
     {
         Text = text, AutoSize = true, MinimumSize = new Size(0, 36), FlatStyle = FlatStyle.Flat,
         Margin = new Padding(3, 3, 3, 4), Padding = new Padding(7, 0, 7, 0)
     };
+
+    private static TableLayoutPanel TwoColumns()
+    {
+        var panel = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2 };
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        return panel;
+    }
+
+    private static void OpenPage(string url) =>
+        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+
+    private static Button LinkButton(string label, string url, Color? fill = null, Color? border = null)
+    {
+        var button = ButtonFor(label);
+        button.Dock = DockStyle.Top;
+        PaintButton(button, fill ?? Idle, border);
+        button.Click += (_, _) => OpenPage(url);
+        return button;
+    }
+
+    private void ApplyKeepAwake() => SetThreadExecutionState(keepAwake ? 0x80000002 : 0x80000000);
+
+    private void ApplyTheme()
+    {
+        dark.Text = dark.Checked ? "Dark" : "Light";
+        BackColor = Rgb(dark.Checked ? 0x292136 : 0xf7f7f7);
+        ForeColor = Rgb(dark.Checked ? 0xc4c0cb : 0x535a60);
+        Render();
+    }
+
+    private static void AddAndroidDownload(TableLayoutPanel content)
+    {
+        var qrRow = TwoColumns();
+        var qr = BrandImage("WrenBtDemo.AndroidQr", "Download the Android app from GitHub");
+        qr.Dock = DockStyle.None;
+        qr.Anchor = AnchorStyles.None;
+        qr.Size = new Size(104, 104);
+        qr.Cursor = Cursors.Hand;
+        qr.Click += (_, _) => OpenPage(AndroidDownload);
+        qrRow.Controls.Add(qr, 0, 0);
+        qrRow.Controls.Add(LinkButton("Android app on GitHub", AndroidDownload, Mint, Green), 1, 0);
+        content.Controls.Add(qrRow);
+
+    }
+
+    private void ShowAbout()
+    {
+        CancelHold(false);
+        using var dialog = new Form
+        {
+            Text = "About WREN C5 BLE Demo", StartPosition = FormStartPosition.CenterParent,
+            ClientSize = new Size(530, 680), MinimumSize = new Size(460, 500), Font = Font,
+            BackColor = dark.Checked ? Rgb(0x372a48) : Color.White, ForeColor = ForeColor
+        };
+        var scroll = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(18) };
+        var content = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 1 };
+        scroll.Controls.Add(content);
+        dialog.Controls.Add(scroll);
+        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
+        content.Controls.Add(TextFor($"App v{version}\n{boardVersion.Text}"));
+        content.Controls.Add(TextFor("Bluetooth Low Energy control for one or two linear motors on a compatible WREN C5 board."));
+        content.Controls.Add(LinkButton("DitroniX shop", Website + "collections/all", Rgb(0xdcecfb), Rgb(0x286783)));
+        content.Controls.Add(LinkButton("WREN project on GitHub", Project, Rgb(0xeee3f8), Rgb(0x80549b)));
+        content.Controls.Add(LinkButton("Contact us", Website + "pages/contact", Rgb(0xe0f2e8), Rgb(0x34745a)));
+        content.Controls.Add(LinkButton("Home Assistant via ESPHome", "https://github.com/DitroniX/Home-Assistant-Dev"));
+
+        AddAndroidDownload(content);
+
+        content.Controls.Add(TextFor("Configuration"));
+        var options = TwoColumns();
+        var current = MotorReverse;
+        var motorOne = new CheckBox { AutoSize = true, Text = "Motor 1 reverse", Checked = current.MotorOne };
+        var motorTwo = new CheckBox { AutoSize = true, Text = "Motor 2 reverse", Checked = current.MotorTwo };
+        var awake = new CheckBox { AutoSize = true, Text = "Keep awake", Checked = keepAwake };
+        var theme = new CheckBox { AutoSize = true, Text = "Dark theme", Checked = dark.Checked };
+        options.Controls.Add(motorOne, 0, 0);
+        options.Controls.Add(motorTwo, 1, 0);
+        options.Controls.Add(awake, 0, 1);
+        options.Controls.Add(theme, 1, 1);
+        content.Controls.Add(options);
+        var selected = (boards.SelectedItem as BoardChoice)?.Address;
+        void UpdateReverseAvailability()
+        {
+            motorOne.Enabled = motorTwo.Enabled = selected.HasValue && CanMove && direction == 0
+                && heldButton is null && !writing && !stopPending;
+        }
+        void SaveReverse(object? sender, EventArgs args)
+        {
+            UpdateReverseAvailability();
+            if (selected is ulong address && motorOne.Enabled)
+                reverse[address] = (motorOne.Checked, motorTwo.Checked);
+            var saved = MotorReverse;
+            motorOne.Checked = saved.MotorOne;
+            motorTwo.Checked = saved.MotorTwo;
+        }
+        motorOne.Click += SaveReverse;
+        motorTwo.Click += SaveReverse;
+        awake.CheckedChanged += (_, _) => { keepAwake = awake.Checked; ApplyKeepAwake(); };
+        theme.CheckedChanged += (_, _) => { dark.Checked = theme.Checked; dialog.Close(); };
+        content.Controls.Add(TextFor($"DitroniX Ltd · Dave Williams · Kent, UK\n{Copyright}"));
+        var close = ButtonFor("Close");
+        close.Anchor = AnchorStyles.Right;
+        PaintButton(close, Idle);
+        close.Click += (_, _) => dialog.Close();
+        dialog.CancelButton = close;
+        content.Controls.Add(close);
+        using var refresh = new System.Windows.Forms.Timer { Interval = 100 };
+        refresh.Tick += (_, _) => UpdateReverseAvailability();
+        UpdateReverseAvailability();
+        refresh.Start();
+        dialog.ShowDialog(this);
+    }
 
     private void StartSearch()
     {
@@ -330,7 +486,7 @@ internal sealed class DemoForm : Form
             var firmware = session.FirmwareVersion ?? selected.FirmwareVersion;
             boardVersion.Text = firmware is null ? "Board version unavailable" : $"Board v{firmware}";
             ready = true;
-            connection.Text = $"Connected to {selected}";
+            connection.Text = $"Connected · {string.Join(":", selected.Address.ToString("X12").Chunk(2).Select(pair => new string(pair)))}";
             Render();
         }
         catch (Exception exception)
@@ -372,7 +528,7 @@ internal sealed class DemoForm : Form
         {
             var (volts, degrees) = WrenLink.DecodeTelemetry(data);
             lastTelemetry = clock.ElapsedMilliseconds;
-            temperature.Text = degrees is null ? "TMP102 temperature: unavailable" : $"TMP102 temperature: {degrees:F1} °C";
+            temperature.Text = degrees is null ? "Board Temp: Unavailable" : $"Board Temp: {degrees:F1} °C";
             voltage.Text = $"Supply voltage: {volts:F1} V";
         }
         Render();
@@ -418,7 +574,15 @@ internal sealed class DemoForm : Form
             bool allowed = command == Command.ClearFault ? CanClear :
                 CanMove && Supports(command);
             if (args.Button != MouseButtons.Left || !allowed || heldButton is not null) return;
-            held = command;
+            var mapping = MotorReverse;
+            held = command switch
+            {
+                Command.Motor1Extend or Command.Motor1Retract when mapping.MotorOne
+                    => (Command)((((int)command - 1) ^ 1) + 1),
+                Command.Motor2Extend or Command.Motor2Retract when mapping.MotorTwo
+                    => (Command)((((int)command - 1) ^ 1) + 1),
+                _ => command
+            };
             heldButton = button;
             button.Capture = true;
             holdStarted = clock.ElapsedMilliseconds;
@@ -513,8 +677,8 @@ internal sealed class DemoForm : Form
         inputs = null;
         outputAtTrip = Command.Stop;
         lastTelemetry = -1;
-        temperature.Text = "TMP102 temperature: unavailable";
-        voltage.Text = "Supply voltage: unavailable";
+        temperature.Text = "Board Temp: Unavailable";
+        voltage.Text = "Supply voltage: Unavailable";
         boardVersion.Text = "Board version unavailable";
         connection.Text = reason;
         Render();
@@ -536,18 +700,21 @@ internal sealed class DemoForm : Form
         connect.Enabled = link is not null || boards.SelectedItem is BoardChoice;
         connect.Text = link is null ? "Connect" : "Disconnect";
         boards.Enabled = pin.Enabled = link is null;
+        PaintButton(search, search.Enabled ? Green : Idle);
+        PaintButton(connect, Idle);
+        connection.ForeColor = ready ? (dark.Checked ? ActiveAddress : Green) : ForeColor;
         stop.Enabled = ready;
-        PaintButton(stop, clock.ElapsedMilliseconds < stopFlashUntil ? Color.Salmon : Idle);
+        PaintButton(stop, clock.ElapsedMilliseconds < stopFlashUntil ? Rgb(0xffa197) : ready ? Rgb(0xffeeee) : Idle, ready ? Rgb(0xad3932) : Outline, ready ? Rgb(0x892b26) : null);
         upright.Enabled = CanMove && Supports(Command.ReturnUpright);
         open.Enabled = CanMove && Supports(Command.ExtendBoth);
-        PaintButton(open, heldButton == open ? Blue : Idle);
-        PaintButton(upright, heldButton == upright ? Blue : Idle);
+        PaintButton(open, heldButton == open ? Blue : Idle, open.Enabled ? Green : Outline);
+        PaintButton(upright, heldButton == upright ? Blue : Idle, upright.Enabled ? Green : Outline);
         alert.Enabled = CanClear;
         alert.Text = CanClear ? "Alert: hold one second to clear" : "Alert";
         if (flags is not BoardFlags report)
         {
             state.Text = "Safety status unknown";
-            alert.Text = "Alert status unknown";
+            alert.Text = link is null ? "Not connected" : "Checking board status";
             PaintButton(alert, Idle);
         }
         else
@@ -558,17 +725,23 @@ internal sealed class DemoForm : Form
             if (report.HasFlag(BoardFlags.SupplyFault)) faults.Add(SupplyFaultLabel());
             if (report.HasFlag(BoardFlags.ExpanderFault)) faults.Add("Expander fault");
             if (report.HasFlag(BoardFlags.Conflicting)) faults.Add("Conflicting wired inputs");
-            if (faults.Count == 0) alert.Text = "No alert reported";
+            string alertTitle = faults.Count switch
+            {
+                0 => "Board status normal",
+                > 1 when (report & ~(BoardFlags.LiveFault | BoardFlags.Latched) & Inhibits & ~BoardFlags.WiredActive) != 0 => "Multiple faults",
+                _ when (report & (BoardFlags.LiveFault | BoardFlags.Latched)) != 0 => "Motor drive fault",
+                _ => faults[0]
+            };
+            alert.Text = CanClear ? alertTitle + "\nHold 1 second to clear" : alertTitle;
             state.Text = $"{(faults.Count == 0 ? "No fault reported" : string.Join(" • ", faults))}\n" +
                 $"{(report.HasFlag(BoardFlags.Simulator) ? "Simulated command" : "Board command")}: {Direction[direction]}";
-            PaintButton(alert, faults.Count == 0 ? Idle :
-                (clock.ElapsedMilliseconds / 500) % 2 == 0 ? Color.Gold : Color.PaleGoldenrod);
+            PaintButton(alert, faults.Count == 0 ? Idle : Rgb(0xeadb9d), faults.Count == 0 ? Outline : Rgb(0x9c710c), Ink);
         }
         wired.Text = inputs is byte value ? "Wired buttons\n" +
             string.Join("  /  ", Enumerable.Range(0, 2).Select(i =>
                 $"M1 {(i == 0 ? "extend" : "retract")}: {InputState(value, i)}")) + "\n" +
             string.Join("  /  ", Enumerable.Range(2, 2).Select(i =>
-                $"M2 {(i == 2 ? "extend" : "retract")}: {InputState(value, i)}")) : "Wired inputs unavailable";
+                $"M2 {(i == 2 ? "extend" : "retract")}: {InputState(value, i)}")) : "Wired button states unknown";
         for (int i = 0; i < movement.Length; i++)
         {
             movement[i].Enabled = CanMove;
@@ -579,17 +752,45 @@ internal sealed class DemoForm : Form
                     (motorDirection == (int)Command.Motor1Retract || motorDirection == (int)Command.Motor2Retract)));
             PaintButton(movement[i], wiredPressed ? Green :
                 heldButton == movement[i] || uprightRetracting ||
-                (heldButton == open && direction == (int)Command.ExtendBoth && i % 2 == 0) ? Blue : Idle);
-            movement[i].FlatAppearance.BorderColor = movement[i].Enabled || wiredPressed ? Green : Ink;
-            movement[i].FlatAppearance.BorderSize = movement[i].Enabled || wiredPressed ? 2 : 1;
+                (heldButton == open && direction == (int)Command.ExtendBoth && i % 2 == 0) ? Blue : movement[i].Enabled ? Rgb(i < 2 ? 0xdcecfb : 0xfff2c2) : Idle,
+                wiredPressed ? Green : movement[i].Enabled ? Rgb(i < 2 ? 0x286783 : 0xa07818) : Outline);
         }
     }
 
     private static string InputState(byte value, int bit) => (value & (1 << bit)) != 0 ? "pressed" : "released";
 
-    private static void PaintButton(Button button, Color color)
+    private static void PaintButton(Button button, Color color, Color? border = null, Color? text = null)
     {
         button.BackColor = color;
-        button.ForeColor = color == Blue || color == Green ? Color.White : Ink;
+        button.ForeColor = text ?? (color == Blue || color == Green ? Color.White
+            : button.Enabled ? Ink : Rgb(0x535a60));
+        button.FlatAppearance.BorderColor = border ?? Outline;
+    }
+
+    private sealed class RoundedButton : Button
+    {
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var canvas = e.Graphics;
+            canvas.Clear(Parent?.BackColor ?? SystemColors.Control);
+            if (Width < 4 || Height < 4) return;
+            canvas.SmoothingMode = SmoothingMode.AntiAlias;
+            var bounds = new Rectangle(1, 1, Width - 3, Height - 3);
+            int diameter = Math.Min(28, Math.Min(bounds.Width, bounds.Height));
+            using var shape = new GraphicsPath();
+            shape.AddArc(bounds.Left, bounds.Top, diameter, diameter, 180, 90);
+            shape.AddArc(bounds.Right - diameter, bounds.Top, diameter, diameter, 270, 90);
+            shape.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
+            shape.AddArc(bounds.Left, bounds.Bottom - diameter, diameter, diameter, 90, 90);
+            shape.CloseFigure();
+            using var fill = new SolidBrush(BackColor);
+            using var border = new Pen(FlatAppearance.BorderColor, 2);
+            canvas.FillPath(fill, shape);
+            canvas.DrawPath(border, shape);
+            TextRenderer.DrawText(canvas, Text, Font, bounds, ForeColor,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+            if (Focused && ShowFocusCues)
+                ControlPaint.DrawFocusRectangle(canvas, Rectangle.Inflate(bounds, -6, -6));
+        }
     }
 }

@@ -6,7 +6,7 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 
 ## Set up and connect
 
-1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo). Install the [interim GitHub APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20Bench%20Legacy.apk). See the [Android project folder](WREN%20C5%20BLE%20Demo%20Android/) for the source code and build instructions.
+1. Flash the ESP32-C5 environment from the [WREN PlatformIO project](WREN%20ESP32-C5%20BLE%20Demo). Install the [Android APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk). See the [Android project folder](WREN%20C5%20BLE%20Demo%20Android/) for the source code and build instructions.
 2. For the first bench check, disconnect the motor loads and power the board. Open the app, tap **Search for WREN** and allow **Nearby devices**.
 3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app shows the board's Bluetooth address once connected.
 4. If Android opens a pairing prompt, enter the shared demo code `000000`. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
@@ -17,9 +17,9 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 
 ## Install the Android app
 
-On Android 13 or later, open the [interim GitHub APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20Bench%20Legacy.apk) or scan the QR code, then choose **Download raw file**. This APK is version 1.2612.2 and appears as **WREN C5 SDK Demo**. It predates **Hold to Open**.
+On Android 13 or later, open the [Android APK](WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk) or scan the QR code, then choose **Download raw file**. This APK is version 1.2612.6 and appears as **WREN C5 BLE Demo**.
 
-![QR code for the interim GitHub APK](WREN%20Android%20APK%20QR.png)
+![QR code for the Android APK](WREN%20Android%20APK%20QR.png)
 
 ## Operate and test the demonstration
 
@@ -53,6 +53,38 @@ With the motor loads disconnected and the motor supply present, check wired and 
 
 ### Telemetry
 
-The footer shows board temperature and supply voltage. The Android About panel and Windows footer show both the app and board versions when available. Voltage uses the ESPHome GPIO4 scale factor of 44.4444. The app marks unavailable readings. USB power supports Bluetooth and the heartbeat, while motor drive requires roughly 10 to 48 V.
+The footer shows board temperature and supply voltage. The Android About panel and Windows About panel show both the app and board versions when available. Voltage uses the ESPHome GPIO4 scale factor of 44.4444. The app marks unavailable readings. USB power supports Bluetooth and the heartbeat, while motor drive requires roughly 10 to 48 V.
 
-[ditronix.net](https://ditronix.net) · Test version 1.2612.5
+[ditronix.net](https://ditronix.net) · App release 1.2612.6
+
+## Android screen walkthrough
+
+These captures show app v1.2612.5 on WREN firmware v1.2612.5.
+
+**Disconnected.** Open the app and tap Search.
+
+[Disconnected](Android%20screenshots/01%20Disconnected.png)
+
+**Find your WREN.** Choose your board by name and address.
+
+[Find your WREN](Android%20screenshots/02%20Find%20your%20WREN.png)
+
+**Connected in dark theme.** Check board status, wired inputs and live readings.
+
+[Connected in dark theme](Android%20screenshots/03%20Connected%20in%20dark%20theme.png)
+
+**About in dark theme.** About shows versions, support links and configuration.
+
+[About in dark theme](Android%20screenshots/04%20About%20in%20dark%20theme.png)
+
+**Motor drive fault.** The alert names the fault and shows the motor active at the trip.
+
+[Motor drive fault](Android%20screenshots/05%20Motor%20drive%20fault.png)
+
+**Connected in light theme.** Change the theme while keeping the board connected.
+
+[Connected in light theme](Android%20screenshots/06%20Connected%20in%20light%20theme.png)
+
+**About in light theme.** Set motor directions, Keep awake and Dark theme in About.
+
+[About in light theme](Android%20screenshots/07%20About%20in%20light%20theme.png)

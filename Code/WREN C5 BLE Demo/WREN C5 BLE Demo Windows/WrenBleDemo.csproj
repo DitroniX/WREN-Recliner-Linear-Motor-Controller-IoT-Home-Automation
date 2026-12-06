@@ -6,11 +6,11 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.2612.5</Version>
+    <Version>1.2612.6</Version>
     <AssemblyName>WrenBleDemo</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="wren_logo.png" LogicalName="WrenBtDemo.Logo" />
-    <EmbeddedResource Include="wren_demo_logo.png" LogicalName="WrenBtDemo.DemoLogo" />
+    <EmbeddedResource Include="android_qr.png" LogicalName="WrenBtDemo.AndroidQr" />
   </ItemGroup>
 </Project>
