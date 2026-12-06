@@ -40,7 +40,7 @@ if ($Port -notmatch '^COM[0-9]+$') {
 }
 
 Write-Host "Flashing WREN C5 on $Port..."
-& py -m esptool --chip esp32c5 --port $Port --baud 460800 write-flash 0x0 $Image
+& py -m esptool --chip esp32c5 --port $Port --baud 921600 write-flash 0x0 $Image
 if ($LASTEXITCODE -ne 0) {
     throw "Flashing failed on $Port."
 }
