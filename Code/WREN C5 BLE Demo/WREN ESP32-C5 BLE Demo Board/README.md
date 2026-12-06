@@ -12,7 +12,7 @@ Use the prebuilt image to restore the standard firmware, or use PlatformIO if yo
 
 ### Option 1 — Flash the ready-made image
 
-1. [Download the full WREN C5 firmware image v1.2612.5](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20ESP32-C5%20BLE%20Demo/Release%201.2612.5/WREN-C5-BLE-Demo-1.2612.5-factory.bin) and save the `.bin` file.
+1. [Download the full WREN C5 firmware image v1.2612.5](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20ESP32-C5%20BLE%20Demo%20Board/Release%201.2612.5/WREN-C5-BLE-Demo-1.2612.5-factory.bin) and save the `.bin` file.
 2. Connect the WREN C5 by USB and find its COM port in Windows Device Manager.
 3. Open PowerShell in the folder containing the download. Install esptool once, then run the flash command. Replace `COM5` with the board’s port.
 
