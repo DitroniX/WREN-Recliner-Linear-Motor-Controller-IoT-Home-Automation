@@ -56,7 +56,7 @@ Tap **About** below the motor controls. It shows the installed **app version** a
 
 Android remembers the reverse choices for each board. Reversing swaps the extend and retract commands sent by the app. Change them while the board is connected, idle and ready to move. Wired buttons and **Hold to Close** and **Hold to Open** retain their firmware mapping.
 
-[BLE Demo quick start](../Readme.md) · [Board firmware and protocol](../WREN%20ESP32-C5%20BLE%20Demo/README.md)
+[BLE Demo quick start](../Readme.md) · [Board firmware and protocol](../WREN%20ESP32-C5%20BLE%20Demo%20Board/README.md)
 
 ## Android project files
 

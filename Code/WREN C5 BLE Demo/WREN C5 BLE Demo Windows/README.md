@@ -71,7 +71,7 @@ wix build .\Installer\Package.wxs -arch x64 -d "Payload=$payload" -o ".\bin\WREN
 | [WrenBleDemo.csproj](WrenBleDemo.csproj) | Windows target and version displayed by the app. |
 | [wren_logo.png](wren_logo.png) | The embedded WREN logo. |
 
-If you change the BLE protocol, make matching changes in the clients and firmware. [WREN firmware protocol and build notes](../WREN%20ESP32-C5%20BLE%20Demo/README.md) · [Microsoft Windows GATT client guide](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client)
+If you change the BLE protocol, make matching changes in the clients and firmware. [WREN firmware protocol and build notes](../WREN%20ESP32-C5%20BLE%20Demo%20Board/README.md) · [Microsoft Windows GATT client guide](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client)
 
 ---
 
