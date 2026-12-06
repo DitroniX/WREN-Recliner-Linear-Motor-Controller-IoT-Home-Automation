@@ -34,7 +34,7 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
   <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.7/WREN%20C5%20BLE%20Demo%201.2612.7%20Setup%20x64.msi">Windows installer (.msi)</a><br>
   <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Google Play Alpha</a><br>
   <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk">Direct Android APK</a><br><br>
-  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20APK%20QR.png" alt="Scan to join the Android Google Play Alpha test" width="144"></a>
+  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20APK%20QR.png" alt="Scan to join the Android Google Play Alpha test" width="288"></a>
 </p>
 
 <br clear="all">
