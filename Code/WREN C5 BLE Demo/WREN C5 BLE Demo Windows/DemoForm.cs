@@ -104,6 +104,8 @@ internal sealed class DemoForm : Form
     private int direction;
     private byte? inputs;
 
+    private static string? AppVersion => Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
+
     internal DemoForm()
     {
         Text = "WREN C5 BLE Demo";
@@ -129,7 +131,21 @@ internal sealed class DemoForm : Form
         var badge = BrandImage("WrenBtDemo.DemoLogo", "Demo WREN C5");
         branding.Controls.Add(badge, 2, 0);
         dark.Anchor = AnchorStyles.None;
-        branding.Controls.Add(dark, 0, 0);
+        var themeAndVersion = new FlowLayoutPanel
+        {
+            AutoSize = true,
+            Anchor = AnchorStyles.None,
+            FlowDirection = FlowDirection.TopDown,
+            WrapContents = false,
+            Margin = Padding.Empty,
+        };
+        var versionLabel = TextFor($"v{AppVersion}");
+        versionLabel.Font = new Font("Segoe UI", 8);
+        versionLabel.Anchor = AnchorStyles.None;
+        versionLabel.Margin = Padding.Empty;
+        themeAndVersion.Controls.Add(dark);
+        themeAndVersion.Controls.Add(versionLabel);
+        branding.Controls.Add(themeAndVersion, 0, 0);
         content.Controls.Add(branding);
         var title = TextFor("WREN C5 BLE Demo");
         title.Anchor = AnchorStyles.None;
@@ -367,8 +383,7 @@ internal sealed class DemoForm : Form
         content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         scroll.Controls.Add(content);
         dialog.Controls.Add(scroll);
-        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
-        content.Controls.Add(TextFor($"App v{version}\n{boardVersion.Text}"));
+        content.Controls.Add(TextFor($"App v{AppVersion}\n{boardVersion.Text}"));
         var description = TextFor("Bluetooth Low Energy control for one or two linear motors on a compatible WREN C5 board.");
         content.SizeChanged += (_, _) => description.MaximumSize = new Size(Math.Max(1, content.ClientSize.Width - description.Margin.Horizontal), 0);
         content.Controls.Add(description);

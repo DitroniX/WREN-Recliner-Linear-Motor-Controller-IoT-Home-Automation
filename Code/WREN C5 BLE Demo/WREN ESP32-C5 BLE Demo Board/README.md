@@ -2,7 +2,7 @@
 
 Production WREN C5 boards ship with the BLE Demo firmware already flashed. Power the board and follow the [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) or [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md) instructions to connect. Use the flashing instructions below for recovery or development.
 
-- **Firmware** — v1.2612.5 for WREN hardware revision 1.2611.105. It works with Android and Windows app v1.2612.6 and reports BLE status protocol 01.
+- **Firmware** — v1.2612.5 for WREN hardware revision 1.2611.105. It works with Android app v1.2612.6 and Windows app v1.2612.7 and reports BLE status protocol 01.
 - **Bench power** — USB power is enough for Bluetooth discovery, pairing and the heartbeat. Motor operation requires an in-range motor supply. Start with the motor loads disconnected. On the WREN C5, you can leave USB and the chair’s rated DC supply connected together during development and bench testing.
 - **Board inputs and outputs** — The firmware defines the wired button and motor output mapping. The Arduino WREN_C5_SDK_Test_SFLAG_ISR_2606 sketch is the hardware reference.
 
