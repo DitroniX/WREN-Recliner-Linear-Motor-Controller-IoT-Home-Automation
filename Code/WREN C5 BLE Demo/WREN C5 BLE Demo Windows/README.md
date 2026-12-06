@@ -14,7 +14,20 @@ Use an x64 PC with Bluetooth Low Energy running Windows 10 version 2004 or later
 2. Follow the installer prompts. Installation requires administrator approval.
 3. Open **WREN C5 BLE Demo** from Start.
 
-The v1.2612.6 MSI is unsigned. Windows SmartScreen may show **Unknown publisher**. Use the official GitHub download above. If SmartScreen asks for confirmation after you have verified the download source, choose **More info** if needed, then **Run anyway**.
+### If Windows SmartScreen appears
+
+The v1.2612.6 MSI is unsigned. Follow these steps if you downloaded it from the official GitHub link above. Select either screenshot to view it full size.
+
+<table>
+  <tr>
+    <td><a href="../Images/WREN-Windows-SmartScreen-More-info.png"><img src="../Images/WREN-Windows-SmartScreen-More-info.png" width="200" alt="SmartScreen warning showing the More info link"></a></td>
+    <td><strong>1. Select More info.</strong> Windows will show the installer name and publisher.</td>
+  </tr>
+  <tr>
+    <td><a href="../Images/WREN-Windows-SmartScreen-Run-anyway.png"><img src="../Images/WREN-Windows-SmartScreen-Run-anyway.png" width="200" alt="SmartScreen showing the WREN MSI and Run anyway button"></a></td>
+    <td><strong>2. Select Run anyway.</strong> First check that the application shown is <strong>WREN C5 BLE Demo 1.2612.6 Setup x64.msi</strong>. Windows shows <strong>Unknown publisher</strong> for this build.</td>
+  </tr>
+</table>
 
 For a portable setup, download all files in the [release folder](Release%201.2612.6/) except the MSI, keep them together, and run **WrenBleDemo.exe**. The portable files require the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/9.0).
 
