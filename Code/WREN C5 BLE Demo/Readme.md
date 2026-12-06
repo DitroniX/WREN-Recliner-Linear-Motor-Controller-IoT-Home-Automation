@@ -61,32 +61,30 @@ The footer shows board temperature and supply voltage. The Android About panel a
 
 ## Android screen walkthrough
 
-These captures show app v1.2612.5 on WREN firmware v1.2612.5.
+The About captures show **Android app v1.2612.5** and **board firmware v1.2612.5**. The current Android download is **v1.2612.6, build 29**. The board firmware remains **v1.2612.5**. Tap a thumbnail to open the full-size screenshot.
 
-**Disconnected.** Open the app and tap Search.
+<table>
+<thead><tr><th scope="col">Screen</th><th scope="col">What to check</th></tr></thead>
+<tbody>
+<tr><td><a href="Android%20screenshots/01%20Disconnected.png"><img src="Android%20screenshots/01%20Disconnected.png" alt="Disconnected" width="120"></a></td><td><strong>Disconnected</strong><br>Tap Search to find a nearby WREN. The alert banner reads Not connected.</td></tr>
+<tr><td><a href="Android%20screenshots/02%20Find%20your%20WREN.png"><img src="Android%20screenshots/02%20Find%20your%20WREN.png" alt="Find your WREN" width="120"></a></td><td><strong>Find your WREN</strong><br>Choose the board by name and Bluetooth address.</td></tr>
+<tr><td><a href="Android%20screenshots/03%20Connected%20in%20dark%20theme.png"><img src="Android%20screenshots/03%20Connected%20in%20dark%20theme.png" alt="Connected in dark theme" width="120"></a></td><td><strong>Connected in dark theme</strong><br>Check board status, wired inputs, supply voltage and board temperature.</td></tr>
+<tr><td><a href="Android%20screenshots/04%20About%20in%20dark%20theme.png"><img src="Android%20screenshots/04%20About%20in%20dark%20theme.png" alt="About in dark theme" width="120"></a></td><td><strong>About in dark theme</strong><br>Check app and board versions, open support links and view configuration.</td></tr>
+<tr><td><a href="Android%20screenshots/05%20Motor%20drive%20fault.png"><img src="Android%20screenshots/05%20Motor%20drive%20fault.png" alt="Motor drive fault" width="120"></a></td><td><strong>Motor drive fault</strong><br>Read the fault and check which motor output was active at the trip.</td></tr>
+<tr><td><a href="Android%20screenshots/06%20Connected%20in%20light%20theme.png"><img src="Android%20screenshots/06%20Connected%20in%20light%20theme.png" alt="Connected in light theme" width="120"></a></td><td><strong>Connected in light theme</strong><br>Switch themes while the board stays connected. Use a fresh press to resume movement.</td></tr>
+<tr><td><a href="Android%20screenshots/07%20About%20in%20light%20theme.png"><img src="Android%20screenshots/07%20About%20in%20light%20theme.png" alt="About in light theme" width="120"></a></td><td><strong>About in light theme</strong><br>Change the motor mapping, Keep awake and Dark theme options.</td></tr>
+</tbody>
+</table>
 
-[Disconnected](Android%20screenshots/01%20Disconnected.png)
+### About and configuration
 
-**Find your WREN.** Choose your board by name and address.
+Tap **About** below the motor controls. It shows the installed **app version** and the connected **board firmware version** when available. It also links to the DitroniX shop, the WREN GitHub project, contact details, and Home Assistant via ESPHome.
 
-[Find your WREN](Android%20screenshots/02%20Find%20your%20WREN.png)
+| Option | What it does |
+| --- | --- |
+| **Motor 1 reverse** | Swaps the app’s Motor 1 Up and Down commands. |
+| **Motor 2 reverse** | Swaps the app’s Motor 2 Up and Down commands. |
+| **Keep awake** | Keeps the phone screen awake while you use the app. |
+| **Dark theme** | Switches between the purple dark theme and light theme. The BLE link stays connected. Any held motor request stops and requires a fresh press. |
 
-**Connected in dark theme.** Check board status, wired inputs and live readings.
-
-[Connected in dark theme](Android%20screenshots/03%20Connected%20in%20dark%20theme.png)
-
-**About in dark theme.** About shows versions, support links and configuration.
-
-[About in dark theme](Android%20screenshots/04%20About%20in%20dark%20theme.png)
-
-**Motor drive fault.** The alert names the fault and shows the motor active at the trip.
-
-[Motor drive fault](Android%20screenshots/05%20Motor%20drive%20fault.png)
-
-**Connected in light theme.** Change the theme while keeping the board connected.
-
-[Connected in light theme](Android%20screenshots/06%20Connected%20in%20light%20theme.png)
-
-**About in light theme.** Set motor directions, Keep awake and Dark theme in About.
-
-[About in light theme](Android%20screenshots/07%20About%20in%20light%20theme.png)
+Android remembers the reverse choices for each board. Change them while the board is connected, idle and ready to move. Wired buttons and **Hold to Close** and **Hold to Open** retain their firmware mapping.
