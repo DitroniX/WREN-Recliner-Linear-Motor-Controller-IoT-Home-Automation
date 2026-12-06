@@ -2,13 +2,15 @@
 
 Firmware **v1.2612.5** for WREN hardware revision **1.2611.105**. Use it with the Android and Windows apps **v1.2612.6**. The firmware has its own release version and still reports BLE status protocol version **01**. The firmware uses the Arduino WREN_C5_SDK_Test_SFLAG_ISR_2606 sketch as a hardware reference. The demo firmware defines the wired button and motor output mapping. Start with the motor loads disconnected. The updated firmware can drive the motors when the supply is in range.
 
+Start here if you need to flash the WREN board. Once it is advertising, follow the [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) or [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md) guide to pair and test it.
+
 ## Indicators and inputs
 
 - Blue GPIO27 pulses once per second while advertising and twice per second while a BLE client is connected. It continues pulsing during faults.
 - Yellow ALERT on expander P7 flashes for a latched SFLAG, out-of-range motor supply, conflicting wired inputs, or an expander write fault while the expander can still be reached.
 - OUT follows the board's direction-output circuitry. The SFLAG LED follows the hardware SFLAG circuit, so it can go out when the direction outputs are cleared even though the firmware still reports the latched event.
 - Wired buttons work independently of Bluetooth and take priority. The wired controller accepts one direction at a time. A conflict requires releasing all wired buttons before they can request motion again.
-- Motor drive requires roughly 10 to 48 V as measured by the board's ADC. USB-only operation still provides BLE status and heartbeat. To acknowledge a software SFLAG latch, release the wired controls and hold PROGRAM for one second, then release. The board must see SFLAG low, motor supply in range, and a healthy expander. This does not reset the hardware safety circuit. An expander fault still requires correcting the underlying issue and resetting the board. A low SFLAG signal by itself only reports the pin level.
+- Motor drive requires roughly 10 to 48 V as measured by the board's ADC. USB-only operation still provides BLE status and heartbeat. To acknowledge a software SFLAG latch, release the wired controls and hold PROGRAM for one second, then release. The board must see SFLAG low, motor supply in range, and a healthy expander. This does not reset the hardware safety circuit. An expander fault still requires correcting the underlying issue and resetting the board. A low SFLAG signal by itself only reports the pin level. After an acknowledgement, confirm the outputs remain stopped before starting a fresh command.
 
 ## What to edit
 
@@ -71,4 +73,4 @@ At 115200 baud, the serial monitor reports the four logical wired button states 
 
 Firmware v1.2612.5 reports the output active at the first SFLAG edge of a latched trip through characteristic 5006. The single byte uses the applied command values from status. Zero means no active output was captured or the active output is unknown. The value clears with the latch. A shared SFLAG identifies a drive trip. The recorded output identifies which motor or motors were active at that instant.
 
-[Operating guide](../Readme.md) · [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) · [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md)
+[BLE Demo quick start](../Readme.md) · [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) · [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md)
