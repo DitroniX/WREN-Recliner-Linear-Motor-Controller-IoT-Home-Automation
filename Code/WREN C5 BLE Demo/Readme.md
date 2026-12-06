@@ -7,13 +7,13 @@ Use the WREN C5 BLE Demo apps to select a board, operate its two actuators, and 
 | Board App | BLE App | Windows App |
 | :---: | :---: | :---: |
 | **1. Power up your WREN C5.** Production boards ship with the BLE Demo firmware already installed. | **2. Get the Android app.** Scan the QR code to join the Google Play Alpha test. Requires Android 13 or later. | **3. Install the Windows app.** Download the x64 MSI, then open **WREN C5 BLE Demo** from Start. |
-| [Board firmware and recovery](WREN%20ESP32-C5%20BLE%20Demo/README.md) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img align="left" src="Images/WREN%20Android%20APK%20QR.png" alt="Scan to join Google Play Alpha" width="105"></a><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Google Play Alpha</a><br><strong>or</strong><br><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk">Direct APK (GitHub)</a> | [Download Windows installer (.msi)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.6/WREN%20C5%20BLE%20Demo%201.2612.6%20Setup%20x64.msi)<br>[Windows guide](WREN%20C5%20BLE%20Demo%20Windows/README.md) |
+| [Firmware image and flashing options](WREN%20ESP32-C5%20BLE%20Demo/README.md#choose-how-to-update-your-board) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img align="left" src="Images/WREN%20Android%20APK%20QR.png" alt="Scan to join Google Play Alpha" width="105"></a><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Google Play Alpha</a><br><strong>or</strong><br><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk">Direct APK (GitHub)</a> | [Download Windows installer (.msi)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.6/WREN%20C5%20BLE%20Demo%201.2612.6%20Setup%20x64.msi)<br>[Windows guide](WREN%20C5%20BLE%20Demo%20Windows/README.md) |
 
 Google Play delivers updates over the air to enrolled testers. The GitHub APK is a manual download.
 
 For your first bench check, disconnect the motor loads and power the board over USB. Connect with either the Android or Windows app. The wired controls take priority over app commands.
 
-[Operating guide (PDF)](Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf) · [Operating guide (Word)](Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.docx)
+[Operating guide (PDF)](Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf)
 
 [![WREN C5 BLE Demo integration and example applications](Images/WREN%20C5%20BLE%20Demo.png)](https://ditronix.net/collections/all?filter.v.price.lte=&product_search=wren)
 

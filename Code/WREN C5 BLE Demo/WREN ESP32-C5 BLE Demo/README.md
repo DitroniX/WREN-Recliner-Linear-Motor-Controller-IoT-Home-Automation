@@ -6,6 +6,41 @@ Production WREN C5 boards ship with the BLE Demo firmware already flashed. Power
 - **Bench power** — USB power is enough for Bluetooth discovery, pairing and the heartbeat. Motor operation requires an in-range motor supply. Start with the motor loads disconnected. On the WREN C5, you can leave USB and the chair’s rated DC supply connected together during development and bench testing.
 - **Board inputs and outputs** — The firmware defines the wired button and motor output mapping. The Arduino WREN_C5_SDK_Test_SFLAG_ISR_2606 sketch is the hardware reference.
 
+## Choose how to update your board
+
+Use the prebuilt image to restore the standard firmware, or use PlatformIO if you want to edit and rebuild it. Both options need a USB data cable and the motor loads disconnected. Close any serial monitor before uploading.
+
+### Option 1 — Flash the ready-made image
+
+1. [Download the full WREN C5 firmware image v1.2612.5](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20ESP32-C5%20BLE%20Demo/Release%201.2612.5/WREN-C5-BLE-Demo-1.2612.5-factory.bin) and save the `.bin` file.
+2. Connect the WREN C5 by USB and find its COM port in Windows Device Manager.
+3. Open PowerShell in the folder containing the download. Install esptool once, then run the flash command. Replace `COM5` with the board’s port.
+
+   ```powershell
+   py -m pip install esptool
+   py -m esptool --chip esp32c5 --port COM5 --baud 460800 write-flash 0x0 WREN-C5-BLE-Demo-1.2612.5-factory.bin
+   ```
+
+4. When flashing finishes, open a serial monitor at **115200 baud**. Check for firmware **1.2612.5** and the advertised **WREN C5** name. If an old Bluetooth pairing prevents reconnection, forget that WREN entry on the phone or PC, then pair again.
+
+The merged image includes the bootloader, partition table, OTA boot data and application. It can reset stored board settings and BLE bonds in the flash range it replaces. Use flash address **0x0** for this merged image. [Espressif flashing commands](https://docs.espressif.com/projects/esptool/en/latest/esp32c5/esptool/basic-commands.html)
+
+SHA-256 `aa1f001ff51eecf46a789c993c9b8cbe7d2d6dd8cbac0d24989252aed1ddaa8c`
+
+### Option 2 — Edit and flash in PlatformIO
+
+1. Open this firmware folder in VS Code with PlatformIO installed. Select the **esp32c5** environment in [platformio.ini](platformio.ini).
+2. Edit [src/main.cpp](src/main.cpp) as needed. Select **Build** and **Upload**, or use the commands below in a PlatformIO terminal.
+3. After uploading, open the monitor and check the firmware version and advertised name.
+
+   ```sh
+   pio run -e esp32c5
+   pio run -e esp32c5 -t upload
+   pio device monitor --baud 115200
+   ```
+
+If PlatformIO chooses the wrong port, use `--upload-port COM5` for Upload and `--port COM5` for Monitor, substituting your board’s port. Update `firmwareVersion` when publishing a new firmware version. With the loads disconnected, verify wired priority, output directions, Stop, disconnect and fault acknowledgement before reconnecting the loads.
+
 ## Indicators and inputs
 
 - Blue GPIO27 pulses once per second while advertising and twice per second while a BLE client is connected. It continues pulsing during faults.
@@ -19,20 +54,6 @@ Production WREN C5 boards ship with the BLE Demo firmware already flashed. Power
 - [src/main.cpp](src/main.cpp) contains the board pin map, motor timing, fault handling, LED patterns, serial output and BLE definitions. Look near the top for the timing constants and the BLE command values. Keep the hardware pin assignments tied to the board schematic.
 - [platformio.ini](platformio.ini) selects the esp32c5 environment, the ESP32-C5 DevKitC-1 board definition and Arduino framework for the WREN. Edit it for build or upload settings, such as a fixed serial port. The upload speed is 921600 and the monitor is 115200 baud.
 - If you change the BLE service or characteristic UUIDs, command bytes, status flags or payload formats, update the Android and Windows clients and test them with the matching firmware. Changes to labels or logging alone can usually stay in one project.
-
-## Reflash and monitor
-
-Open the WREN ESP32-C5 BLE Demo folder in VS Code with PlatformIO installed. Build the **esp32c5** environment first. Connect the WREN over USB with the motor loads disconnected, then select Upload. Close any serial monitor using the port before uploading and reopen it afterwards.
-
-From the project folder in a PlatformIO terminal, use:
-
-```sh
-pio run -e esp32c5
-pio run -e esp32c5 -t upload
-pio device monitor --baud 115200
-```
-
-If PlatformIO selects the wrong port, add **--upload-port PORT** to the upload command and **--port PORT** to the monitor command, replacing PORT with the board’s device name. At startup, check the firmware version, BLE name and status in the monitor. Update firmwareVersion near the top of src/main.cpp when making a new firmware release. The BLE status packet has its own protocol version. With the loads still disconnected, check each output, stopping on release or disconnect, wired priority, and the fault indication and acknowledgement.
 
 ## BLE protocol
 
