@@ -1,5 +1,5 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="WREN C5 BLE Demo" Manufacturer="DitroniX" Version="1.26.1206"
+  <Package Name="WREN C5 BLE Demo" Manufacturer="DitroniX" Version="1.26.1207"
            UpgradeCode="C62378BB-BBE7-499C-908A-FC9B29D54754" Scope="perMachine">
     <MajorUpgrade DowngradeErrorMessage="A newer version of WREN C5 BLE Demo is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />

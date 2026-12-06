@@ -49,6 +49,7 @@ internal sealed class DemoForm : Form
         "Motor 2 extend", "Motor 2 retract", "Reserved", "Both motors retracting", "Both motors extending"];
     private const string Website = "https://ditronix.net/";
     private const string Project = "https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation";
+    private const string AndroidPlay = "https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo";
     private const string AndroidCode = Project + "/tree/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android";
     private const int MotionButtonHeight = 46;
     private static string Copyright => $"Copyright 2019 - {DateTime.Now.Year} DitroniX";
@@ -328,20 +329,24 @@ internal sealed class DemoForm : Form
         Invalidate(true);
     }
 
-    private static void AddAndroidCode(TableLayoutPanel content)
+    private static void AddAndroidDownloads(TableLayoutPanel content)
     {
         var qrRow = TwoColumns();
-        var qr = BrandImage("WrenBtDemo.AndroidQr", "Open the Android source and downloads on GitHub");
+        var qr = BrandImage("WrenBtDemo.AndroidQr", "Join the Google Play Alpha test");
         qr.Dock = DockStyle.None;
         qr.Anchor = AnchorStyles.None;
         qr.Size = new Size(112, 112);
         qr.Cursor = Cursors.Hand;
-        qr.Click += (_, _) => OpenPage(AndroidCode);
+        qr.Click += (_, _) => OpenPage(AndroidPlay);
         qrRow.Controls.Add(qr, 0, 0);
-        var android = LinkButton("Android app on GitHub", AndroidCode, Mint, Green);
-        android.Dock = DockStyle.None;
-        android.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-        qrRow.Controls.Add(android, 1, 0);
+        var downloads = new TableLayoutPanel
+        {
+            AutoSize = true, Dock = DockStyle.Fill, ColumnCount = 1
+        };
+        downloads.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        downloads.Controls.Add(LinkButton("Google Play Alpha", AndroidPlay, Mint, Green));
+        downloads.Controls.Add(LinkButton("Direct APK on GitHub", Project + "/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk", Idle));
+        qrRow.Controls.Add(downloads, 1, 0);
         content.Controls.Add(qrRow);
 
     }
@@ -371,7 +376,7 @@ internal sealed class DemoForm : Form
         content.Controls.Add(LinkButton("Contact us", Website + "pages/contact", Rgb(0xe0f2e8), Rgb(0x34745a)));
         content.Controls.Add(LinkButton("Home Assistant via ESPHome", "https://github.com/DitroniX/Home-Assistant-Dev"));
 
-        AddAndroidCode(content);
+        AddAndroidDownloads(content);
 
         content.Controls.Add(TextFor("Configuration"));
         var options = TwoColumns();
