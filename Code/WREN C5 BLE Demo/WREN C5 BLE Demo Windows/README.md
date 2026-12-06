@@ -1,6 +1,6 @@
 # WREN C5 BLE Demo for Windows
 
-Windows app **v1.2612.6** is a Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app’s Bluetooth protocol. The main window keeps the controls and telemetry in view in both light and dark themes.
+Windows app **v1.2612.6** is a Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app’s Bluetooth protocol. The main window keeps the controls and telemetry in view in both light and dark themes. Use the [BLE Demo quick start](../Readme.md) if you still need to set up the board.
 
 ![Windows app connected to a WREN board](../Images/WREN%20Windows%20connected%202026-12-06.png)
 
@@ -15,8 +15,8 @@ Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or 
 
 ## Controls and readings
 
-- Hold a direction button to extend or retract a motor. Release the button, move the pointer off it, or switch away from the window to end the request. The firmware also expires a request if renewals stop.
-- **Hold to Close** retracts both motors and **Hold to Open** extends both motors for up to 11 seconds while held, with compatible firmware. Release to stop. The board has no position feedback. Confirm the chair position visually.
+- Hold a direction button to extend or retract a motor. Release the button, move the pointer off it, or switch away from the window to end the request. The firmware stops app movement on disconnect or after 350 ms without a renewal.
+- **Hold to Close** retracts both motors and **Hold to Open** extends both motors for up to 11 seconds while held, with compatible firmware. Release to stop. The board has no position feedback. Check the travel directions and end stops before connecting the load.
 - **Stop app movement** cancels movement requested by this Windows session. The wired controller has priority.
 - Motor 1 uses a light-blue button and Motor 2 uses a yellow button when movement is available. A solid green button indicates a wired press. Blue marks a direction held in the app or a direction the board reports during a combined hold. The separate **Board command** line reports the direction applied by firmware.
 - The alert shows **Not connected** while disconnected and names the reported fault when connected. If it offers **Hold 1 second to clear**, release the wired controls and hold it once the board is idle and the fault condition has cleared. Firmware v1.2612.5 can also report which output was active at the motor drive trip.
@@ -24,6 +24,13 @@ Use a PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or 
 - Open **About** for the app and board versions, support links, the Android download and the configuration options. **Motor 1 reverse** and **Motor 2 reverse** swap the individual Up and Down controls for the selected board until the Windows app closes. The combined controls still use the board’s retract and extend commands.
 - **Android app on GitHub** and the QR code in **About** open the Android code and APK folder on GitHub.
 - Use **Dark** to switch the theme. Dark is the default. A theme change ends any held movement request and keeps the BLE connection open. Movement requires a fresh press. **Keep awake** in **About** keeps the display awake while using the app.
+
+## Bench check
+
+1. Start with motor loads disconnected. Pair, check the readings and exercise the wired buttons. Check that **Board command** and the wired button display report the applied command and physical inputs separately.
+2. With motor power present, verify each direction output and both combined commands. Confirm app movement stops on release, **Stop App Movement**, loss of focus, a theme change and disconnect. Check wired priority.
+3. If the board reports a latched motor drive fault, correct the cause and release the wired controls. Clear it only when the board is idle and healthy and the alert offers acknowledgement. You can also hold **PROGRAM** on the board for one second. Confirm the outputs remain stopped and use a fresh press to move again. Tap **Stop App Movement** or reconnect after a physical acknowledgement if needed.
+4. If Windows holds an old pairing record after a firmware change, remove it in Windows Bluetooth settings and search again.
 
 ## Build and edit
 
@@ -48,9 +55,5 @@ The publish output is under **bin/Release/net9.0-windows10.0.19041.0/win-x64/pub
 | [wren_logo.png](wren_logo.png) | The embedded WREN logo. |
 
 If you change the BLE protocol, make matching changes in the clients and firmware. [WREN firmware protocol and build notes](../WREN%20ESP32-C5%20BLE%20Demo/README.md) · [Microsoft Windows GATT client guide](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client)
-
-## Bench check
-
-Start with motor loads disconnected. Pair, check the readings, and exercise the wired buttons to verify their states. With motor power present, verify the direction outputs and confirm they stop on release, Stop, loss of focus and disconnect. Check a supported fault and its acknowledgement before connecting the motor loads. If Windows holds an old pairing record after a firmware change, remove it from Windows Bluetooth settings and search again.
 
 Dave Williams, DitroniX 2019–2026. [ditronix.net](https://ditronix.net)
