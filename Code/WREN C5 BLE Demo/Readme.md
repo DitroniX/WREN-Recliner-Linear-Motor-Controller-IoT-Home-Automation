@@ -13,7 +13,7 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 
 ![Android app connected to a WREN board](WREN%20Demonstration%20Android.png)
 
-![Windows app connected to a WREN board](WREN%20Demonstration%20Windows.png)
+![Windows app connected to a WREN board](WREN%20Windows%20connected%202026-12-06.png)
 
 ## Install the Android app
 

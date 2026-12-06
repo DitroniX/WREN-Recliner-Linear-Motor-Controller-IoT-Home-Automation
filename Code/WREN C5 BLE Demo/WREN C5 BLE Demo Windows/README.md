@@ -2,7 +2,7 @@
 
 A Windows Forms client for the WREN ESP32-C5 BLE Demo firmware. It shares the Android app's Bluetooth protocol and runs as a separate desktop application.
 
-![Windows app connected to a WREN board](../WREN%20Demonstration%20Windows.png)
+![Windows app connected to a WREN board](../WREN%20Windows%20connected%202026-12-06.png)
 
 ## Run the app
 
