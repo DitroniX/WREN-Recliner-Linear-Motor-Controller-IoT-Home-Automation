@@ -94,4 +94,4 @@ See [Android app signing](https://developer.android.com/studio/publish/app-signi
 5. Switch between light and dark using the checkbox on the main screen or in **About**. The app keeps its Bluetooth connection and stops any existing app hold. Use a fresh press to move again.
 6. If the alert offers **Hold 1 second to clear**, release the wired controls, check that the cause has cleared, and hold for one second. The board must be idle, with SFLAG low, the supply in range and the expander healthy. **PROGRAM** remains available at the board. Confirm that acknowledgement leaves the outputs stopped.
 
-See the [operating guide](../Readme.md) and [board firmware protocol](../WREN%20ESP32-C5%20BLE%20Demo/README.md).
+See the [screen walkthrough](../Readme.md#android-screen-walkthrough), [About options](../Readme.md#about-and-configuration) and [board firmware protocol](../WREN%20ESP32-C5%20BLE%20Demo/README.md).
