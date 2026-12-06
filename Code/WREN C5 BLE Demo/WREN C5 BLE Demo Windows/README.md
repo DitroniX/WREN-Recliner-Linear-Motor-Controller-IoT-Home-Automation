@@ -11,7 +11,10 @@ Use the [BLE Demo quick start](../Readme.md) if you still need to set up the boa
 Use an x64 PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or Windows 11.
 
 1. Download and open the [Windows x64 installer (.msi)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.6/WREN%20C5%20BLE%20Demo%201.2612.6%20Setup%20x64.msi). It installs v1.2612.6 with the required .NET runtime and adds **WREN C5 BLE Demo** to Start.
-2. Open **WREN C5 BLE Demo** from Start. Installation requires administrator approval. Windows may show an unknown publisher because the MSI is unsigned.
+2. Follow the installer prompts. Installation requires administrator approval.
+3. Open **WREN C5 BLE Demo** from Start.
+
+The v1.2612.6 MSI is unsigned. Windows SmartScreen may show **Unknown publisher**. Use the official GitHub download above. If SmartScreen asks for confirmation after you have verified the download source, choose **More info** if needed, then **Run anyway**.
 
 For a portable setup, download all files in the [release folder](Release%201.2612.6/) except the MSI, keep them together, and run **WrenBleDemo.exe**. The portable files require the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/9.0).
 
