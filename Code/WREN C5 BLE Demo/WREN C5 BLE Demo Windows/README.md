@@ -35,6 +35,8 @@ The v1.2612.6 MSI is unsigned. Follow these steps if you downloaded it from the 
 
 For a portable setup, download all files in the [release folder](Release%201.2612.6/) except the MSI, keep them together, and run **WrenBleDemo.exe**. The portable files require the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/9.0).
 
+[Archived Windows builds](Archive/) are kept for reference. For a new installation, use the current installer above.
+
 ## Connect to WREN
 
 1. Turn on Bluetooth in Windows and start WREN C5 BLE Demo.
