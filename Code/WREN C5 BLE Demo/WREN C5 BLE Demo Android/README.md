@@ -6,9 +6,14 @@ Use an Android 13 or later phone to find a WREN C5 board, control its motors ove
 
 ## Download the Android app
 
-The [signed APK](WREN%20C5%20BLE%20Demo.apk) installs WREN C5 BLE Demo v1.2612.6 (build 29) on Android 13 or later. Open the APK link on your phone or scan the code.
+| Download | Install and update |
+| --- | --- |
+| [GitHub APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk) | Download and install the signed v1.2612.6 APK (build 29) on Android 13 or later. Download future APK updates manually. |
+| [Google Play closed test](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo) | Join with the Google account enrolled in the Alpha test, then [install from Google Play](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5bledemo). Google Play delivers approved updates over the air. |
 
-[<img src="../Images/WREN%20Android%20APK%20QR.png" alt="QR code for the Android APK" width="140">](WREN%20C5%20BLE%20Demo.apk)
+<img src="../Images/WREN%20Android%20APK%20QR.png" alt="Scan for both WREN Android download options" width="140">
+
+Scan the QR code to open these download options.
 
 ## Connect and test your WREN
 
