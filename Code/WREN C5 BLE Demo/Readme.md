@@ -82,9 +82,9 @@ Tap **About** below the motor controls. It shows the installed **app version** a
 
 | Option | What it does |
 | --- | --- |
-| **Motor 1 reverse** | Swaps the app’s Motor 1 Up and Down commands. |
-| **Motor 2 reverse** | Swaps the app’s Motor 2 Up and Down commands. |
-| **Keep awake** | Keeps the phone screen awake while you use the app. |
-| **Dark theme** | Switches between the purple dark theme and light theme. The BLE link stays connected. Any held motor request stops and requires a fresh press. |
+| **Motor 1 reverse** | Leave unticked for normal direction. Tick to reverse the direction of the Motor 1 Up and Down controls in the app. |
+| **Motor 2 reverse** | Leave unticked for normal direction. Tick to reverse the direction of the Motor 2 Up and Down controls in the app. |
+| **Keep awake** | Keeps the screen on and prevents automatic locking while the app is in the foreground. |
+| **Dark theme** | Tick for the purple dark theme or untick for light theme. The BLE link stays connected. Any held motor request stops and requires a fresh press. |
 
-Android remembers the reverse choices for each board. Change them while the board is connected, idle and ready to move. Wired buttons and **Hold to Close** and **Hold to Open** retain their firmware mapping.
+Android remembers the reverse choices for each board. Reversing swaps the extend and retract commands sent by the app. Change them while the board is connected, idle and ready to move. Wired buttons and **Hold to Close** and **Hold to Open** retain their firmware mapping.
