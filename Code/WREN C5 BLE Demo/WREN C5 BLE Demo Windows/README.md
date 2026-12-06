@@ -31,7 +31,7 @@ For a portable setup, download all files in the [release folder](Release%201.261
 - The alert shows **Not connected** while disconnected and names the reported fault when connected. If it offers **Hold 1 second to clear**, release the wired controls and hold it once the board is idle and the fault condition has cleared. Firmware v1.2612.5 can also report which output was active at the motor drive trip.
 - The footer shows board temperature, supply voltage and copyright. Stale telemetry closes the connection and disables movement.
 - Open **About** for the app and board versions, support links, the Android download and the configuration options. **Motor 1 reverse** and **Motor 2 reverse** swap the individual Up and Down controls for the selected board until the Windows app closes. The combined controls still use the board’s retract and extend commands.
-- **Android app on GitHub** and the QR code in **About** open the Android code and APK folder on GitHub.
+- The QR code in **About** opens [Google Play Alpha](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo). Use **Direct APK on GitHub** for manual installation. **Android app on GitHub** on the main screen opens the Android project folder.
 - Use **Dark** to switch the theme. Dark is the default. A theme change ends any held movement request and keeps the BLE connection open. Movement requires a fresh press. **Keep awake** in **About** keeps the display awake while using the app.
 
 ## Bench check

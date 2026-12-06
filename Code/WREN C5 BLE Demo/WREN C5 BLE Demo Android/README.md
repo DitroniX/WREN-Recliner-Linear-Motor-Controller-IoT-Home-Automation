@@ -8,12 +8,12 @@ Use an Android 13 or later phone to find a WREN C5 board, control its motors ove
 
 | Download | Install and update |
 | --- | --- |
-| [GitHub APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk) | Download and install the signed v1.2612.6 APK (build 29) on Android 13 or later. Download future APK updates manually. |
-| [Google Play closed test](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo) | Join with the Google account enrolled in the Alpha test, then [install from Google Play](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5bledemo). Google Play delivers approved updates over the air. |
+| [Google Play Alpha](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo) | Join with the Google account enrolled in the Alpha test, then [install from Google Play](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5bledemo). Google Play delivers approved updates over the air. |
+| [Direct APK (GitHub)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk) | Download and install the signed v1.2612.6 APK (build 29) on Android 13 or later. Download future APK updates manually. |
 
-<img src="../Images/WREN%20Android%20APK%20QR.png" alt="Scan for both WREN Android download options" width="140">
+[<img src="../Images/WREN%20Android%20APK%20QR.png" alt="Scan to join Google Play Alpha" width="140">](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo)
 
-Scan the QR code to open these download options.
+Scan the QR code to join the Google Play Alpha test.
 
 ## Connect and test your WREN
 
