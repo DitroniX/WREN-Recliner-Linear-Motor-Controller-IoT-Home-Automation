@@ -12,6 +12,8 @@ Use the prebuilt image to restore the standard firmware, or use PlatformIO if yo
 
 ### Option 1 — Flash the ready-made image
 
+#### PowerShell script (flash and monitor)
+
 1. [Download the full WREN C5 firmware image v1.2612.5](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20ESP32-C5%20BLE%20Demo%20Board/Release%201.2612.5/WREN-C5-BLE-Demo-1.2612.5-factory.bin) and save the `.bin` file.
 2. [Download the PowerShell flash script](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20BLE%20Demo/WREN%20ESP32-C5%20BLE%20Demo%20Board/Flash-WREN-C5.ps1). **Put both downloaded files in the same folder**, for example `Downloads\WREN Flash`.
 
@@ -32,6 +34,16 @@ Use the prebuilt image to restore the standard firmware, or use PlatformIO if yo
    The script selects the USB serial port automatically when there is only one. If several are listed, choose the WREN port, or specify it with `-Port COM5`.
 
 4. After a successful flash, the script opens the same port at **115200 baud**. Look for `WREN C5 BLE Demo firmware v1.2612.5` and the advertised **WREN C5** name. If the board booted before the monitor opened, press **RESET** while the monitor is open to replay the startup output. Press **Ctrl+]** to exit the monitor. If an old Bluetooth pairing prevents reconnection, forget that WREN entry on the phone or PC, then pair again.
+
+#### Espressif Flash Download Tool (Windows)
+
+1. Download and extract the [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/all). Open its `.exe` and select **ESP32-C5**, **Develop**, and **UART**.
+2. Connect the WREN C5 with a USB data cable. Under **Ports (COM & LPT)** in Windows Device Manager, find the board’s COM port.
+3. Browse to the downloaded `WREN-C5-BLE-Demo-1.2612.5-factory.bin` in the first row. Tick that row, set its address to **`0x0`**, and tick **DoNotChgBin** to retain the image’s flash settings.
+4. Select the board’s COM port, choose **460800 baud**, and click **START**. Wait for **FINISH**.
+5. Close the flash tool to free the COM port. Open a serial monitor at **115200 baud** and press **RESET** on the board to see the firmware version and advertised BLE name.
+
+[Espressif’s ESP32-C5 Windows flashing instructions](https://docs.espressif.com/projects/esp-at/en/latest/esp32c5/Get_Started/Downloading_guide.html#windows)
 
 The merged image includes the bootloader, partition table, OTA boot data and application. It can reset stored board settings and BLE bonds in the flash range it replaces. Use flash address **0x0** for this merged image. [Espressif flashing commands](https://docs.espressif.com/projects/esptool/en/latest/esp32c5/esptool/basic-commands.html)
 
