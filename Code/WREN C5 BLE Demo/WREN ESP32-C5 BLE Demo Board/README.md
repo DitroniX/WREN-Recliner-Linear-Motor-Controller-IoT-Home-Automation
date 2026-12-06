@@ -13,15 +13,17 @@ Use the prebuilt image to restore the standard firmware, or use PlatformIO if yo
 ### Option 1 — Flash the ready-made image
 
 1. [Download the full WREN C5 firmware image v1.2612.5](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20ESP32-C5%20BLE%20Demo%20Board/Release%201.2612.5/WREN-C5-BLE-Demo-1.2612.5-factory.bin) and save the `.bin` file.
-2. Connect the WREN C5 by USB and find its COM port in Windows Device Manager.
-3. Open PowerShell in the folder containing the download. Install esptool once, then run the flash command. Replace `COM5` with the board’s port.
+2. [Download the PowerShell flash script](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20BLE%20Demo/WREN%20ESP32-C5%20BLE%20Demo%20Board/Flash-WREN-C5.ps1) and save it beside the image. Connect the WREN C5 with a USB data cable.
+3. Open PowerShell in that folder. Install esptool once, then run the script.
 
    ```powershell
    py -m pip install esptool
-   py -m esptool --chip esp32c5 --port COM5 --baud 460800 write-flash 0x0 WREN-C5-BLE-Demo-1.2612.5-factory.bin
+   .\Flash-WREN-C5.ps1
    ```
 
-4. When flashing finishes, open a serial monitor at **115200 baud**. Check for firmware **1.2612.5** and the advertised **WREN C5** name. If an old Bluetooth pairing prevents reconnection, forget that WREN entry on the phone or PC, then pair again.
+   The script selects the USB serial port automatically when there is only one. If several are listed, choose the WREN port, or specify it with `-Port COM5`.
+
+4. After a successful flash, the script opens the same port at **115200 baud**. Look for `WREN C5 BLE Demo firmware v1.2612.5` and the advertised **WREN C5** name. If the board booted before the monitor opened, press **RESET** while the monitor is open to replay the startup output. Press **Ctrl+]** to exit the monitor. If an old Bluetooth pairing prevents reconnection, forget that WREN entry on the phone or PC, then pair again.
 
 The merged image includes the bootloader, partition table, OTA boot data and application. It can reset stored board settings and BLE bonds in the flash range it replaces. Use flash address **0x0** for this merged image. [Espressif flashing commands](https://docs.espressif.com/projects/esptool/en/latest/esp32c5/esptool/basic-commands.html)
 
