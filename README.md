@@ -23,11 +23,11 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
 
 <br clear="all">
 
-[![WREN C5 BLE Demo integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20BLE%20Demo)
+[![WREN C5 BLE Demo integration](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Code/WREN%20C5%20BLE%20Demo/Images/WREN%20C5%20BLE%20Demo.png?raw=true)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20BLE%20Demo)
 
-[![Eight WREN Android app images showing connection, board discovery, a motor fault, four example applications, and integrations](Code/WREN%20C5%20BLE%20Demo/WREN%20Android%20app%20gallery.png)](Code/WREN%20C5%20BLE%20Demo/WREN%20Android%20app%20gallery.png)
+[![Eight WREN Android app images showing connection, board discovery, a motor fault, four example applications, and integrations](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20app%20gallery.png)](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20app%20gallery.png)
 
-[<img src="Code/WREN%20C5%20BLE%20Demo/WREN%20Windows%20connected%202026-12-06.png" alt="WREN C5 BLE Demo for Windows connected to a board" width="350">](Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows)
+[<img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Windows%20connected%202026-12-06.png" alt="WREN C5 BLE Demo for Windows connected to a board" width="350">](Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows)
 
 ![WREN Board](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/WREN%20-%20Board.png)
 
