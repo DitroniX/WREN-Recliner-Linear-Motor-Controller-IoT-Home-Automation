@@ -11,8 +11,8 @@
     <AssemblyName>WrenBleDemo</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="wren_logo.png" LogicalName="WrenBtDemo.Logo" />
-    <EmbeddedResource Include="wren_demo_logo.png" LogicalName="WrenBtDemo.DemoLogo" />
-    <EmbeddedResource Include="android_qr.png" LogicalName="WrenBtDemo.AndroidQr" />
+    <EmbeddedResource Include="Images/wren_logo.png" LogicalName="WrenBtDemo.Logo" />
+    <EmbeddedResource Include="Images/wren_demo_logo.png" LogicalName="WrenBtDemo.DemoLogo" />
+    <EmbeddedResource Include="Images/android_qr.png" LogicalName="WrenBtDemo.AndroidQr" />
   </ItemGroup>
 </Project>
