@@ -107,6 +107,7 @@ internal sealed class DemoForm : Form
     internal DemoForm()
     {
         Text = "WREN C5 BLE Demo";
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(700, 740);
         MinimumSize = new Size(620, 750);
