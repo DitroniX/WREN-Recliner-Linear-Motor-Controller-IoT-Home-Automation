@@ -11,7 +11,7 @@ Use the WREN C5 BLE Demo app to select a board, operate its two actuators, and s
 3. Select the intended WREN C5 name. Its six-character suffix identifies the board. The app shows the board's Bluetooth address once connected.
 4. If Android opens a pairing prompt, enter the shared demo code `000000`. On an idle board with no reported fault, the motor controls become available once pairing and the status check succeed.
 
-![Android app connected to a WREN board](WREN%20Demonstration%20Android.png)
+[![Eight WREN Android app images showing connection, board discovery, a motor fault, four example applications, and integrations](WREN%20Android%20app%20gallery.png)](WREN%20Android%20app%20gallery.png)
 
 ![Windows app connected to a WREN board](WREN%20Windows%20connected%202026-12-06.png)
 
