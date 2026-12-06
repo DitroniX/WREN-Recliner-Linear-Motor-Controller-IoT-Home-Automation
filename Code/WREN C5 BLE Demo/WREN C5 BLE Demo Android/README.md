@@ -1,39 +1,6 @@
-Dave Williams, DitroniX 2019-2026 (ditronix.net)
-WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
-
-Example code for demonstrating and testing the WREN C5 over Bluetooth.
-
-Remember!
-- Set the BOARD to Use ESP32C5 Dev Module (or similar).
-- You can also set the BAUD rate up to 921600 to speed up flashing.
-- The SDK does NOT need external power to flash.  It will take Power from the USB 5V.
-- The Serial Monitor is configured for BAUD 115200
-
-The purpose of this test code is to cycle through the various main functions of the board during board bring-up.
-
-This test code is OPEN SOURCE and formatted for easier viewing.  You may use or modify it for bench testing.
-It is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-
-For board configuration, see:
-
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Arduino-IDE
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/PlatformIO-ESP32%E2%80%90C5
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome
-* github.com/DitroniX/Home-Assistant-Dev
-
-Further information, details and examples can be found on our website or github.com/DitroniX
-
-* ditronix.net
-* github.com/DitroniX
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki
-* github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ
-* hackster.io/DitroniX/
-* hackster.io/DitroniX/wren-esp32-c5-recliner-linear-motor-controller-iot-rs485-e2b397
-
 # WREN C5 BLE Demo for Android
 
-A native Android 13+ bench app for the WREN C5 BLE firmware. The app uses direct Bluetooth and requires no Google Play services, Home Assistant or network connection at runtime.
+Use an Android 13 or later phone to find a WREN C5 board, control its motors over Bluetooth Low Energy, and see wired button activity, faults and telemetry. Production WREN C5 boards ship with the BLE Demo firmware.
 
 [![WREN C5 BLE Demo Android screenshot gallery](../Images/WREN%20Android%20app%20gallery.png)](../Images/WREN%20Android%20app%20gallery.png)
 
@@ -43,7 +10,7 @@ The [signed APK](WREN%20C5%20BLE%20Demo.apk) installs WREN C5 BLE Demo v1.2612.6
 
 [<img src="../Images/WREN%20Android%20APK%20QR.png" alt="QR code for the Android APK" width="140">](WREN%20C5%20BLE%20Demo.apk)
 
-## Connect and bench test
+## Connect and test your WREN
 
 1. Power the board with the motor loads disconnected. On the phone, turn on Bluetooth, open the app, tap **Search**, and allow **Nearby devices**. Select the name and address in **Find your WREN**. Enter the demo PIN `000000` if prompted. Wait for command access to be verified. If verification fails, follow the in-app reconnect guidance.
 2. Check the connected address, board command, wired button states and footer readings. The disconnected alert banner says **Not connected**. The connected banner can name a motor drive, supply voltage, expander or conflicting-input fault. Firmware v1.2612.5 can report the output active at a motor drive trip.
@@ -54,7 +21,7 @@ The [signed APK](WREN%20C5%20BLE%20Demo.apk) installs WREN C5 BLE Demo v1.2612.6
 
 The combined controls are timed. Check actuator direction and end stops before connecting a load. The board command shows the applied output, and wired button states show physical inputs separately.
 
-## Android screen walkthrough
+## Screen walkthrough
 
 The About captures show **Android app v1.2612.5** and **board firmware v1.2612.5**. The current Android download is **v1.2612.6, build 29**. The board firmware remains **v1.2612.5**. Tap a thumbnail to open the full-size screenshot.
 
@@ -86,7 +53,7 @@ Android remembers the reverse choices for each board. Reversing swaps the extend
 
 [BLE Demo quick start](../Readme.md) · [Board firmware and protocol](../WREN%20ESP32-C5%20BLE%20Demo/README.md)
 
-## What to edit
+## Android project files
 
 | File | Changes to make there |
 | --- | --- |
@@ -95,7 +62,7 @@ Android remembers the reverse choices for each board. Reversing swaps the extend
 | [wren_logo.png](app/src/main/assets/wren_logo.png) | Image shown at the top of the screen. |
 | [app/build.gradle](app/build.gradle) | Android SDK levels, package ID, versionCode and versionName. Keep the package ID for an in-place update. |
 
-## Build a test APK
+## Build the Android app
 
 1. Open the WREN C5 BLE Demo Android directory in Android Studio. In SDK Manager, install **Android SDK Platform 36**. Install **Android SDK Platform-Tools** if you want to deploy using ADB.
 2. Use **JDK 17** for Gradle. The project uses **Android Gradle Plugin 8.10.1** and **Gradle 8.11.1**. The project has no Gradle wrapper, so select a local Gradle 8.11.1 distribution if Android Studio asks for one. Sync the project and let it resolve the build dependencies.
@@ -130,3 +97,7 @@ Increase **versionCode** for each published update and set **versionName** to th
 For a public GitHub release, use Android Studio’s **Generate Signed Bundle / APK** option, choose **APK** and sign the release build with a maintained release key. Back up the keystore privately and reuse the same key for later releases. Keep the keystore and its passwords out of GitHub. Install and test the exact signed APK before attaching it to the release.
 
 See [Android app signing](https://developer.android.com/studio/publish/app-signing).
+
+---
+
+Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net)

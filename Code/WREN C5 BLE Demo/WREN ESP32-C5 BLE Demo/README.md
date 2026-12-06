@@ -1,8 +1,10 @@
 # WREN ESP32-C5 BLE Demo Firmware
 
-Firmware **v1.2612.5** for WREN hardware revision **1.2611.105**. Use it with the Android and Windows apps **v1.2612.6**. The firmware has its own release version and still reports BLE status protocol version **01**. The firmware uses the Arduino WREN_C5_SDK_Test_SFLAG_ISR_2606 sketch as a hardware reference. The demo firmware defines the wired button and motor output mapping. Start with the motor loads disconnected. The updated firmware can drive the motors when the supply is in range.
+Production WREN C5 boards ship with the BLE Demo firmware already flashed. Power the board and follow the [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) or [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md) instructions to connect. Use the flashing instructions below for recovery or development.
 
-Start here if you need to flash the WREN board. Once it is advertising, follow the [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) or [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md) guide to pair and test it.
+- **Firmware** — v1.2612.5 for WREN hardware revision 1.2611.105. It works with Android and Windows app v1.2612.6 and reports BLE status protocol 01.
+- **Bench power** — USB power is enough for Bluetooth discovery, pairing and the heartbeat. Motor operation requires an in-range motor supply. Start with the motor loads disconnected.
+- **Board inputs and outputs** — The firmware defines the wired button and motor output mapping. The Arduino WREN_C5_SDK_Test_SFLAG_ISR_2606 sketch is the hardware reference.
 
 ## Indicators and inputs
 
@@ -18,7 +20,7 @@ Start here if you need to flash the WREN board. Once it is advertising, follow t
 - [platformio.ini](platformio.ini) selects the esp32c5 environment, the ESP32-C5 DevKitC-1 board definition and Arduino framework for the WREN. Edit it for build or upload settings, such as a fixed serial port. The upload speed is 921600 and the monitor is 115200 baud.
 - If you change the BLE service or characteristic UUIDs, command bytes, status flags or payload formats, update the Android and Windows clients and test them with the matching firmware. Changes to labels or logging alone can usually stay in one project.
 
-## Build, upload and monitor
+## Reflash and monitor
 
 Open the WREN ESP32-C5 BLE Demo folder in VS Code with PlatformIO installed. Build the **esp32c5** environment first. Connect the WREN over USB with the motor loads disconnected, then select Upload. Close any serial monitor using the port before uploading and reopen it afterwards.
 
@@ -74,3 +76,7 @@ At 115200 baud, the serial monitor reports the four logical wired button states 
 Firmware v1.2612.5 reports the output active at the first SFLAG edge of a latched trip through characteristic 5006. The single byte uses the applied command values from status. Zero means no active output was captured or the active output is unknown. The value clears with the latch. A shared SFLAG identifies a drive trip. The recorded output identifies which motor or motors were active at that instant.
 
 [BLE Demo quick start](../Readme.md) · [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) · [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md)
+
+---
+
+Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net)
