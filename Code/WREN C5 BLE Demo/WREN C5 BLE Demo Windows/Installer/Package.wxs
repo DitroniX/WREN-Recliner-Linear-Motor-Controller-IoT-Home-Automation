@@ -1,18 +1,18 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="WREN C5 BLE Demo" Manufacturer="DitroniX" Version="1.26.1207"
+  <Package Name="WREN C5 BLE Demo" Manufacturer="DitroniX" Version="1.26.1208"
            UpgradeCode="C62378BB-BBE7-499C-908A-FC9B29D54754" Scope="perMachine">
     <MajorUpgrade DowngradeErrorMessage="A newer version of WREN C5 BLE Demo is already installed." />
-    <Icon Id="WrenIcon" SourceFile="$(AppIcon)" />
-    <Property Id="ARPPRODUCTICON" Value="WrenIcon" />
+    <Icon Id="WrenIcon.ico" SourceFile="$(AppIcon)" />
+    <Property Id="ARPPRODUCTICON" Value="WrenIcon.ico" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="WREN C5 BLE Demo">
         <Component Id="Launcher">
           <File Id="WrenExecutable" Source="$(Payload)\WrenBleDemo.exe" KeyPath="yes">
             <Shortcut Id="StartWren" Name="WREN C5 BLE Demo" Directory="ProgramMenuFolder"
-                      Advertise="yes" Icon="WrenIcon" WorkingDirectory="INSTALLFOLDER" />
+                      Advertise="yes" Icon="WrenIcon.ico" WorkingDirectory="INSTALLFOLDER" />
             <Shortcut Id="DesktopWren" Name="WREN C5 BLE Demo" Directory="DesktopFolder"
-                      Advertise="yes" Icon="WrenIcon" WorkingDirectory="INSTALLFOLDER" />
+                      Advertise="yes" Icon="WrenIcon.ico" WorkingDirectory="INSTALLFOLDER" />
           </File>
         </Component>
       </Directory>
