@@ -55,6 +55,7 @@ import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
 import android.view.Gravity;
+import android.view.ContextThemeWrapper;
 import android.view.MotionEvent;
 import android.view.WindowInsets;
 
@@ -108,6 +109,7 @@ public final class MainActivity extends Activity {
     private final CheckBox[] reverseMotor = new CheckBox[2];
     private final CheckBox[] aboutReverseMotor = new CheckBox[2];
     private CheckBox keepScreenAwake, darkThemeToggle;
+    private Context uiContext;
     private BluetoothLeScanner scanner;
     private ScanCallback scan;
     private LinearLayout boardChoices;
@@ -197,16 +199,46 @@ public final class MainActivity extends Activity {
     // Build a scrollable screen so the controls also fit on smaller phones.
     @Override public void onCreate(Bundle savedState) {
         darkTheme = getPreferences(MODE_PRIVATE).getBoolean("dark_theme", true);
-        if (darkTheme) setTheme(R.style.WrenDarkTheme);
         super.onCreate(savedState);
         var preferences = getPreferences(MODE_PRIVATE);
         boolean keepAwake = preferences.getBoolean("keep_screen_awake", true);
         applyKeepScreenAwake(keepAwake);
         registerReceiver(bondReceiver, new IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED),
             Context.RECEIVER_EXPORTED);
-        ScrollView scroll = new ScrollView(this);
+        buildScreen();
+    }
+
+    private void applyTheme(boolean checked) {
+        if (held != STOP) requestStop();
+        cancelAlertHold();
+        darkTheme = checked;
+        getPreferences(MODE_PRIVATE).edit().putBoolean("dark_theme", checked).apply();
+        buildScreen();
+    }
+
+    // Rebuild the views within the same Activity to keep the GATT session alive.
+    private void buildScreen() {
+        CharSequence connectionText = connection == null ? "Disconnected" : connection.getText();
+        String connectAction = connect == null ? "Search" : connect.getText().toString();
+        CharSequence supplyText = supplyReading == null ? "Supply voltage: Unavailable" : supplyReading.getText();
+        CharSequence temperatureText = temperatureReading == null ? "Board Temp: Unavailable" : temperatureReading.getText();
+        var preferences = getPreferences(MODE_PRIVATE);
+        boolean keepAwake = preferences.getBoolean("keep_screen_awake", true);
+        uiContext = new ContextThemeWrapper(this, darkTheme ? R.style.WrenDarkTheme
+            : android.R.style.Theme_Material_Light_NoActionBar);
+        ScrollView scroll = new ScrollView(uiContext);
+        var color = new android.util.TypedValue();
+        if (uiContext.getTheme().resolveAttribute(android.R.attr.colorBackground, color, true)) {
+            scroll.setBackgroundColor(color.data);
+        }
+        if (uiContext.getTheme().resolveAttribute(android.R.attr.statusBarColor, color, true)) {
+            getWindow().setStatusBarColor(color.data);
+        }
+        if (uiContext.getTheme().resolveAttribute(android.R.attr.navigationBarColor, color, true)) {
+            getWindow().setNavigationBarColor(color.data);
+        }
         scroll.setFillViewport(true);
-        LinearLayout column = new LinearLayout(this);
+        LinearLayout column = new LinearLayout(uiContext);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(16), dp(8), dp(16), dp(12));
         scroll.addView(column);
@@ -218,32 +250,20 @@ public final class MainActivity extends Activity {
                 return insets;
             });
         }
-        setContentView(scroll);
-        var insetsController = getWindow().getInsetsController();
-        if (insetsController != null) insetsController.setSystemBarsAppearance(
-            darkTheme ? 0 : android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-            android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
-
-        android.widget.FrameLayout header = new android.widget.FrameLayout(this);
-        LinearLayout themeToggle = new LinearLayout(this);
+        android.widget.FrameLayout header = new android.widget.FrameLayout(uiContext);
+        LinearLayout themeToggle = new LinearLayout(uiContext);
         themeToggle.setOrientation(LinearLayout.VERTICAL);
         themeToggle.setGravity(Gravity.CENTER_HORIZONTAL);
-        CheckBox dark = new CheckBox(this);
+        CheckBox dark = new CheckBox(uiContext);
         darkThemeToggle = dark;
         dark.setContentDescription("Dark theme");
         dark.setPadding(0, 0, 0, 0);
         dark.setMinWidth(0);
         dark.setMinHeight(0);
         dark.setChecked(darkTheme);
-        dark.setOnCheckedChangeListener((view, checked) -> {
-            if (held != STOP) requestStop();
-            preferences.edit().putBoolean("dark_theme", checked).apply();
-            recreate();
-        });
+        dark.setOnClickListener(view -> applyTheme(dark.isChecked()));
         themeToggle.addView(dark, new LinearLayout.LayoutParams(dp(32), dp(32)));
-        TextView themeLabel = new TextView(this);
+        TextView themeLabel = new TextView(uiContext);
         themeLabel.setText(darkTheme ? "Dark" : "Light");
         themeLabel.setTextSize(10);
         themeLabel.setGravity(Gravity.CENTER);
@@ -252,7 +272,7 @@ public final class MainActivity extends Activity {
         var themeLayout = new android.widget.FrameLayout.LayoutParams(dp(48), dp(52), Gravity.TOP | Gravity.END);
 
         try (var logoFile = getAssets().open("wren_logo.png")) {
-            ImageView logo = new ImageView(this);
+            ImageView logo = new ImageView(uiContext);
             logo.setImageBitmap(BitmapFactory.decodeStream(logoFile));
             logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             logo.setContentDescription("WREN C5 BLE Demo. Open the WREN project on GitHub.");
@@ -267,35 +287,35 @@ public final class MainActivity extends Activity {
         }
         header.addView(themeToggle, themeLayout);
         column.addView(header, new LinearLayout.LayoutParams(-1, dp(52)));
-        TextView title = new TextView(this);
+        TextView title = new TextView(uiContext);
         title.setText("WREN C5 BLE Demo");
         title.setTextSize(19);
         title.setGravity(Gravity.CENTER);
         column.addView(title, new LinearLayout.LayoutParams(-1, -2));
-        connection = new TextView(this);
+        connection = new TextView(uiContext);
         connection.setTextSize(12);
         connection.setLines(2);
         connection.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        connection.setText("Disconnected");
+        connection.setText(connectionText);
 
-        connect = new Button(this);
+        connect = new Button(uiContext);
         connect.setTextSize(13);
         connect.setAllCaps(false);
-        setSearchAction("Search", true);
+        setSearchAction(connectAction, "Search".equals(connectAction));
         connect.setOnClickListener(view -> {
             if (gatt != null || pendingReconnect != null) close("Disconnected");
             else if (scan != null) finishSearch();
             else beginConnection();
         });
         // Keep the connection action and the board identity together at the top.
-        LinearLayout connectionRow = new LinearLayout(this);
+        LinearLayout connectionRow = new LinearLayout(uiContext);
         connectionRow.setGravity(Gravity.CENTER_VERTICAL);
         connectionRow.addView(connect, new LinearLayout.LayoutParams(dp(108), dp(44)));
         LinearLayout.LayoutParams statusLayout = new LinearLayout.LayoutParams(0, -2, 1);
         statusLayout.setMarginStart(dp(8));
         connectionRow.addView(connection, statusLayout);
         column.addView(connectionRow);
-        status = new TextView(this);
+        status = new TextView(uiContext);
         status.setTextSize(15);
         status.setLineSpacing(0, 1f);
         // Reserve room for board status, command and the three wired status lines.
@@ -303,7 +323,7 @@ public final class MainActivity extends Activity {
         status.setMovementMethod(android.text.method.ScrollingMovementMethod.getInstance());
         status.setPadding(0, dp(5), 0, dp(5));
         column.addView(status);
-        clearFault = new Button(this);
+        clearFault = new Button(uiContext);
         clearFault.setAllCaps(false);
         clearFault.setMinLines(2);
         // Require a continuous one-second hold. Lifting or moving off the control cancels it.
@@ -334,11 +354,11 @@ public final class MainActivity extends Activity {
         int motionButtonHeight = dp(64);
         // The columns identify the motors. Up is always above Down in each column.
         for (int travel = 0; travel < 2; travel++) {
-            LinearLayout row = new LinearLayout(this);
+            LinearLayout row = new LinearLayout(uiContext);
             column.addView(row);
             for (int motor = 0; motor < 2; motor++) {
                 int direction = motor * 2 + travel + 1;
-                Button button = new Button(this);
+                Button button = new Button(uiContext);
                 button.setText(DIRECTIONS[direction]);
                 button.setTextSize(15);
                 LinearLayout.LayoutParams buttonLayout = new LinearLayout.LayoutParams(0, motionButtonHeight, 1);
@@ -349,7 +369,7 @@ public final class MainActivity extends Activity {
                 motion[direction - 1] = button;
             }
         }
-        stop = new Button(this);
+        stop = new Button(uiContext);
         stop.setText("Stop app movement");
         stop.setContentDescription("Stop app movement. The wired controller remains active.");
         stop.setOnClickListener(view -> {
@@ -362,16 +382,16 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams stopLayout = new LinearLayout.LayoutParams(-1, dp(44));
         stopLayout.bottomMargin = dp(6);
         column.addView(stop, stopLayout);
-        LinearLayout travelRow = new LinearLayout(this);
+        LinearLayout travelRow = new LinearLayout(uiContext);
         returnUpright = addHoldButton(travelRow, "Hold to Close", RETURN_UPRIGHT, false);
         extendBoth = addHoldButton(travelRow, "Hold to Open", EXTEND_BOTH, true);
         column.addView(travelRow, new LinearLayout.LayoutParams(-1, dp(54)));
-        temperatureReading = new TextView(this);
-        supplyReading = new TextView(this);
+        temperatureReading = new TextView(uiContext);
+        supplyReading = new TextView(uiContext);
 
         for (int index = 0; index < reverseMotor.length; index++) {
             int motor = index;
-            CheckBox reverse = new CheckBox(this);
+            CheckBox reverse = new CheckBox(uiContext);
             reverse.setText(motor == 0 ? "M1 reverse" : "M2 reverse");
             reverse.setContentDescription("Reverse app controls for motor " + (motor + 1));
             reverse.setTextSize(12);
@@ -385,10 +405,11 @@ public final class MainActivity extends Activity {
                         && preferences.getBoolean(reverseKey(motor), false));
                 }
             });
+            reverse.setChecked(selectedAddress != null && preferences.getBoolean(reverseKey(motor), false));
             reverseMotor[motor] = reverse;
         }
 
-        keepScreenAwake = new CheckBox(this);
+        keepScreenAwake = new CheckBox(uiContext);
         keepScreenAwake.setText("Keep awake");
         keepScreenAwake.setContentDescription("Keep screen awake");
         keepScreenAwake.setTextSize(12);
@@ -399,25 +420,25 @@ public final class MainActivity extends Activity {
             applyKeepScreenAwake(enabled);
         });
 
-        Button privacy = new Button(this);
+        Button privacy = new Button(uiContext);
         privacy.setText("Privacy policy");
         privacy.setAllCaps(false);
         privacy.setTextSize(12);
         privacy.setOnClickListener(view -> {
             try (var stream = getAssets().open("privacy-policy.txt")) {
-                new android.app.AlertDialog.Builder(this)
+                new android.app.AlertDialog.Builder(uiContext)
                     .setTitle("Privacy policy")
                     .setMessage(new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8))
                     .setPositiveButton("Close", null)
                     .show();
             } catch (IOException ignored) {
-                new android.app.AlertDialog.Builder(this)
+                new android.app.AlertDialog.Builder(uiContext)
                     .setMessage("Privacy information is available at ditronix.net/contact.")
                     .setPositiveButton("Close", null)
                     .show();
             }
         });
-        LinearLayout footerLinks = new LinearLayout(this);
+        LinearLayout footerLinks = new LinearLayout(uiContext);
         footerLinks.setGravity(Gravity.CENTER_HORIZONTAL);
         addFooterButton(footerLinks, footerButton("ditronix.net", () -> openWebsite(SITE)));
         addFooterButton(footerLinks, footerButton("GitHub", () -> openWebsite(WREN_GITHUB)));
@@ -425,27 +446,33 @@ public final class MainActivity extends Activity {
         footerLayout.topMargin = dp(16);
         column.addView(footerLinks, footerLayout);
 
-        LinearLayout infoLinks = new LinearLayout(this);
+        LinearLayout infoLinks = new LinearLayout(uiContext);
         infoLinks.setGravity(Gravity.CENTER_HORIZONTAL);
         paintButton(privacy, 0xffe5e8ec, 0xff9aa5b1, 0xff1c1f23);
         addFooterButton(infoLinks, privacy);
         addFooterButton(infoLinks, footerButton("About", this::showAbout));
         column.addView(infoLinks);
 
-        TextView copyright = new TextView(this);
+        TextView copyright = new TextView(uiContext);
         copyright.setText(COPYRIGHT);
         copyright.setTextSize(11);
         copyright.setPadding(0, dp(16), 0, 0);
         copyright.setGravity(Gravity.CENTER);
-        column.addView(new android.view.View(this), new LinearLayout.LayoutParams(0, 0, 1));
-        faultDetails = new TextView(this);
+        column.addView(new android.view.View(uiContext), new LinearLayout.LayoutParams(0, 0, 1));
+        faultDetails = new TextView(uiContext);
         faultDetails.setTextSize(13);
         faultDetails.setVisibility(android.view.View.GONE);
         column.addView(faultDetails);
         addFooterRow(column, supplyReading, temperatureReading);
         column.addView(copyright);
-        showTelemetry(null);
+        supplyReading.setText(supplyText);
+        temperatureReading.setText(temperatureText);
         render();
+        setContentView(scroll);
+        var insetsController = getWindow().getInsetsController();
+        int lightBars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+        if (insetsController != null) insetsController.setSystemBarsAppearance(darkTheme ? 0 : lightBars, lightBars);
     }
 
     // Start on touch down. Stop on release, cancellation or a drag outside the button.
@@ -496,7 +523,7 @@ public final class MainActivity extends Activity {
     }
 
     private Button addHoldButton(LinearLayout row, String title, int command, boolean right) {
-        Button button = new Button(this);
+        Button button = new Button(uiContext);
         button.setText(title);
         button.setAllCaps(false);
         button.setTextSize(14);
@@ -508,7 +535,7 @@ public final class MainActivity extends Activity {
     }
 
     private Button footerButton(String title, Runnable action) {
-        Button button = new Button(this);
+        Button button = new Button(uiContext);
         button.setText(title);
         button.setAllCaps(false);
         button.setTextSize(12);
@@ -525,12 +552,12 @@ public final class MainActivity extends Activity {
 
     private void showAbout() {
         if (held != STOP) requestStop();
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout info = new LinearLayout(this);
+        ScrollView scroll = new ScrollView(uiContext);
+        LinearLayout info = new LinearLayout(uiContext);
         info.setOrientation(LinearLayout.VERTICAL);
         info.setPadding(dp(24), dp(8), dp(24), dp(12));
         scroll.addView(info);
-        TextView description = new TextView(this);
+        TextView description = new TextView(uiContext);
         description.setText(appVersionLabel() + "\nBoard version "
             + (boardVersion == null ? "unavailable" : "v" + boardVersion)
             + "\n\n"
@@ -541,15 +568,15 @@ public final class MainActivity extends Activity {
         addAboutLink(info, "DitroniX shop", SITE + "collections/all", 0xffdcecfb, 0xff286783);
         addAboutLink(info, "WREN project on GitHub", WREN_GITHUB, 0xffeee3f8, 0xff80549b);
         addAboutLink(info, "Contact us", SITE + "pages/contact", 0xffe0f2e8, 0xff34745a);
-        TextView integration = new TextView(this);
+        TextView integration = new TextView(uiContext);
         integration.setText("WREN supports Home Assistant via ESPHome");
         integration.setTextSize(13);
 
-        LinearLayout integrationRow = new LinearLayout(this);
+        LinearLayout integrationRow = new LinearLayout(uiContext);
         integrationRow.setGravity(Gravity.CENTER);
         integrationRow.setPadding(0, dp(4), 0, 0);
         try (java.io.InputStream image = getAssets().open("home-assistant.png")) {
-            ImageView integrationLogo = new ImageView(this);
+            ImageView integrationLogo = new ImageView(uiContext);
             integrationLogo.setImageBitmap(BitmapFactory.decodeStream(image));
             integrationLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             integrationLogo.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -564,33 +591,33 @@ public final class MainActivity extends Activity {
         integrationRow.setFocusable(true);
         integrationRow.setOnClickListener(view -> openWebsite(HOME_ASSISTANT_GITHUB));
         info.addView(integrationRow);
-        TextView configuration = new TextView(this);
+        TextView configuration = new TextView(uiContext);
         configuration.setText("Configuration");
         configuration.setTextSize(15);
         configuration.setPadding(0, dp(12), 0, 0);
         info.addView(configuration);
-        LinearLayout directionOptions = new LinearLayout(this);
+        LinearLayout directionOptions = new LinearLayout(uiContext);
         info.addView(directionOptions);
         for (int index = 0; index < reverseMotor.length; index++) {
             CheckBox reverse = reverseMotor[index];
             CheckBox option = addAboutOption(directionOptions, "Motor " + (index + 1) + " reverse", reverse);
             aboutReverseMotor[index] = option;
         }
-        LinearLayout displayOptions = new LinearLayout(this);
+        LinearLayout displayOptions = new LinearLayout(uiContext);
         info.addView(displayOptions);
         addAboutOption(displayOptions, "Keep awake", keepScreenAwake);
         CheckBox aboutTheme = addAboutOption(displayOptions, "Dark theme", darkThemeToggle);
-        TextView credit = new TextView(this);
+        TextView credit = new TextView(uiContext);
         credit.setText("DitroniX Ltd · Dave Williams · Kent, UK");
         credit.setTextSize(12);
         credit.setPadding(0, dp(12), 0, 0);
         info.addView(credit);
-        TextView copyright = new TextView(this);
+        TextView copyright = new TextView(uiContext);
         copyright.setText(COPYRIGHT);
         copyright.setTextSize(12);
         copyright.setPadding(0, dp(4), 0, 0);
         info.addView(copyright);
-        var aboutDialog = new android.app.AlertDialog.Builder(this)
+        var aboutDialog = new android.app.AlertDialog.Builder(uiContext)
             .setOnDismissListener(dialog -> java.util.Arrays.fill(aboutReverseMotor, null))
             .setTitle("About WREN C5 BLE Demo")
             .setView(scroll)
@@ -616,7 +643,7 @@ public final class MainActivity extends Activity {
     }
 
     private CheckBox addAboutOption(LinearLayout panel, String label, CheckBox mainOption) {
-        CheckBox option = new CheckBox(this);
+        CheckBox option = new CheckBox(uiContext);
         option.setText(label);
         option.setTextSize(14);
         option.setChecked(mainOption.isChecked());
@@ -642,7 +669,7 @@ public final class MainActivity extends Activity {
         left.setTextSize(13);
         right.setTextSize(13);
         right.setGravity(Gravity.END);
-        var row = new LinearLayout(this);
+        var row = new LinearLayout(uiContext);
         row.setGravity(Gravity.TOP);
         row.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
         var rightLayout = new LinearLayout.LayoutParams(-2, -2);
@@ -778,7 +805,7 @@ public final class MainActivity extends Activity {
         String name = advertisedName == null
             ? "WREN C5 " + address.replace(":", "").substring(6)
             : advertisedName;
-        Button choice = new Button(this);
+        Button choice = new Button(uiContext);
         choice.setAllCaps(false);
         choice.setText(name + "\n" + address);
         choice.setOnClickListener(view -> selectBoard(device, name, address));
@@ -827,16 +854,16 @@ public final class MainActivity extends Activity {
     }
 
     private void showBoardSearch() {
-        ScrollView scroll = new ScrollView(this);
-        boardChoices = new LinearLayout(this);
+        ScrollView scroll = new ScrollView(uiContext);
+        boardChoices = new LinearLayout(uiContext);
         boardChoices.setOrientation(LinearLayout.VERTICAL);
         boardChoices.setPadding(dp(24), dp(8), dp(24), dp(8));
         scroll.addView(boardChoices);
-        searchMessage = new TextView(this);
+        searchMessage = new TextView(uiContext);
         searchMessage.setText("Searching for nearby WREN C5 boards…");
         boardChoices.addView(searchMessage);
 
-        searchDialog = new android.app.AlertDialog.Builder(this)
+        searchDialog = new android.app.AlertDialog.Builder(uiContext)
             .setTitle("Find your WREN")
             .setView(scroll)
             .setNegativeButton("Close", null)
@@ -1187,8 +1214,9 @@ public final class MainActivity extends Activity {
         else if (latched) clearFault.setText((flags & 0x40) == 0
             ? alertTitle() + "\nUse PROGRAM at the board" : alertTitle());
         else if (hasAlert()) clearFault.setText(alertTitle());
-        else if (flags == UNKNOWN) clearFault.setText("Alert status unknown");
+        else if (selectedAddress == null) clearFault.setText("Not connected");
         else if (!authenticated) clearFault.setText("Checking board status");
+        else if (flags == UNKNOWN) clearFault.setText("Alert status unknown");
         else {
             String normalStatus = "Board status normal";
             boolean motorOneReversed = reverseMotor[0].isChecked();
@@ -1306,7 +1334,7 @@ public final class MainActivity extends Activity {
         close("Could not verify command access. Search for WREN C5 to retry.");
         if (!foreground || isFinishing()) return;
 
-        new android.app.AlertDialog.Builder(this)
+        new android.app.AlertDialog.Builder(uiContext)
             .setTitle("Could not verify WREN access")
             .setMessage(reason + "\n\nTry searching again. If the problem repeats, open Bluetooth settings, "
                 + "forget " + name + ", then return here and select it again. Enter 000000 if Android asks.")

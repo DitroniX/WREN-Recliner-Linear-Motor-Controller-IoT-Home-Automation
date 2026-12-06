@@ -46,6 +46,10 @@ A native Android 13+ bench app for the WREN C5 BLE firmware. The app uses direct
 | [wren_logo.png](app/src/main/assets/wren_logo.png) | Image shown at the top of the screen. |
 | [app/build.gradle](app/build.gradle) | Android SDK levels, package ID, versionCode and versionName. Keep the package ID for an in-place update. |
 
+## Download the Android app
+
+The [signed APK](WREN%20C5%20BLE%20Demo.apk) installs WREN C5 BLE Demo v1.2612.6 on Android 13 or later.
+
 ## Build a test APK
 
 1. Open the WREN C5 BLE Demo Android directory in Android Studio. In SDK Manager, install **Android SDK Platform 36**. Install **Android SDK Platform-Tools** if you want to deploy using ADB.

@@ -10,8 +10,8 @@ android {
         applicationId 'net.ditronix.wrenc5bledemo'
         minSdk 33
         targetSdk 36
-        versionCode 28
-        versionName '1.2612.5'
+        versionCode 29
+        versionName '1.2612.6'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
