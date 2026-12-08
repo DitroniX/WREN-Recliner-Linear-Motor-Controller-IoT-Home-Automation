@@ -40,6 +40,47 @@ Code/WREN C5 Home/OTA/
 ```
 
 
+### Example OTA manifest
+
+This draft shows how a future `1.2612.3` release for hardware `1.2611.105` would be described in `OTA/1.2611.105/manifest.json`. Replace the checksum placeholder before publishing.
+
+```json
+{
+  "name": "WREN C5 Home",
+  "version": "1.2612.3",
+  "builds": [
+    {
+      "chipFamily": "ESP32-C5",
+      "ota": {
+        "path": "WREN-C5-Home-fw-1.2612.3-hw-1.2611.105-ota.bin",
+        "md5": "<replace with the 32-character MD5 of the OTA binary>",
+        "summary": "Describe what changed in firmware 1.2612.3.",
+        "release_url": "https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board#firmware-downloads"
+      }
+    }
+  ]
+}
+```
+
+| Field | What to do for the next firmware release |
+| --- | --- |
+| `version` | Set it to the firmware version built into the new OTA binary. |
+| `builds[0].ota.path` | Enter the exact filename of the new app-only OTA binary in the same folder as the manifest. |
+| `builds[0].ota.md5` | Calculate a new MD5 from the final OTA binary and paste the 32 hexadecimal characters. |
+| `builds[0].ota.summary` | Describe what changed in this release. |
+| `builds[0].ota.release_url` | Update it if the release notes move or get a version-specific page. |
+| `name` and `builds[0].chipFamily` | Keep these values for WREN C5 Home on ESP32-C5. |
+
+From the folder containing the final OTA binary, run this in PowerShell:
+
+```powershell
+$ota = '.\WREN-C5-Home-fw-1.2612.3-hw-1.2611.105-ota.bin'
+(Get-FileHash -LiteralPath $ota -Algorithm MD5).Hash.ToLowerInvariant()
+```
+
+Use MD5 in `manifest.json`. The separate [SHA-256 checksum list](SHA256SUMS.txt) is for download verification and has one entry per published binary. Add a SHA-256 entry for each new binary, then publish the OTA binary and its updated manifest together so the manifest points to an available file.
+
+
 ## Before you flash
 
 Use the merged factory image for a blank compatible board or a planned fresh installation. It contains the bootloader, partition table and application, and is written at **0x0**. Record any existing board settings before a fresh installation and leave full-chip erase off unless you intend to clear the device.
