@@ -21,6 +21,25 @@ Boards on 1.2612.1 need the 1.2612.2 USB factory bootstrap once. It installs bot
 
 After Wi-Fi and the ESPHome integration are set up, open the WREN device in Home Assistant. When a release is offered under **WREN C5 Home Firmware**, select **Update** while the motors are stopped. The board downloads the app image over Wi-Fi and restarts. Check that Home Assistant reconnects and reports the new version.
 
+### OTA folders by hardware revision
+
+Each board checks the OTA manifest for its hardware revision. The folder name is the hardware revision, and the manifest identifies the firmware release offered to that revision.
+
+- **Firmware update for existing hardware.** To offer firmware `1.2612.3` to boards with hardware `1.2611.105`, add the new OTA binary to `OTA/1.2611.105/`. Update that folder's existing `manifest.json` with the new firmware version, binary filename and checksum.
+- **New hardware revision.** For hardware `1.2611.106`, add `OTA/1.2611.106/` alongside `OTA/1.2611.105/`. Give it its own manifest and compatible OTA binary, and configure firmware for the new board to check that manifest.
+
+```text
+Code/WREN C5 Home/OTA/
+├── 1.2611.105/
+│   ├── manifest.json
+│   ├── WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin
+│   └── WREN-C5-Home-fw-1.2612.3-hw-1.2611.105-ota.bin  (example update)
+└── 1.2611.106/                                        (example hardware)
+    ├── manifest.json
+    └── WREN-C5-Home-fw-1.2612.3-hw-1.2611.106-ota.bin  (example binary)
+```
+
+
 ## Before you flash
 
 Use the merged factory image for a blank compatible board or a planned fresh installation. It contains the bootloader, partition table and application, and is written at **0x0**. Record any existing board settings before a fresh installation and leave full-chip erase off unless you intend to clear the device.
