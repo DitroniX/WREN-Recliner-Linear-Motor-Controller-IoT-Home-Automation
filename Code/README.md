@@ -9,7 +9,8 @@ Other pages [Home Assistant Dev](https://github.com/DitroniX/Home-Assistant-Dev/
 ## WREN C5 firmware and apps
 
 | [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) | [WREN C5 Home](WREN%20C5%20Home/) |
-| --- | --- |
+| :---: | :---: |
+| <a href="WREN%20C5%20BLE%20Demo/"><img src="WREN%20C5%20BLE%20Demo/Images/WREN%20C5%20BLE%20Demo.png" width="460" alt="WREN C5 BLE Demo overview"></a> | <a href="WREN%20C5%20Home/"><img src="WREN%20C5%20Home/Images/WREN%20C5%20Home.png" width="460" alt="WREN C5 Home overview"></a> |
 | Bluetooth LE demonstration for Android and Windows, with example firmware and source code. | Home firmware for new WREN C5 boards. Use the wired handset, the Android app over Bluetooth LE, or Home Assistant via ESPHome. |
 | [Demo quick start and downloads](WREN%20C5%20BLE%20Demo/Readme.md) · [BLE Demo operating guide (PDF)](WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf) | [Home quick start and Android tester links](WREN%20C5%20Home/README.md) · [Home board firmware and flashing guide](WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md) |
 | Android APK and Windows installer available from the Demo page. | Android app available through Google Play closed testing. The revised Windows app is pending. |
