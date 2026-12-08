@@ -8,7 +8,7 @@ WREN C5 controls one or two compatible low-voltage DC linear actuators in electr
 
 The WREN C5 Home app gives you direct Bluetooth control from a compatible Android phone or tablet. With Home Assistant set up, you can also control WREN from a web browser or the Home Assistant app, and add voice control or compatible assistive controls.
 
-<a href="https://ditronix.net/collections/all?filter.v.price.lte=&amp;product_search=wren"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="32%"></a>
+<a href="https://ditronix.net/collections/all?filter.v.price.lte=&amp;product_search=wren"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="30%"></a>
 
 **Examples**
 
@@ -22,13 +22,14 @@ The WREN C5 Home app gives you direct Bluetooth control from a compatible Androi
 - [Setup guides and tutorials](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki)
 - [FAQs](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ)
 - [Code examples](Code/)
-- [Community discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
 - [Home Assistant and ESPHome integrations](https://github.com/DitroniX/Home-Assistant-Dev)
 - [Project updates](#updates)
 
-<br clear="all"><br>
+<br clear="all">
 
-**Under the hood.** WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Use dual-band Wi-Fi for Home Assistant or wired RS-485 to link boards. The [Bluetooth demo apps](Code/WREN%20C5%20BLE%20Demo/) let you test movement and check board readings during setup.
+### Under the hood
+
+WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Use dual-band Wi-Fi for Home Assistant or wired RS-485 to link boards. The [Bluetooth demo apps](Code/WREN%20C5%20BLE%20Demo/) let you test movement and check board readings during setup.
 
 ## What does WREN control?
 
