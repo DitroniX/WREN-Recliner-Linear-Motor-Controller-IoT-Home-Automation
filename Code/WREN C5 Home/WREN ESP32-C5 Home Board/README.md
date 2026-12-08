@@ -46,15 +46,19 @@ Compare the hash with the supplied checksum before flashing. Wait for esptool to
 
 **On a freshly provisioned board**
 
-- **Port:** Off. RS485 and DMX are disabled.
+- **Port:** ◉ Off (selected) · ○ RS485 (disabled) · ○ DMX (disabled).
 - **RS485 address:** Unassigned.
-- **Wired timed-close shortcuts:** Enabled.
+- ☑ **Wired timed-close shortcuts** (ticked).
 
 **On a fresh Android app install with no saved settings**
 
-- **Motor 1 reverse** and **Motor 2 reverse:** Unticked.
-- **Keep awake** and **Dark theme:** Ticked.
-- **Auto-connect on open** and **Show handset icons:** Ticked.
+- ☐ **Motor 1 reverse** (unticked).
+- ☐ **Motor 2 reverse** (unticked).
+- ☑ **Keep awake** (ticked).
+- ☑ **Dark theme** (ticked).
+- ☑ **Auto-connect on open** (ticked).
+- ☑ **Show handset icons** (ticked).
+
 
 The app can retain its previous settings when only the board is reflashed.
 
