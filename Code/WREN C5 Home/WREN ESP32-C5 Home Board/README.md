@@ -30,7 +30,7 @@ The app-only `-ota.bin` is for **Home Assistant firmware updates**. If your boar
 
 Boards on 1.2612.1 need the 1.2612.2 USB factory bootstrap once. It installs both the OTA-enabled application and the rollback-capable bootloader. Record existing settings before using the merged factory image so you can reconfigure the board if needed.
 
-After Wi-Fi and the ESPHome integration are set up, open the WREN device in Home Assistant. When a release is offered under **WREN C5 Home Firmware**, select **Update** while the motors are stopped. The board downloads the app image over Wi-Fi and restarts. Check that Home Assistant reconnects and reports the new version.
+Once connected to Wi-Fi, the board checks for firmware updates automatically. To install an available release, open the WREN device in Home Assistant and select **Update** under **WREN C5 Home Firmware** while the motors are stopped. The board downloads the app image over Wi-Fi and restarts. Check that Home Assistant reconnects and reports the new version.
 
 ### OTA folders by hardware revision
 
