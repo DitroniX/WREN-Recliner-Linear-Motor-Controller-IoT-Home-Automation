@@ -29,7 +29,23 @@ WREN C5 controls compatible DC linear actuators in electric recliners, adjustabl
 
 **Mains and battery power.** WREN C5 can control compatible electric recliners powered by a mains adapter or a rechargeable battery pack. In either setup, WREN connects to the low-voltage DC side of the recliner. If the chair has battery backup, it can still recline when unplugged or during a power cut, provided the battery supplies the same DC connection used by WREN. Check the supply voltage, available motor current and connector pinout before fitting.
 
-C:\Users\DXPC
+## WREN C5 Home
+
+WREN C5 Home is the complete application and comes preinstalled on new WREN C5 boards. Use the existing wired controls, connect over Bluetooth LE with the Android app, or add the board to Home Assistant over Wi-Fi via ESPHome.
+
+[![WREN C5 Home overview](Code/WREN%20C5%20Home/Images/WREN%20C5%20Home.png)](Code/WREN%20C5%20Home/)
+
+<h3 align="center"><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the WREN C5 Home Android Closed Test</a></h3>
+
+<p align="center"><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img src="Code/WREN%20C5%20Home/Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to join the WREN C5 Home Android closed test" width="220"></a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open Google Play after joining</a></p>
+
+[Home Quick Start](Code/WREN%20C5%20Home/) · [Board Firmware & Flashing Guide](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md)
+
+## Development
+
+### WREN C5 BLE Demo
+
+Use the BLE Demo for basic testing, development and board bring-up. It includes example firmware and Bluetooth tools for Android and Windows.
 
 [![WREN C5 BLE Demo integration](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20C5%20BLE%20Demo.png)](Code/WREN%20C5%20BLE%20Demo/)
 
