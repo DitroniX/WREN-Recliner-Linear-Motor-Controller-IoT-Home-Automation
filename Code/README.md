@@ -6,15 +6,18 @@ Other pages [Home Assistant Dev](https://github.com/DitroniX/Home-Assistant-Dev/
 
 ------------
 
-This folder contains Example Source Code.
+## WREN C5 firmware and apps
 
-## WREN C5 BLE Demo
+| [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) | [WREN C5 Home](WREN%20C5%20Home/) |
+| --- | --- |
+| Bluetooth LE demonstration for Android and Windows, with example firmware and source code. | Home firmware for new WREN C5 boards. Use the wired handset, the Android app over Bluetooth LE, or Home Assistant via ESPHome. |
+| [Demo quick start and downloads](WREN%20C5%20BLE%20Demo/Readme.md) · [BLE Demo operating guide (PDF)](WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf) | [Home quick start and Android tester links](WREN%20C5%20Home/README.md) · [Home board firmware and flashing guide](WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md) |
+| Android APK and Windows installer available from the Demo page. | Android app available through Google Play closed testing. The revised Windows app is pending. |
 
-The [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) pairs an Android 13 or later phone with the WREN ESP32-C5 over Bluetooth. The demo includes PlatformIO firmware and an Android app for controlling both actuators, seeing wired button activity and fault status, and checking board temperature and supply voltage. Start with the [operating guide](WREN%20C5%20BLE%20Demo/Readme.md), download the [GitHub APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk) or get it from the [Google Play closed test](https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo) for over-the-air updates, or print the [A4 guide with the download QR code](WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf).
+## Developer examples
 
-| Android | Windows |
-| :---: | :---: |
-| <img src="WREN%20C5%20BLE%20Demo/Images/WREN%20Demonstration%20Android.png" alt="Android WREN demo connected to the board" height="600"> | <img src="WREN%20C5%20BLE%20Demo/Images/WREN%20Windows%20connected%202026-12-06.png" alt="Windows WREN demo connected to the board" height="600"> |
+The [Arduino](Arduino/) and [PlatformIO](PlatformIO/) folders contain source examples for board bring-up and development.
+
 
   The purpose of the test code is to cycle through the various main functions of the board, as shown below, as part of board bring up testing.
 
