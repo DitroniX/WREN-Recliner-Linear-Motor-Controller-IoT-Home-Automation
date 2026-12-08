@@ -8,6 +8,8 @@ After adding the board to Home Assistant over Wi-Fi, you can control it from a w
 
 Firmware **1.2612.4** provides a read-only status dashboard at the board’s Wi-Fi IP address. Find the address in **About** in the Android app. [OTA release history](OTA/README.md)
 
+**Android closed test update.** Version **1.2612.4 (build 63)** was submitted on 8 December 2026 with the updated About panel and the DitroniX App Privacy link. It will reach eligible testers after Google Play approval. [Release status](../../README.md#updates)
+
 ## WREN C5 Home comes pre-installed
 
 All new WREN C5 boards ship with WREN C5 Home firmware already installed.
