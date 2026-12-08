@@ -23,6 +23,14 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
 
 <br clear="all">
 
+## What does WREN control?
+
+WREN C5 controls compatible DC linear actuators in electric recliners, adjustable beds and greenhouse vents.
+
+**Mains and battery power.** WREN C5 can control compatible electric recliners powered by a mains adapter or a rechargeable battery pack. In either setup, WREN connects to the low-voltage DC side of the recliner. If the chair has battery backup, it can still recline when unplugged or during a power cut, provided the battery supplies the same DC connection used by WREN. Check the supply voltage, available motor current and connector pinout before fitting.
+
+C:\Users\DXPC
+
 [![WREN C5 BLE Demo integration](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20C5%20BLE%20Demo.png)](Code/WREN%20C5%20BLE%20Demo/)
 
 [![WREN C5 BLE Demo Android app gallery](Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20app%20gallery.png)](Code/WREN%20C5%20BLE%20Demo/)
@@ -32,24 +40,16 @@ The examples below also cover adjustable beds, greenhouse vents and tilting sola
 <p align="center">
   <strong>Download WREN C5 BLE Demo</strong><br>
   <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.7/WREN%20C5%20BLE%20Demo%201.2612.7%20Setup%20x64.msi">Windows installer (.msi)</a><br>
-  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Google Play Alpha</a><br>
+  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Join the BLE Demo Android test</a><br>
   <a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk">Direct Android APK</a><br><br>
-  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20APK%20QR.png" alt="Scan to join the Android Google Play Alpha test" width="288"></a>
+  <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img src="Code/WREN%20C5%20BLE%20Demo/Images/WREN%20Android%20APK%20QR.png" alt="Scan to join the WREN C5 BLE Demo Android test" width="288"></a>
 </p>
 
 <br clear="all">
 
 [![WREN Board](Datasheets%20and%20Information/WREN%20-%20Board.png)](https://ditronix.net/collections/all?filter.v.price.lte=&product_search=wren)
 
-
-
-### What does WREN Control?
-
-**WREN** controls Linear Motors, which are typically used to raise/lower, Electric Recliners and Beds, or open/close Window Vents on Greenhouses.
-
-**Mains and battery power.** WREN C5 can control compatible electric recliners powered by a mains adapter or a rechargeable battery pack. In either setup, WREN connects to the low-voltage DC side of the recliner. If the chair has battery backup, it can still recline when unplugged or during a power cut, provided the battery supplies the same DC connection used by WREN. Check the supply voltage, available motor current and connector pinout before fitting.
-
-#### Assistive technology and chair controls
+## Assistive technology and chair controls
 
 WREN C5 can add another way to adjust a compatible electric recliner if reaching the side buttons or holding the handset is difficult. The existing controls remain available.
 
