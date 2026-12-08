@@ -39,7 +39,7 @@ Compare the hash with the supplied checksum before flashing. Wait for esptool to
 ## After flashing
 
 - Open a serial monitor on the board port at **115200 baud**. Press **RESET** if the monitor missed the startup output.
-- Search in the WREN C5 Home Android app. Select the board by its name or short ID and check in **About** for firmware **1.2612.1** and hardware **1.2611.105**. Verify that motion reports **Stopped** before reconnecting the loads. If an old Bluetooth bond prevents pairing, forget the WREN device in Android Bluetooth settings and pair again.
+- Search in the WREN C5 Home Android app. Select the board by its name or short ID and open **About**. Check that the reported firmware version matches the [download table](#firmware-downloads) entry for the binary you flashed and that the reported hardware version matches the revision marked on your board. Verify that motion reports **Stopped** before reconnecting the loads. If an old Bluetooth bond prevents pairing, forget the WREN device in Android Bluetooth settings and pair again.
 - On a fresh installation, Port starts **Off** and the RS485 address is unassigned. For Home Assistant, provision Wi-Fi under **Configuration → Wi-Fi setup for Home Assistant**, then add WREN under **Discovered** in Home Assistant.
 
 [WREN C5 Home](../README.md) · [Quick guide](../Documents/Quick%20Guide.md) · [Windows app status](../WREN%20C5%20Home%20Windows/README.md)
