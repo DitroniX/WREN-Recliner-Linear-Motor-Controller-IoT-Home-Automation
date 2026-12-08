@@ -1,10 +1,40 @@
 # WREN ESP32-C5 Home board firmware
 
-Board firmware **1.2612.1** for board hardware **1.2611.105**.
+Use this firmware to set up a compatible WREN C5 for wired operation, direct Bluetooth control with the WREN C5 Home Android app, and optional Home Assistant control through ESPHome.
 
-1. [Download the factory binary](firmware.factory.bin?raw=true) and compare it with the [SHA-256 checksum](SHA256SUMS.txt).
-2. Disconnect the motor loads, connect the board by USB, and select its serial port in an ESP32-C5-compatible flasher.
-3. For the first flash on a blank compatible board, select the factory binary and write it at address `0x0`.
-4. Restart the board. Follow the [WREN C5 Home quick guide](../Documents/Quick%20Guide.md) for Bluetooth and optional Wi-Fi setup.
+- **Board firmware:** 1.2612.1
+- **Board hardware:** 1.2611.105 with the ESP32-C5-WROOM-1-N8R8 module
+- **Downloads:** [Factory binary](firmware.factory.bin?raw=true) and [SHA-256 checksum](SHA256SUMS.txt)
 
-The factory image is intended for first installation. Check the board hardware and back up any existing settings before using it on a previously configured board.
+## Before you flash
+
+Use the merged factory image for a blank compatible board or a planned fresh installation. It contains the bootloader, partition table and application, and is written at **0x0**. Record any existing board settings before a fresh installation and leave full-chip erase off unless you intend to clear the device.
+
+Disconnect the motor loads, connect the board with a USB data cable, and close any app using its serial port. In Windows, use **Device Manager → Ports (COM & LPT)** to identify the WREN COM port. USB power is sufficient to check startup and Bluetooth. Motor operation requires an in-range motor supply.
+
+## Option 1 - Flash with PowerShell and esptool
+
+Save the binary to a folder on your PC and open PowerShell in that folder. Substitute your WREN serial port for **COM5**.
+
+```powershell
+Get-FileHash .\firmware.factory.bin -Algorithm SHA256
+py -m pip install --upgrade esptool
+py -m esptool --chip esp32c5 --port COM5 --baud 921600 write-flash 0x0 .\firmware.factory.bin
+```
+
+Compare the hash with the supplied checksum before flashing. Wait for esptool to verify the write. If the connection is unreliable, retry at **460800 baud**. If the writer cannot enter the bootloader automatically, hold **BOOT**, tap **RESET**, and release **BOOT** before retrying.
+
+## Option 2 - Espressif Flash Download Tool for Windows
+
+1. Open the [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/all) and select **ESP32-C5**, **Develop**, and **UART**.
+2. Select the downloaded factory binary in the first row and enable that row. Set the address to **0x0** and enable **DoNotChgBin** to retain the image settings.
+3. Select the WREN COM port and **921600 baud**, then click **START**. Wait for **FINISH**. Retry at **460800 baud** if needed.
+4. Close the tool to release the COM port, then reset the board.
+
+## After flashing
+
+- Open a serial monitor on the board port at **115200 baud**. Press **RESET** if the monitor missed the startup output.
+- Search in the WREN C5 Home Android app. Select the board by its name or short ID and check in **About** for firmware **1.2612.1** and hardware **1.2611.105**. Verify that motion reports **Stopped** before reconnecting the loads. If an old Bluetooth bond prevents pairing, forget the WREN device in Android Bluetooth settings and pair again.
+- On a fresh installation, Port starts **Off** and the RS485 address is unassigned. For Home Assistant, provision Wi-Fi under **Configuration → Wi-Fi setup for Home Assistant**, then add WREN under **Discovered** in Home Assistant.
+
+[WREN C5 Home](../README.md) · [Quick guide](../Documents/Quick%20Guide.md) · [Windows app status](../WREN%20C5%20Home%20Windows/README.md)
