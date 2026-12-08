@@ -18,12 +18,12 @@ Other pages [Home Assistant Dev](https://github.com/DitroniX/Home-Assistant-Dev/
     <td width="50%" align="center"><a href="WREN%20C5%20Home/"><img src="WREN%20C5%20Home/Images/WREN%20C5%20Home.png" width="400" alt="WREN C5 Home overview"></a></td>
   </tr>
   <tr>
-    <td width="50%" align="center">Bluetooth LE demo for Android and Windows.<br>Includes example firmware and source code.</td>
-    <td width="50%" align="center">Wired and Android Bluetooth control.<br>Home Assistant support via ESPHome.</td>
+    <td width="50%" align="center">For basic testing, development and board bring-up.<br>Includes example firmware, source code and<br>Bluetooth LE tools for Android and Windows.</td>
+    <td width="50%" align="center">The full application for everyday control.<br>Ships preinstalled on new WREN C5 boards, ready to use.<br>Supports the wired handset, Bluetooth LE on Android<br>and Home Assistant via ESPHome.</td>
   </tr>
   <tr>
     <td width="50%" align="center"><a href="WREN%20C5%20BLE%20Demo/Readme.md">Quick start and downloads</a><br><a href="WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf">Operating guide (PDF)</a><br>Android APK and Windows installer available.</td>
-    <td width="50%" align="center"><a href="WREN%20C5%20Home/README.md">Quick start and Android closed test</a><br><a href="WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md">Board firmware and flashing guide</a><br>Revised Windows app pending.</td>
+    <td width="50%" align="center"><a href="WREN%20C5%20Home/README.md">Quick start</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Download the Android app on Google Play</a><br><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the Android closed test</a><br><a href="WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md">Board firmware and flashing guide</a><br>Windows app for Home in development.</td>
   </tr>
 </table>
 
