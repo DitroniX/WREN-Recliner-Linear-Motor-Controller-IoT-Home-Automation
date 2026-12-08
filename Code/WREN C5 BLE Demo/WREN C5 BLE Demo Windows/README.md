@@ -6,6 +6,15 @@ Use the [BLE Demo quick start](../Readme.md) if you still need to set up the boa
 
 ![Windows app connected to a WREN board](../Images/WREN%20Windows%20connected%202026-12-06.png)
 
+## Windows downloads
+
+| App version | Status | Windows x64 installer | Portable files |
+| --- | --- | --- | --- |
+| **1.2612.7** | Current | [Download MSI](Release%201.2612.7/WREN%20C5%20BLE%20Demo%201.2612.7%20Setup%20x64.msi?raw=true) | [Release folder](Release%201.2612.7/) |
+| 1.2612.6 | Archived | [Download MSI](Archive/Release%201.2612.6/WREN%20C5%20BLE%20Demo%201.2612.6%20Setup%20x64.msi?raw=true) | [Release folder](Archive/Release%201.2612.6/) |
+| 1.2612.5 | Archived | — | [Release folder](Archive/Release%201.2612.5/) |
+
+
 ## Install the Windows app
 
 Use an x64 PC with Bluetooth Low Energy running Windows 10 version 2004 or later, or Windows 11.

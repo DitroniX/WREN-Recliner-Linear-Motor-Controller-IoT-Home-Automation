@@ -34,6 +34,8 @@ Once connected to Wi-Fi, the board checks for firmware updates automatically. To
 
 [Compare Home Assistant OTA and USB update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png)
 
+[View the OTA firmware release history](../OTA/README.md)
+
 ### OTA folders by hardware revision
 
 Each board checks the OTA manifest for its hardware revision. The folder name is the hardware revision, and the manifest identifies the firmware release offered to that revision.
