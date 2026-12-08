@@ -22,8 +22,8 @@ Other pages [Home Assistant Dev](https://github.com/DitroniX/Home-Assistant-Dev/
     <td width="50%" align="center">The full application for everyday control.<br>Ships preinstalled on new WREN C5 boards, ready to use.<br>Supports the wired handset, Bluetooth LE on Android<br>and Home Assistant via ESPHome.</td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="WREN%20C5%20BLE%20Demo/Readme.md">Quick start and downloads</a><br><a href="WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf">Operating guide (PDF)</a><br>Android APK and Windows installer available.</td>
-    <td width="50%" align="center"><a href="WREN%20C5%20Home/README.md">Quick start</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Download the Android app on Google Play</a><br><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the Android closed test</a><br><a href="WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md">Board firmware and flashing guide</a><br>Windows app for Home in development.</td>
+    <td width="50%" align="center"><h3><a href="WREN%20C5%20BLE%20Demo/Readme.md">Quick Start &amp; Downloads</a></h3><a href="WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf">Operating guide (PDF)</a><br>Android APK and Windows installer available.</td>
+    <td width="50%" align="center"><h3><a href="WREN%20C5%20Home/README.md">Quick Start &amp; Downloads</a></h3><h3><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the Android Closed Test</a></h3><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Install from Google Play after joining</a><h3><a href="WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md">Board Firmware &amp; Flashing Guide</a></h3>Windows app for Home in development.</td>
   </tr>
 </table>
 
