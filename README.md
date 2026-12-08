@@ -19,11 +19,14 @@ The WREN C5 Home app gives you direct Bluetooth control from a compatible Androi
 
 **Help and setup**
 
-[Setup guides and tutorials](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki) · [FAQs](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ) · [Code examples](Code/)
+- [Setup guides and tutorials](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki)
+- [FAQs](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ)
+- [Code examples](Code/)
+- [Community discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
+- [Home Assistant and ESPHome integrations](https://github.com/DitroniX/Home-Assistant-Dev)
+- [Project updates](#updates)
 
-[Community discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions) · [Home Assistant and ESPHome integrations](https://github.com/DitroniX/Home-Assistant-Dev) · [Project updates](#updates)
-
-<br clear="all">
+<br clear="all"><br>
 
 **Under the hood.** WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Use dual-band Wi-Fi for Home Assistant or wired RS-485 to link boards. The [Bluetooth demo apps](Code/WREN%20C5%20BLE%20Demo/) let you test movement and check board readings during setup.
 
