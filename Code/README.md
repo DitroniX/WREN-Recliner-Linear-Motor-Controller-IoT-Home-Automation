@@ -28,6 +28,8 @@ Other pages [Home Assistant Dev](https://github.com/DitroniX/Home-Assistant-Dev/
 </table>
 
 
+### [Join the WREN C5 Home Android Closed Test](https://play.google.com/apps/testing/net.ditronix.wrenc5home)
+
 ## Developer examples
 
 The [Arduino](Arduino/) and [PlatformIO](PlatformIO/) folders contain source examples for board bring-up and development.
