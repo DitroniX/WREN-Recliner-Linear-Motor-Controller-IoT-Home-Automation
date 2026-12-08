@@ -259,6 +259,8 @@ Looking for the original ESP8266 board? See the [WREN 12S project](https://githu
 
 ## Updates
 
+-   26-12-08 - Submitted **WREN C5 Home for Android 1.2612.4 (build 63)** to Google Play closed testing. About now groups live supply voltage, board temperature and device details. The app and Play listing link to the dedicated DitroniX App Privacy page. The update will reach eligible testers after Play approval. [Join the closed test](https://play.google.com/apps/testing/net.ditronix.wrenc5home) · [DitroniX App Privacy](https://ditronix.net/pages/app-privacy)
+
 -   26-12-08 - Released **WREN C5 Home 1.2612.4** for hardware **1.2611.105**. Adds the read-only browser dashboard and Home Assistant connection status in the Android app. [OTA release history](Code/WREN%20C5%20Home/OTA/README.md) · [USB factory download and flashing guide](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md#start-here)
 
 -   26-12-08 - Added over-the-air firmware updates in Home Assistant with **WREN C5 Home 1.2612.2**. The board checks automatically over Wi-Fi. Select **Update** under **WREN C5 Home Firmware** to install a release. [Update guide and screenshot](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options)
