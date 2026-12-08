@@ -39,10 +39,16 @@ WREN C5 is a compact ESP32-C5 controller board for compatible low-voltage linear
 
 ### Board firmware download
 
-**[Download the WREN C5 Home 1.2612.2 factory binary](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true)** for hardware **1.2611.105**. Released **8 December 2026**. [USB flashing instructions](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash)
+**[Download the WREN C5 Home 1.2612.4 factory binary](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)** for hardware **1.2611.105**. Released **8 December 2026**. [USB flashing instructions](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash)
 
 
 With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options) · [OTA firmware release history](Code/WREN%20C5%20Home/OTA/README.md) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png)
+
+### Board status in a browser
+
+Firmware **1.2612.4** adds a read-only dashboard. On the same network, enter the board’s Wi-Fi IP address in a browser. Find the address in **About** in the Android app. The dashboard shows motor output state, motion source, supply voltage, temperature, board details and connection status. It refreshes about every three seconds.
+
+The Android app now reports the board’s Home Assistant connection status. [OTA firmware release history](Code/WREN%20C5%20Home/OTA/README.md)
 
 ### Home Assistant integration
 
@@ -102,6 +108,7 @@ Use the BLE Demo for basic testing, development and board bring-up. It includes 
 | Windows app | Demo installer available for matching Demo firmware | Home-compatible Windows app in development |
 | Wi-Fi setup | — | Optional board Wi-Fi setup from Android, using a Wi-Fi QR code or manual entry. [Setup guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home#quick-start) |
 | Home Assistant | — | Appears under **Discovered** as an [ESPHome device](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home#quick-start). Add it for local motor controls, status and diagnostics via Wi-Fi |
+| Board-hosted browser status | — | Read-only dashboard at the board’s Wi-Fi IP address, with live motor output and board diagnostics |
 | Browser, iPhone and iPad | — | Control via the Home Assistant dashboard in a browser or the Home Assistant app |
 | [RS485](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control) and [DMX](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/DMX-Control) | — | Provisional port options. [RS485 wiring and control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control). Off by default |
 
@@ -251,6 +258,8 @@ The latest release of **WREN** includes:
 Looking for the original ESP8266 board? See the [WREN 12S project](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller).
 
 ## Updates
+
+-   26-12-08 - Released **WREN C5 Home 1.2612.4** for hardware **1.2611.105**. Adds the read-only browser dashboard and Home Assistant connection status in the Android app. [OTA release history](Code/WREN%20C5%20Home/OTA/README.md) · [USB factory download and flashing guide](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md#start-here)
 
 -   26-12-08 - Added over-the-air firmware updates in Home Assistant with **WREN C5 Home 1.2612.2**. The board checks automatically over Wi-Fi. Select **Update** under **WREN C5 Home Firmware** to install a release. [Update guide and screenshot](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options)
 -   26-12-08 - Released the complete [WREN C5 Home board firmware](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/) and made the WREN C5 Home Android app available through [Google Play closed testing](https://play.google.com/apps/testing/net.ditronix.wrenc5home).

@@ -6,7 +6,8 @@ This page lists the app-only binaries for **Home Assistant** firmware updates ov
 
 | Firmware | Released | Status | Changes | Download |
 | --- | --- | --- | --- | --- |
-| **1.2612.2** | 8 December 2026 | Current | Adds Home Assistant firmware updates over Wi-Fi. | [OTA binary](1.2611.105/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin?raw=true) |
+| **1.2612.4** | 8 December 2026 | Current | Adds the read-only browser dashboard and Home Assistant connection status in the Android app. | [OTA binary](1.2611.105/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-ota.bin?raw=true) |
+| **1.2612.2** | 8 December 2026 | Previous | Adds Home Assistant firmware updates over Wi-Fi. | [OTA binary](1.2611.105/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin?raw=true) |
 
 [Current manifest](1.2611.105/manifest.json) · [SHA-256 checksums](../WREN%20ESP32-C5%20Home%20Board/SHA256SUMS.txt)
 

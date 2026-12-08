@@ -2,24 +2,26 @@
 
 Use this firmware to set up a compatible WREN C5 for wired operation, direct Bluetooth control with the WREN C5 Home Android app, and optional Home Assistant control through ESPHome.
 
-- **Latest board firmware:** 1.2612.2
+- **Latest board firmware:** 1.2612.4
 - **Board hardware:** 1.2611.105 with the ESP32-C5-WROOM-1-N8R8 module
 
 ## Start here
 
-**[Download firmware 1.2612.2 for USB flashing](WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true)**
+**[Download firmware 1.2612.4 for USB flashing](WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)**
 
 **Released 8 December 2026.**
 
 Use this factory binary for a fresh USB flash or the one-time upgrade from firmware `1.2612.1` on hardware `1.2611.105`. Follow the [USB flashing instructions](#before-you-flash).
 
-The app-only `-ota.bin` is for **Home Assistant firmware updates**. If your board already runs `1.2612.2` and shows **WREN C5 Home Firmware** in Home Assistant, skip the USB flash and use that entity when a future update is offered.
+The app-only `-ota.bin` is for Wi-Fi updates. If your board already runs OTA-enabled firmware, install the offered update through Home Assistant or a compatible WREN C5 Home Android app. The board needs Wi-Fi and internet access for either route.
 
 
 ## Firmware downloads
 
 | Board hardware | Firmware | Image | Changes | Download |
 | --- | --- | --- | --- | --- |
+| 1.2611.105 | 1.2612.4 | USB factory | Current image for USB flashing. Adds a read-only browser dashboard and reports Home Assistant connection status to Android. | [Factory binary](WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true) |
+| 1.2611.105 | 1.2612.4 | App-only OTA | Current firmware offered by the HTTPS update feed. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-ota.bin?raw=true) |
 | 1.2611.105 | 1.2612.2 | USB factory and OTA bootstrap | Adds the Home Assistant firmware update entity, the GitHub HTTPS feed, and a rollback-capable bootloader. | [Factory binary](WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true) |
 | 1.2611.105 | 1.2612.2 | App-only OTA | Firmware image for the HTTPS update feed. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin?raw=true) |
 | 1.2611.105 | 1.2612.1 | USB factory | Initial WREN C5 Home release. | [Factory binary](WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin?raw=true) |
@@ -28,7 +30,7 @@ The app-only `-ota.bin` is for **Home Assistant firmware updates**. If your boar
 
 ## Update through Home Assistant
 
-Boards on 1.2612.1 need the 1.2612.2 USB factory bootstrap once. It installs both the OTA-enabled application and the rollback-capable bootloader. Record existing settings before using the merged factory image so you can reconfigure the board if needed.
+Boards on 1.2612.1 need the current USB factory image once. It installs both the OTA-enabled application and the rollback-capable bootloader. Record existing settings before using the merged factory image so you can reconfigure the board if needed.
 
 Once connected to Wi-Fi, the board checks for firmware updates automatically. To install an available release, open the WREN device in Home Assistant and select **Update** under **WREN C5 Home Firmware** while the motors are stopped. The board downloads the app image over Wi-Fi and restarts. Check that Home Assistant reconnects and reports the new version.
 
@@ -40,7 +42,7 @@ Once connected to Wi-Fi, the board checks for firmware updates automatically. To
 
 Each board checks the OTA manifest for its hardware revision. The folder name is the hardware revision, and the manifest identifies the firmware release offered to that revision.
 
-- **Firmware update for existing hardware.** To offer firmware `1.2612.3` to boards with hardware `1.2611.105`, add the new OTA binary to `OTA/1.2611.105/`. Update that folder's existing `manifest.json` with the new firmware version, binary filename and checksum.
+- **Firmware update for existing hardware.** To offer firmware `1.2612.5` to boards with hardware `1.2611.105`, add the new OTA binary to `OTA/1.2611.105/`. Update that folder's existing `manifest.json` with the new firmware version, binary filename and checksum.
 - **New hardware revision.** For hardware `1.2611.106`, add `OTA/1.2611.106/` alongside `OTA/1.2611.105/`. Give it its own manifest and compatible OTA binary, and configure firmware for the new board to check that manifest.
 
 ```text
@@ -48,28 +50,28 @@ Code/WREN C5 Home/OTA/
 ├── 1.2611.105/
 │   ├── manifest.json
 │   ├── WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin
-│   └── WREN-C5-Home-fw-1.2612.3-hw-1.2611.105-ota.bin  (example update)
+│   └── WREN-C5-Home-fw-1.2612.5-hw-1.2611.105-ota.bin  (example update)
 └── 1.2611.106/                                        (example hardware)
     ├── manifest.json
-    └── WREN-C5-Home-fw-1.2612.3-hw-1.2611.106-ota.bin  (example binary)
+    └── WREN-C5-Home-fw-1.2612.5-hw-1.2611.106-ota.bin  (example binary)
 ```
 
 
 ### Example OTA manifest
 
-This draft shows how a future `1.2612.3` release for hardware `1.2611.105` would be described in `OTA/1.2611.105/manifest.json`. Replace the checksum placeholder before publishing.
+This draft shows how a future `1.2612.5` release for hardware `1.2611.105` would be described in `OTA/1.2611.105/manifest.json`. Replace the checksum placeholder before publishing.
 
 ```json
 {
   "name": "WREN C5 Home",
-  "version": "1.2612.3",
+  "version": "1.2612.5",
   "builds": [
     {
       "chipFamily": "ESP32-C5",
       "ota": {
-        "path": "WREN-C5-Home-fw-1.2612.3-hw-1.2611.105-ota.bin",
+        "path": "WREN-C5-Home-fw-1.2612.5-hw-1.2611.105-ota.bin",
         "md5": "<replace with the 32-character MD5 of the OTA binary>",
-        "summary": "Describe what changed in firmware 1.2612.3.",
+        "summary": "Describe what changed in firmware 1.2612.5.",
         "release_url": "https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board#firmware-downloads"
       }
     }
@@ -89,7 +91,7 @@ This draft shows how a future `1.2612.3` release for hardware `1.2611.105` would
 From the folder containing the final OTA binary, run this in PowerShell:
 
 ```powershell
-$ota = '.\WREN-C5-Home-fw-1.2612.3-hw-1.2611.105-ota.bin'
+$ota = '.\WREN-C5-Home-fw-1.2612.5-hw-1.2611.105-ota.bin'
 (Get-FileHash -LiteralPath $ota -Algorithm MD5).Hash.ToLowerInvariant()
 ```
 
@@ -107,9 +109,9 @@ Disconnect the motor loads, connect the board with a USB data cable, and close a
 Save the binary to a folder on your PC and open PowerShell in that folder. Substitute your WREN serial port for **COM5**.
 
 ```powershell
-Get-FileHash .\WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin -Algorithm SHA256
+Get-FileHash .\WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin -Algorithm SHA256
 py -m pip install --upgrade esptool
-py -m esptool --chip esp32c5 --port COM5 --baud 921600 write-flash 0x0 .\WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin
+py -m esptool --chip esp32c5 --port COM5 --baud 921600 write-flash 0x0 .\WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin
 ```
 
 Compare the hash with the supplied checksum before flashing. Wait for esptool to verify the write. If the connection is unreliable, retry at **460800 baud**. If the writer cannot enter the bootloader automatically, hold **BOOT**, tap **RESET**, and release **BOOT** before retrying.
