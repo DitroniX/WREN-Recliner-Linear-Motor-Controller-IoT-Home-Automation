@@ -1,6 +1,10 @@
 # WREN C5 Home
 
-Control a WREN C5 board from the wired handset, the Android app over Bluetooth LE, or Home Assistant via ESPHome. The handset works offline and takes priority. Once the board joins Wi-Fi and is added to Home Assistant, you can also control it from a browser or the Home Assistant app.
+Control a WREN C5 board with the wired handset, the Android app over Bluetooth LE, or Home Assistant via ESPHome.
+
+The wired handset works offline and takes priority.
+
+After adding the board to Home Assistant over Wi-Fi, you can control it from a web browser or the Home Assistant app.
 
 ## WREN C5 Home comes pre-installed
 
