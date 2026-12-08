@@ -15,7 +15,7 @@ The WREN C5 Home app gives you direct Bluetooth control from a compatible Androi
 - [One recliner](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector) — Add smart control to one chair.
 - [Multiple recliners](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#connect-two-or-more-wren-c5-boards) — Connect several chairs to one setup.
 - [Home cinema](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#control-a-row-of-home-cinema-recliners) — Control a row and keep the controls at each seat.
-- [Electrically adjustable beds](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electrically-Adjustable-Bed) — Check the connector and keep the original handset.
+- [Electrically adjustable beds](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electrically-Adjustable-Bed) — Keep the handset and check the connector.
 
 **Help and setup**
 
