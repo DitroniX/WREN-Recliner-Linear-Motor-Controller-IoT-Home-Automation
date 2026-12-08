@@ -8,24 +8,24 @@ WREN C5 controls one or two compatible low-voltage DC linear actuators in electr
 
 The WREN C5 Home app gives you direct Bluetooth control from a compatible Android phone or tablet. With Home Assistant set up, you can also control WREN from a web browser or the Home Assistant app, and add voice control or compatible assistive controls.
 
-<a href="https://ditronix.net/collections/all?filter.v.price.lte=&amp;product_search=wren"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="310"></a>
+<a href="https://ditronix.net/collections/all?filter.v.price.lte=&amp;product_search=wren"><img align="right" src="Datasheets%20and%20Information/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="24%"></a>
 
-- ✅ **[One recliner](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector)** — Add smart control to your favourite chair.
-- ✅ **[Multiple recliners](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#connect-two-or-more-wren-c5-boards)** — Bring several chairs into the same smart home setup.
-- ✅ **[Home cinema](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#control-a-row-of-home-cinema-recliners)** — Control a row of seats while keeping the controls at each seat.
+**Examples**
 
-<p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki"><img src="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/Datasheets%20and%20Information/GitHub%20WiKi.png?raw=true" alt="Wiki help and tutorials" width="254"></a>&nbsp;&nbsp;<a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20WiKi%20FAQ.png?raw=true" alt="Frequently asked questions" width="254"></a></p>
-<p><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/GitHub%20Discussions.png?raw=true" alt="Community discussions" width="254"></a>&nbsp;&nbsp;<a href="https://github.com/DitroniX/Home-Assistant-Dev"><img src="https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true" alt="Home Assistant and ESPHome integrations" width="254"></a></p>
+- [One recliner](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector) — Add smart control to one chair.
+- [Multiple recliners](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#connect-two-or-more-wren-c5-boards) — Connect several chairs to one setup.
+- [Home cinema](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#control-a-row-of-home-cinema-recliners) — Control a row and keep the controls at each seat.
+- [Electrically adjustable beds](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electrically-Adjustable-Bed) — Check the connector and keep the original controls.
 
-**Start building:** [Setup guides](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki) or [Code examples](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code).
+**Help and setup**
 
-[**For Latest Project Updates - Click Here**](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/blob/main/README.md#updates)
+[Setup guides and tutorials](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki) · [FAQs](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ) · [Code examples](Code/)
 
-**Under the hood:** WREN C5 drives two low-voltage DC actuators independently, for example a backrest and footrest. Use dual-band Wi-Fi for Home Assistant, or link several boards over wired RS-485. The [Bluetooth demo apps](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20BLE%20Demo) let you test motor movement and check board readings during setup.
+[Community discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions) · [Home Assistant and ESPHome integrations](https://github.com/DitroniX/Home-Assistant-Dev) · [Project updates](#updates)
 
 <br clear="all">
 
-- ✅ **[Electrically adjustable beds](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electrically-Adjustable-Bed)** — Check how to retain the original controls and confirm connector compatibility.
+**Under the hood.** WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Use dual-band Wi-Fi for Home Assistant or wired RS-485 to link boards. The [Bluetooth demo apps](Code/WREN%20C5%20BLE%20Demo/) let you test movement and check board readings during setup.
 
 ## What does WREN control?
 
