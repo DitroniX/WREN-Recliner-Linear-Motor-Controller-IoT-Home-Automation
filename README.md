@@ -65,6 +65,22 @@ Use the BLE Demo for basic testing, development and board bring-up. It includes 
 
 [![WREN Board](Datasheets%20and%20Information/WREN%20-%20Board.png)](https://ditronix.net/collections/all?filter.v.price.lte=&product_search=wren)
 
+## BLE Demo and Home feature comparison
+
+| Feature | WREN C5 BLE Demo | WREN C5 Home |
+| --- | --- | --- |
+| Purpose | Board bring-up, basic testing and development | Complete board application, preinstalled on new WREN C5 boards |
+| Wired controls | Chair buttons and handset, with priority over app commands | Chair buttons and handset, with priority over remote commands |
+| Direct Bluetooth LE control | Android and Windows demo apps | WREN C5 Home Android app |
+| Motor controls | Two actuator channels and combined movement | Two actuator channels and combined movement, with a choice of handset icons or text labels in the app |
+| Board feedback | Wired button activity, faults and live readings | Wired button activity, motion and faults, with live voltage and temperature in the app |
+| Android distribution | Google Play tester track and direct APK | Google Play closed testing |
+| Windows app | Demo installer available for matching Demo firmware | Home-compatible Windows app in development |
+| Wi-Fi setup | — | Optional board Wi-Fi setup from Android, using a Wi-Fi QR code or manual entry |
+| Home Assistant | — | Appears under **Discovered** as an **ESPHome device**. Add it for local motor controls, status and diagnostics via Wi-Fi |
+| Browser, iPhone and iPad | — | Control via the Home Assistant dashboard in a browser or the Home Assistant app |
+| RS485 and DMX | — | Provisional port options. Off by default |
+
 ## Device control (recliners, beds and vents)
 
 WREN C5 adds control options for compatible electric recliners, adjustable beds and greenhouse vents. The examples below show how it fits each setup.

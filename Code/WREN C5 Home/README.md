@@ -23,6 +23,8 @@ For control from a web browser, iPhone or iPad, connect the board to Wi-Fi and a
 
 Sign in with the Google account on the tester list, opt in, and install **WREN C5 Home**. Open the app, tap **Search**, and select the board by name or short ID.
 
+[Compare BLE Demo and Home features](../README.md#ble-demo-and-home-feature-comparison)
+
 ## Operating guide
 
 [WREN C5 BLE Demo operating guide (PDF)](../WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf) is the interim reference for general board operation. Use the [WREN C5 Home quick guide](Documents/Quick%20Guide.md) for Home-specific setup and controls.
