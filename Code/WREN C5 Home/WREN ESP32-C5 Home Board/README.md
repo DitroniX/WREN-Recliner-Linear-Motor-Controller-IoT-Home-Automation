@@ -9,6 +9,8 @@ Use this firmware to set up a compatible WREN C5 for wired operation, direct Blu
 
 **[Download firmware 1.2612.2 for USB flashing](WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true)**
 
+**Released 8 December 2026.**
+
 Use this factory binary for a fresh USB flash or the one-time upgrade from firmware `1.2612.1` on hardware `1.2611.105`. Follow the [USB flashing instructions](#before-you-flash).
 
 The app-only `-ota.bin` is for **Home Assistant firmware updates**. If your board already runs `1.2612.2` and shows **WREN C5 Home Firmware** in Home Assistant, skip the USB flash and use that entity when a future update is offered.
