@@ -23,6 +23,8 @@ The WREN C5 Home app gives you direct Bluetooth control from a compatible Androi
 
 <br clear="all">
 
+[Electric recliner connector guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector) · [Electrically adjustable bed guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electrically-Adjustable-Bed)
+
 ## What does WREN control?
 
 WREN C5 controls compatible DC linear actuators in electric recliners, adjustable beds and greenhouse vents.
