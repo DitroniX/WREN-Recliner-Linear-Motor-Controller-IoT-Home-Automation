@@ -2,14 +2,24 @@
 
 Use this firmware to set up a compatible WREN C5 for wired operation, direct Bluetooth control with the WREN C5 Home Android app, and optional Home Assistant control through ESPHome.
 
-- **Board firmware:** 1.2612.1
+- **Latest board firmware:** 1.2612.2
 - **Board hardware:** 1.2611.105 with the ESP32-C5-WROOM-1-N8R8 module
 
 ## Firmware downloads
 
-| Board hardware | Firmware version | Image | Download | SHA-256 |
+| Board hardware | Firmware | Image | Changes | Download |
 | --- | --- | --- | --- | --- |
-| 1.2611.105 | 1.2612.1 | Factory image | [Download binary](WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin?raw=true) | [Checksum](SHA256SUMS.txt) |
+| 1.2611.105 | 1.2612.2 | USB factory and OTA bootstrap | Adds the Home Assistant firmware update entity, the GitHub HTTPS feed, and a rollback-capable bootloader. | [Factory binary](WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true) |
+| 1.2611.105 | 1.2612.2 | App-only OTA | Firmware image for the HTTPS update feed. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin?raw=true) |
+| 1.2611.105 | 1.2612.1 | USB factory | Initial WREN C5 Home release. | [Factory binary](WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin?raw=true) |
+
+[SHA-256 checksums](SHA256SUMS.txt) · [GitHub HTTPS update manifest](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20Home/OTA/1.2611.105/manifest.json)
+
+## Update through Home Assistant
+
+Boards on 1.2612.1 need the 1.2612.2 USB factory bootstrap once. It installs both the OTA-enabled application and the rollback-capable bootloader. Record existing settings before using the merged factory image so you can reconfigure the board if needed.
+
+After Wi-Fi and the ESPHome integration are set up, open the WREN device in Home Assistant. When a release is offered under **WREN C5 Home Firmware**, select **Update** while the motors are stopped. The board downloads the app image over Wi-Fi and restarts. Check that Home Assistant reconnects and reports the new version.
 
 ## Before you flash
 
@@ -22,9 +32,9 @@ Disconnect the motor loads, connect the board with a USB data cable, and close a
 Save the binary to a folder on your PC and open PowerShell in that folder. Substitute your WREN serial port for **COM5**.
 
 ```powershell
-Get-FileHash .\WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin -Algorithm SHA256
+Get-FileHash .\WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin -Algorithm SHA256
 py -m pip install --upgrade esptool
-py -m esptool --chip esp32c5 --port COM5 --baud 921600 write-flash 0x0 .\WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin
+py -m esptool --chip esp32c5 --port COM5 --baud 921600 write-flash 0x0 .\WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin
 ```
 
 Compare the hash with the supplied checksum before flashing. Wait for esptool to verify the write. If the connection is unreliable, retry at **460800 baud**. If the writer cannot enter the bootloader automatically, hold **BOOT**, tap **RESET**, and release **BOOT** before retrying.
