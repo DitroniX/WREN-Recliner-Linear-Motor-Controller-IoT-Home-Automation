@@ -33,7 +33,7 @@ Sign in with the Google account on the tester list, opt in, and install **WREN C
 
 ## Further information
 
-- **Home Assistant setup.** In the Android app, open **Configuration**, then **Wi-Fi setup for Home Assistant**. Once the board joins Wi-Fi, add it under **Discovered** in Home Assistant. [ESPHome integration guide](https://www.home-assistant.io/integrations/esphome/)
+- **Home Assistant setup.** In the Android app, open **Configuration**, then **Wi-Fi setup for Home Assistant**. Once the board joins Wi-Fi, add it under **Discovered** in Home Assistant. [WREN C5 Home setup guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home) · [ESPHome integration guide](https://www.home-assistant.io/integrations/esphome/)
 
 ---
 
