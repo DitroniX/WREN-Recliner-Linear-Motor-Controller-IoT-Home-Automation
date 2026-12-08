@@ -1,0 +1,26 @@
+# WREN C5 Home
+
+Control a WREN C5 board from the wired handset, the Android app over Bluetooth LE, or Home Assistant via ESPHome. The handset works offline and takes priority. Once the board joins Wi-Fi and is added to Home Assistant, you can also control it from a browser or the Home Assistant app.
+
+## Quick start
+
+| Board firmware | Android Bluetooth app | Windows Bluetooth app |
+| :---: | :---: | :---: |
+| **1. Power up your WREN C5.** Use a board running WREN C5 Home firmware. | **2. Join the Android closed test.** Requires Android 13 or later and Bluetooth LE. | **3. Windows download pending.** A revised app for Home firmware is planned. |
+| [Firmware downloads and flashing instructions](WREN%20ESP32-C5%20Home%20Board/README.md) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img align="left" src="Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to join the WREN C5 Home closed test" width="105"></a><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the closed test on the web</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open in Google Play on Android</a> | [Windows app status](WREN%20C5%20Home%20Windows/README.md) |
+
+Sign in with the Google account on the tester list, opt in, and install **WREN C5 Home**. Open the app, tap **Search**, and select the board by name or short ID.
+
+## Operating guide
+
+[WREN C5 BLE Demo operating guide (PDF)](../WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf) is the interim reference for general board operation. Use the [WREN C5 Home quick guide](Documents/Quick%20Guide.md) for Home-specific setup and controls.
+
+![WREN C5 Home controller, controls and example applications](Images/WREN%20C5%20Home.png)
+
+## Further information
+
+- **Home Assistant setup.** In the Android app, open **Configuration**, then **Wi-Fi setup for Home Assistant**. Once the board joins Wi-Fi, add it under **Discovered** in Home Assistant. [ESPHome integration guide](https://www.home-assistant.io/integrations/esphome/)
+
+---
+
+Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net/) · 2019 - 2026
