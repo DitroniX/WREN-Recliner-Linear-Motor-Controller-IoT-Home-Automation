@@ -27,7 +27,7 @@ The WREN C5 Home app gives you direct Bluetooth control from a compatible Androi
 
 ### Under the hood
 
-WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Use dual-band Wi-Fi for Home Assistant or wired RS-485 to link boards. The [Bluetooth demo apps](Code/WREN%20C5%20BLE%20Demo/) let you test movement and check board readings during setup.
+WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Connect directly over Bluetooth LE with the [WREN C5 Home Android app](Code/WREN%20C5%20Home/), or use dual-band Wi-Fi to add WREN to Home Assistant through [ESPHome](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome). Use wired RS-485 to link multiple boards.
 
 ## What does WREN control?
 
