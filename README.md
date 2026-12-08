@@ -37,6 +37,11 @@ WREN C5 controls compatible DC linear actuators in electric recliners, adjustabl
 
 WREN C5 is a compact ESP32-C5 controller board for compatible low-voltage linear actuators. New boards ship with WREN C5 Home firmware installed. Use the existing wired controls or connect directly over Bluetooth LE with the WREN C5 Home Android app.
 
+### Board firmware download
+
+**[Download the WREN C5 Home 1.2612.2 factory binary](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true)** for hardware **1.2611.105**. Released **8 December 2026**. [USB flashing instructions](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash)
+
+
 ### Home Assistant integration
 
 Connect the board to Wi-Fi and add it under **Discovered** in Home Assistant. WREN C5 Home appears as an **ESPHome device**, with local motor controls, motion status, and board diagnostics. Use the Home Assistant dashboard in a web browser or the Home Assistant app on Android, iPhone, or iPad. [Home Assistant and ESPHome setup](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome)
