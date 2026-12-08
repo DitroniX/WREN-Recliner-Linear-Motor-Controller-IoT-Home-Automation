@@ -6,12 +6,14 @@ Use the WREN C5 BLE Demo apps to select a board, operate its two actuators, and 
 
 | [Board App](WREN%20ESP32-C5%20BLE%20Demo%20Board/README.md) | [BLE App](WREN%20C5%20BLE%20Demo%20Android/README.md) | [Windows App](WREN%20C5%20BLE%20Demo%20Windows/README.md) |
 | :---: | :---: | :---: |
-| **1. Power up your WREN C5.** Production boards ship with the BLE Demo firmware already installed. | **2. Get the Android app.** Scan the QR code to join the Google Play Alpha test. Requires Android 13 or later. | **3. Install the Windows app.** Download the x64 MSI, then open **WREN C5 BLE Demo** from Start. |
+| **1. Power up your WREN C5.** Install the BLE Demo firmware to use the demo apps. New boards ship with WREN C5 Home. | **2. Get the Android app.** Scan the QR code to join the Google Play Alpha test. Requires Android 13 or later. | **3. Install the Windows app.** Download the x64 MSI, then open **WREN C5 BLE Demo** from Start. |
 | [Firmware image and flashing options](WREN%20ESP32-C5%20BLE%20Demo%20Board/README.md#choose-how-to-update-your-board) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo"><img align="left" src="Images/WREN%20Android%20APK%20QR.png" alt="Scan to join Google Play Alpha" width="105"></a><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5bledemo">Google Play Alpha</a><br><strong>or</strong><br><a href="https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk">Direct APK (GitHub)</a> | [Download Windows installer (.msi)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/main/Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/Release%201.2612.7/WREN%20C5%20BLE%20Demo%201.2612.7%20Setup%20x64.msi)<br>[Windows guide](WREN%20C5%20BLE%20Demo%20Windows/README.md) |
 
 Google Play delivers updates over the air to enrolled testers. The GitHub APK is a manual download.
 
 For your first bench check, disconnect the motor loads and power the board over USB. Connect with either the Android or Windows app. The wired controls take priority over app commands.
+
+[Compare BLE Demo and Home features](../README.md#ble-demo-and-home-feature-comparison)
 
 [Operating guide (PDF)](Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf)
 
