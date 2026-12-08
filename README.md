@@ -254,7 +254,7 @@ Looking for the original ESP8266 board? See the [WREN 12S project](https://githu
 
 -   26-12-08 - Added over-the-air firmware updates in Home Assistant with **WREN C5 Home 1.2612.2**. The board checks automatically over Wi-Fi. Select **Update** under **WREN C5 Home Firmware** to install a release. [Update guide and screenshot](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options)
 -   26-12-08 - Released the complete [WREN C5 Home board firmware](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/) and made the WREN C5 Home Android app available through [Google Play closed testing](https://play.google.com/apps/testing/net.ditronix.wrenc5home).
--   26-12-01 - BT Integration full working demo released for Android, Windows.
+-   26-12-01 - Released the WREN C5 BLE Demo for Android and Windows. The current [Android APK is v1.2612.6 (build 29)](Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/WREN%20C5%20BLE%20Demo.apk?raw=true).
 -   26-06-18 - ESPHome YAML Dev Code released, together with Arduino and Platform IO examples.
 -   26-06-17 - WREN Board in stock, more on the way.
 -   26-06-06 - Boards in Pre-Production.  Estimated availability end of June.
