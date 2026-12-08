@@ -27,6 +27,10 @@ To give the board a name, open **Configuration**, enter a **Device name** such a
 
 If the board is missing from **Discovered**, check its Wi-Fi status in the app. If it is connected, you can try **Add integration → ESPHome** using the board IP shown in the app. If Home Assistant still asks for a key, check that you selected the correct board and that the entry is current.
 
+## Update the board firmware
+
+With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options)
+
 ## Optional handset shortcuts
 
 If **Wired timed-close shortcuts** is enabled, hold both direction buttons for one motor together, then release both to start its timed close. To stop using the combined controls, hold both combined buttons for about a second. Keep holding for ten seconds only if you intend to restart the board. The combined Stop and restart gesture should be checked against the final firmware before publication.
