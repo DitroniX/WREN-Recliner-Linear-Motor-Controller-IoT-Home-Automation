@@ -65,7 +65,12 @@ Use the BLE Demo for basic testing, development and board bring-up. It includes 
 
 [![WREN Board](Datasheets%20and%20Information/WREN%20-%20Board.png)](https://ditronix.net/collections/all?filter.v.price.lte=&product_search=wren)
 
-## Assistive technology and chair controls
+## Device control (recliners, beds and vents)
+
+WREN C5 adds control options for compatible electric recliners, adjustable beds and greenhouse vents. The examples below show how it fits each setup.
+
+<a name="assistive-technology-and-chair-controls"></a>
+### Accessible recliner controls
 
 WREN C5 can add another way to adjust a compatible electric recliner if reaching the side buttons or holding the handset is difficult. The existing controls remain available.
 
