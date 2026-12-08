@@ -2,7 +2,7 @@
 
 ## Welcome to WREN C5
 
-WREN C5 controls one or two compatible low-voltage DC linear actuators in electric recliners, adjustable beds, greenhouse vents, tilting solar panels, and other projects. On compatible recliners and adjustable beds, the original buttons and wired handsets still work.
+WREN C5 controls one or two compatible low-voltage DC linear actuators in electric recliners, adjustable electric beds, greenhouse vents, tilting solar panels, and other projects. On compatible recliners and adjustable electric beds, the original buttons and wired handsets still work.
 
 The WREN C5 Home app gives you direct Bluetooth control from a compatible Android phone or tablet. With Home Assistant set up, you can also control WREN from a web browser or the Home Assistant app, and add voice control or compatible assistive controls.
 
