@@ -31,7 +31,17 @@ WREN C5 controls compatible DC linear actuators in electric recliners, adjustabl
 
 ## WREN C5 Home
 
-WREN C5 Home is the complete application and comes preinstalled on new WREN C5 boards. Use the existing wired controls, connect over Bluetooth LE with the Android app, or add the board to Home Assistant over Wi-Fi via ESPHome.
+WREN C5 is a compact ESP32-C5 controller board for compatible low-voltage linear actuators. New boards ship with WREN C5 Home firmware installed. Use the existing wired controls or connect directly over Bluetooth LE with the WREN C5 Home Android app.
+
+### Home Assistant integration
+
+Connect the board to Wi-Fi and add it under **Discovered** in Home Assistant. WREN C5 Home appears as an **ESPHome device**, with local motor controls, motion status, and board diagnostics. Use the Home Assistant dashboard in a web browser or the Home Assistant app on Android, iPhone, or iPad. [Home Assistant and ESPHome setup](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome)
+
+### Board, cable and enclosure
+
+For a compatible recliner, WREN fits inline using a **5-pin DIN plug and socket**. The cable has **six conductors** for DC positive, DC negative, and four control signals. The board can be fitted in an optional enclosure with cable glands. The complete kit includes the board, cable, and enclosure. [Recliner connector and fitting guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector)
+
+[WREN C5 board](https://ditronix.net/products/wren-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx) · [5-pin DIN cable](https://ditronix.net/products/wren-cable-din-5-pin-power-recliner-chair-six-wires) · [Optional enclosure](https://ditronix.net/products/enclosure-abs-ip65-bmc-70020-with-glands) · [Complete WREN C5 kit](https://ditronix.net/products/wren-kit-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx)
 
 [![WREN C5 Home overview](Code/WREN%20C5%20Home/Images/WREN%20C5%20Home.png)](Code/WREN%20C5%20Home/)
 
