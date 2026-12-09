@@ -275,9 +275,7 @@ public final class MainActivity extends Activity {
             ImageView logo = new ImageView(uiContext);
             logo.setImageBitmap(BitmapFactory.decodeStream(logoFile));
             logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            logo.setContentDescription("WREN C5 BLE Demo. Open the WREN project on GitHub.");
-            logo.setFocusable(true);
-            logo.setOnClickListener(view -> openWebsite(WREN_GITHUB));
+            logo.setContentDescription("WREN Linear Motor Controller");
             var logoLayout = new android.widget.FrameLayout.LayoutParams(-1, dp(52), Gravity.TOP);
             logoLayout.setMarginStart(dp(96));
             logoLayout.setMarginEnd(dp(96));
