@@ -79,6 +79,19 @@ await cp(brochureSource, path.join(siteDir, 'brochure'), {
 
 const sitemap = [siteUrl, siteUrl + pdf, siteUrl + 'sitemap.html'];
 const pageLinks = [];
+const searchPages = [];
+
+function indexPage(title, url, html) {
+  const text = html
+    .replace(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(?:amp|lt|gt|quot|nbsp|#39|#x27);/gi, (entity) => ({
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&nbsp;': ' ', '&#39;': "'", '&#x27;': "'",
+    })[entity.toLowerCase()])
+    .replace(/\s+/g, ' ')
+    .trim();
+  searchPages.push({ title, url, text });
+}
 
 function pageShell(title, description, canonical, content, brochureStyles = '') {
   return `<!doctype html>
@@ -95,6 +108,7 @@ ${content}
 }
 
 const article = await readFile(new URL('article.html', brochureSource), 'utf8');
+indexPage('Product Overview — WREN C5', siteUrl, article);
 const illustratedPage = openExternalLinksInNewTabs(pageShell(
   'WREN C5 Product Overview',
   'Explore the DitroniX WREN C5 linear motor controller, board photos, setup guides and printable A4 brochure.',
@@ -119,6 +133,7 @@ for (const [slug, href] of pages) {
   const description = source.split(/\r?\n\r?\n/).find((p) => /^\w/.test(p))?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 155) ?? `${title} for the DitroniX WREN C5.`;
   const url = new URL(href, siteUrl).href;
   const body = await markdown.parse(/^# /m.test(source) ? source : `# ${title}\n\n${source}`);
+  indexPage(slug === 'Home' ? 'WREN C5 documentation' : title, url, body);
   const html = pageShell(title, description, url, `<main>${body}
 <p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></main>`);
   const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
@@ -136,4 +151,5 @@ ${pageLinks.map(({ title, href }) => `<li><a href="${escape(href)}">${escape(tit
 ));
 await writeFile(path.join(siteDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((url) => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
+await writeFile(path.join(siteDir, 'search-index.json'), JSON.stringify({ project: 'WREN C5', pages: searchPages }));
 console.log(`Built ${pages.size} WREN Wiki pages and the brochure PDF.`);
