@@ -10,6 +10,12 @@ body { margin: 0; }
 .site-header nav, main { max-width: 70rem; margin-inline: auto; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
 .site-header a { color: inherit; }
+.site-logo { display: inline-flex; align-items: center; }
+.site-logo img { display: block; width: 7rem; height: auto; }
+@media screen {
+  .brochure-main .dx-overview .dx-brand > a { display: none; }
+  .brochure-main .dx-overview .dx-brand { justify-content: flex-end; }
+}
 a { color: #50258c; text-underline-offset: .16em; }
 main { margin-block: 1rem; border: 1px solid #d7c9e2; border-radius: .75rem; background: #fff; overflow-wrap: anywhere; }
 .brochure-main { box-sizing: border-box; max-width: 76rem; padding: 0; margin-inline: auto; border: 0; background: none; }

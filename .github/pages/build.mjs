@@ -85,7 +85,8 @@ function pageShell(title, description, canonical, content, brochureStyles = '') 
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | DitroniX</title><meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="style.css">${brochureStyles}</head>
-<body><header class="site-header"><nav aria-label="Project navigation"><a href="./">WREN C5 overview</a>
+<body><header class="site-header"><nav aria-label="Project navigation">
+<a class="site-logo" href="/" aria-label="DitroniX Documentation home"><img src="/ditronix-logo.png" alt="DitroniX"></a><a href="./">WREN C5 overview</a>
 <a href="documentation.html">Documentation</a><a href="${pdf}">Download A4 PDF</a></nav></header>
 ${content}
 <ditronix-footer></ditronix-footer><script src="/assets/ditronix-footer.js" defer></script>
