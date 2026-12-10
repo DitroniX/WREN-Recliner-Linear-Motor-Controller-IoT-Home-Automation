@@ -133,7 +133,7 @@ function pageShell(title, description, canonical, content, brochureStyles = '') 
 <link rel="stylesheet" href="/assets/ditronix-theme.css"><script src="/assets/ditronix-theme.js"></script></head>
 <body><header class="site-header"><nav aria-label="Project navigation">
 <a class="site-logo" href="/" aria-label="DitroniX Documentation home"><img src="/ditronix-logo.png" alt="DitroniX"></a><a href="./">WREN C5 overview</a>
-<a href="documentation.html">Documentation</a><a href="${pdf}">Download A4 PDF</a><ditronix-theme></ditronix-theme></nav></header>
+<a href="documentation.html#all-guides">All guides</a><a href="${pdf}">Download A4 PDF</a><ditronix-theme></ditronix-theme></nav></header>
 ${content}
 <ditronix-footer></ditronix-footer><script src="/assets/ditronix-footer.js" defer></script>
 </body></html>\n`;
@@ -148,7 +148,7 @@ const illustratedPage = openExternalLinksInNewTabs(pageShell(
   `<main class="brochure-main">${article}
 <section class="brochure-guides" aria-labelledby="wren-guides">
 <h2 id="wren-guides">Documentation</h2>
-<ul><li><a href="documentation.html">Browse all WREN C5 guides</a></li>
+<ul><li><a href="documentation.html#all-guides">Browse all WREN C5 guides</a></li>
 <li><a href="Electric-Recliner-Chair-Connector.html">Recliner connector and wiring</a></li>
 <li><a href="WREN-C5-Home.html">WREN C5 Home setup</a></li>
 <li><a href="Home-Assistant-and-ESPHome.html">Home Assistant and ESPHome</a></li></ul>
@@ -166,7 +166,12 @@ for (const [slug, href] of pages) {
   const url = new URL(href, siteUrl).href;
   const body = await markdown.parse(/^# /m.test(source) ? source : `# ${title}\n\n${source}`);
   indexPage(slug === 'Home' ? 'WREN C5 documentation' : title, url, body);
-  const html = pageShell(title, description, url, `<main>${body}
+  const guideList = slug === 'Home' ? `<section aria-labelledby="all-guides"><h2 id="all-guides">All WREN C5 guides</h2>
+<ul>${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
+  .sort(([a], [b]) => a.localeCompare(b, 'en-GB'))
+  .map(([name, link]) => `<li><a href="${escape(link)}">${escape(name.replaceAll('-', ' '))}</a></li>`).join('\n')}</ul>
+<p><a href="${wikiUrl}Home">GitHub Wiki</a></p></section>` : '';
+  const html = pageShell(title, description, url, `<main>${guideList}${body}
 <p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></main>`);
   const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
   await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
