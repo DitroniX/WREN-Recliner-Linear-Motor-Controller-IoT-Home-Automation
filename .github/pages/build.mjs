@@ -37,6 +37,19 @@ function localLink(href) {
   return target ? [target, ...anchor].join('#') : href;
 }
 
+function openExternalLinksInNewTabs(html) {
+  return html.replace(/<a\b[^>]*>/gi, (tag) => {
+    const href = tag.match(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
+    if (!href) return tag;
+
+    const url = URL.parse(href[1] ?? href[2] ?? href[3], siteUrl);
+    if (!url || !['https:', 'http:'].includes(url.protocol) || url.origin === new URL(siteUrl).origin) return tag;
+
+    const link = tag.replace(/\s+(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    return `${link.slice(0, -1)} target="_blank" rel="noopener">`;
+  });
+}
+
 const markdown = new Marked({ gfm: true });
 markdown.use({
   walkTokens(token) {
@@ -73,7 +86,7 @@ for (const [slug, href] of pages) {
 <a href="${pages.get(brochure)}">Brochure</a><a href="${pdf}">Download A4 PDF</a></nav></header>
 <main>${body}</main><footer><a href="https://ditronix.net/">DitroniX</a> · <a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></footer></body></html>\n`;
   const filename = slug === 'Home' ? 'index.html' : `${slug}.html`;
-  await writeFile(path.join(siteDir, filename), html);
+  await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
   sitemap.push(url);
 }
 await writeFile(path.join(siteDir, 'sitemap.xml'),
