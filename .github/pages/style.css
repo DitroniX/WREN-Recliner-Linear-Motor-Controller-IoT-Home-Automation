@@ -32,3 +32,13 @@ pre { padding: 1rem; background: #f4f0f7; }
 table { display: block; border-collapse: collapse; }
 th, td { border: 1px solid #d7c9e2; padding: .4rem .6rem; text-align: start; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wiki-layout { display: grid; gap: 1rem 2rem; }
+.wiki-layout article { min-width: 0; }
+.wiki-layout aside { padding-block: 1rem; }
+.wiki-layout summary { cursor: pointer; font-weight: 650; }
+.wiki-layout aside ul { padding-inline-start: 1.1rem; }
+.wiki-layout aside a[aria-current="page"] { font-weight: 700; }
+@media (min-width: 52rem) {
+  .wiki-layout { grid-template-columns: 15rem minmax(0, 1fr); }
+  .wiki-layout aside { border-inline-end: 1px solid #d7c9e2; padding-inline-end: 1rem; }
+}

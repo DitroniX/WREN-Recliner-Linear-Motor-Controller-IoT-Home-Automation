@@ -166,13 +166,15 @@ for (const [slug, href] of pages) {
   const url = new URL(href, siteUrl).href;
   const body = await markdown.parse(/^# /m.test(source) ? source : `# ${title}\n\n${source}`);
   indexPage(slug === 'Home' ? 'WREN C5 documentation' : title, url, body);
-  const guideList = slug === 'Home' ? `<section aria-labelledby="all-guides"><h2 id="all-guides">All WREN C5 guides</h2>
-<ul>${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
+  const guideList = `<aside aria-label="WREN C5 Wiki pages"><details id="all-guides" open><summary>All WREN C5 guides</summary>
+<ul><li><a href="documentation.html"${slug === 'Home' ? ' aria-current="page"' : ''}>Wiki Home</a></li>
+${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
   .sort(([a], [b]) => a.localeCompare(b, 'en-GB'))
-  .map(([name, link]) => `<li><a href="${escape(link)}">${escape(name.replaceAll('-', ' '))}</a></li>`).join('\n')}</ul>
-<p><a href="${wikiUrl}Home">GitHub Wiki</a></p></section>` : '';
-  const html = pageShell(title, description, url, `<main>${guideList}${body}
-<p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></main>`);
+  .map(([name, link]) => `<li><a href="${escape(link)}"${name === slug ? ' aria-current="page"' : ''}>${escape(name.replaceAll('-', ' '))}</a></li>`).join('\n')}
+<li><a href="${brochure}.html">Product overview and brochure</a></li></ul>
+<p><a href="${wikiUrl}Home">GitHub Wiki</a></p></details></aside>`;
+  const html = pageShell(title, description, url, `<main class="wiki-layout">${guideList}<article>${body}
+<p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></article></main>`);
   const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
   await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
   sitemap.push(url);
@@ -203,3 +205,4 @@ await writeFile(path.join(siteDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((url) => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(path.join(siteDir, 'search-index.json'), JSON.stringify({ project: 'WREN C5', pages: searchPages }));
 console.log(`Built ${pages.size} WREN Wiki pages and the brochure PDF.`);
+
