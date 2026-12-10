@@ -17,6 +17,7 @@ body { margin: 0; }
 .site-header ditronix-theme { margin-inline-start: auto; }
 .site-logo { display: inline-flex; align-items: center; }
 .site-logo img { display: block; width: 7rem; height: auto; }
+.project-brand img { display: block; width: auto; max-width: 8rem; height: 2rem; object-fit: contain; }
 @media screen {
   .brochure-main .dx-overview .dx-brand > a { display: none; }
   .brochure-main .dx-overview .dx-brand { justify-content: flex-end; }

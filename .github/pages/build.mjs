@@ -126,13 +126,16 @@ function indexPage(title, url, html) {
 }
 
 function pageShell(title, description, canonical, content, brochureStyles = '') {
+  const overviewLink = brochureStyles
+    ? '<a href="./">WREN C5 overview</a>'
+    : '<a class="project-brand" href="./" aria-label="WREN C5 overview"><img src="brochure/wren-logo.png" alt="WREN C5"></a>';
   return `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | DitroniX</title><meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="style.css">${brochureStyles}
 <link rel="stylesheet" href="/assets/ditronix-theme.css"><script src="/assets/ditronix-theme.js"></script></head>
 <body><header class="site-header"><nav aria-label="Project navigation">
-<a class="site-logo" href="/" aria-label="DitroniX Documentation home"><img src="/ditronix-logo.png" alt="DitroniX"></a><a href="./">WREN C5 overview</a>
+<a class="site-logo" href="/" aria-label="DitroniX Documentation home"><img src="/ditronix-logo.png" alt="DitroniX"></a>${overviewLink}
 <a href="documentation.html#all-guides">All guides</a><a href="${pdf}">Download A4 PDF</a><ditronix-theme></ditronix-theme></nav></header>
 ${content}
 <ditronix-footer></ditronix-footer><script src="/assets/ditronix-footer.js" defer></script>
