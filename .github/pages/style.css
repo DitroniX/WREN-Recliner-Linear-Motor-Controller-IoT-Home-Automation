@@ -5,9 +5,9 @@
   background: #f4f0f7;
 }
 body { margin: 0; }
-.site-header, .site-footer, main { padding: 1rem clamp(1rem, 4vw, 2.5rem); }
+.site-header, main { padding: 1rem clamp(1rem, 4vw, 2.5rem); }
 .site-header { background: #241841; color: #fff; }
-.site-header nav, .site-footer, main { max-width: 70rem; margin-inline: auto; }
+.site-header nav, main { max-width: 70rem; margin-inline: auto; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
 .site-header a { color: inherit; }
 a { color: #50258c; text-underline-offset: .16em; }

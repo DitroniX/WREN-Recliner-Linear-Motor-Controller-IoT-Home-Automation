@@ -88,6 +88,7 @@ function pageShell(title, description, canonical, content, brochureStyles = '') 
 <body><header class="site-header"><nav aria-label="Project navigation"><a href="./">WREN C5 overview</a>
 <a href="documentation.html">Documentation</a><a href="${pdf}">Download A4 PDF</a></nav></header>
 ${content}
+<ditronix-footer></ditronix-footer><script src="/assets/ditronix-footer.js" defer></script>
 </body></html>\n`;
 }
 
@@ -103,7 +104,7 @@ const illustratedPage = openExternalLinksInNewTabs(pageShell(
 <li><a href="Electric-Recliner-Chair-Connector.html">Recliner connector and wiring</a></li>
 <li><a href="WREN-C5-Home.html">WREN C5 Home setup</a></li>
 <li><a href="Home-Assistant-and-ESPHome.html">Home Assistant and ESPHome</a></li></ul>
-</section></main><footer class="site-footer"><a href="https://ditronix.github.io/">DitroniX Documentation</a> · <a href="sitemap.html">Sitemap</a></footer>`,
+</section></main>`,
   '<link rel="stylesheet" href="brochure/brochure.css">',
 ));
 await writeFile(path.join(siteDir, 'index.html'), illustratedPage);
@@ -116,8 +117,8 @@ for (const [slug, href] of pages) {
   const description = source.split(/\r?\n\r?\n/).find((p) => /^\w/.test(p))?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 155) ?? `${title} for the DitroniX WREN C5.`;
   const url = new URL(href, siteUrl).href;
   const body = await markdown.parse(/^# /m.test(source) ? source : `# ${title}\n\n${source}`);
-  const html = pageShell(title, description, url, `<main>${body}</main>
-<footer class="site-footer"><a href="https://ditronix.github.io/">DitroniX Documentation</a> · <a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a> · <a href="sitemap.html">Sitemap</a></footer>`);
+  const html = pageShell(title, description, url, `<main>${body}
+<p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></main>`);
   const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
   await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
   sitemap.push(url);
@@ -129,7 +130,7 @@ await writeFile(path.join(siteDir, 'sitemap.html'), pageShell(
   `<main><h1>WREN C5 Sitemap</h1><ul><li><a href="./">Product overview</a></li>
 <li><a href="${pdf}">A4 brochure PDF</a></li>
 ${pageLinks.map(({ title, href }) => `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('\n')}
-</ul></main><footer class="site-footer"><a href="https://ditronix.github.io/">DitroniX Documentation</a> · <a href="sitemap.xml">XML sitemap</a></footer>`,
+</ul><p><a href="sitemap.xml">XML sitemap</a></p></main>`,
 ));
 await writeFile(path.join(siteDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((url) => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
