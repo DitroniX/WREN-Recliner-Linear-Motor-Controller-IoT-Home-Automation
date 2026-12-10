@@ -9,6 +9,7 @@ on:
       - '.github/pages/**'
       - '.github/workflows/publish-wiki.yml'
       - 'docs/WREN-C5-Product-Overview.pdf'
+      - 'docs/brochure/**'
   schedule:
     # Catch Wiki changes made via Git as well as browser edits.
     - cron: '37 4 * * *'
