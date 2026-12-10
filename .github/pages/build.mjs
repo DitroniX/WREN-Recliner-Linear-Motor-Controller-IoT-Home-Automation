@@ -19,7 +19,7 @@ const pages = new Map(entries
   .filter((entry) => entry.isFile() && entry.name.endsWith('.md') && !entry.name.startsWith('_'))
   .map((entry) => {
     const slug = entry.name.slice(0, -3);
-    return [slug, slug === 'Home' ? './' : `${encodeURIComponent(slug)}.html`];
+    return [slug, slug === 'Home' ? 'documentation.html' : `${encodeURIComponent(slug)}.html`];
   }));
 
 if (!pages.has('Home') || !pages.has(brochure)) {
@@ -30,7 +30,8 @@ function localLink(href) {
   if (href.includes(`/docs/${pdf}`) && (href.startsWith(repoUrl) || href.startsWith('https://raw.githubusercontent.com/'))) return pdf;
   if (href.startsWith(wikiImageUrl)) return href.slice(wikiImageUrl.length);
   const [page, ...anchor] = (href.startsWith(wikiUrl) ? href.slice(wikiUrl.length) : href).split('#');
-  if (page === `${repoUrl}/wiki` || page === '') return anchor.length && page === '' ? href : './';
+  if (page === `${repoUrl}/wiki`) return 'documentation.html';
+  if (page === '') return href;
   if (/^(?:https?:|mailto:|\/)/.test(page)) return href;
   const slug = decodeURI(page).replace(/^\.\//, '').replace(/\.md$/, '').replaceAll(' ', '-');
   const target = pages.get(slug);
@@ -70,25 +71,66 @@ await mkdir(siteDir, { recursive: true });
 await cp(path.join(wikiDir, 'images'), path.join(siteDir, 'images'), { recursive: true });
 await copyFile(new URL(`../../docs/${pdf}`, import.meta.url), path.join(siteDir, pdf));
 await copyFile(new URL('./style.css', import.meta.url), path.join(siteDir, 'style.css'));
+const brochureSource = new URL('../../docs/brochure/', import.meta.url);
+await cp(brochureSource, path.join(siteDir, 'brochure'), {
+  recursive: true,
+  filter: (source) => path.basename(source) !== 'article.html',
+});
 
-const sitemap = [siteUrl + pdf];
+const sitemap = [siteUrl, siteUrl + pdf, siteUrl + 'sitemap.html'];
+const pageLinks = [];
+
+function pageShell(title, description, canonical, content, brochureStyles = '') {
+  return `<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)} | DitroniX</title><meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="style.css">${brochureStyles}</head>
+<body><header class="site-header"><nav aria-label="Project navigation"><a href="./">WREN C5 overview</a>
+<a href="documentation.html">Documentation</a><a href="${pdf}">Download A4 PDF</a></nav></header>
+${content}
+</body></html>\n`;
+}
+
+const article = await readFile(new URL('article.html', brochureSource), 'utf8');
+const illustratedPage = openExternalLinksInNewTabs(pageShell(
+  'WREN C5 Product Overview',
+  'Explore the DitroniX WREN C5 linear motor controller, board photos, setup guides and printable A4 brochure.',
+  siteUrl,
+  `<main class="brochure-main">${article}
+<section class="brochure-guides" aria-labelledby="wren-guides">
+<h2 id="wren-guides">Documentation</h2>
+<ul><li><a href="documentation.html">Browse all WREN C5 guides</a></li>
+<li><a href="Electric-Recliner-Chair-Connector.html">Recliner connector and wiring</a></li>
+<li><a href="WREN-C5-Home.html">WREN C5 Home setup</a></li>
+<li><a href="Home-Assistant-and-ESPHome.html">Home Assistant and ESPHome</a></li></ul>
+</section></main><footer class="site-footer"><a href="https://ditronix.github.io/">DitroniX Documentation</a> · <a href="sitemap.html">Sitemap</a></footer>`,
+  '<link rel="stylesheet" href="brochure/brochure.css">',
+));
+await writeFile(path.join(siteDir, 'index.html'), illustratedPage);
+await writeFile(path.join(siteDir, `${brochure}.html`), illustratedPage);
+
 for (const [slug, href] of pages) {
+  if (slug === brochure) continue;
   const source = await readFile(path.join(wikiDir, `${slug}.md`), 'utf8');
   const title = source.match(/^# (.+)$/m)?.[1].trim() ?? slug.replaceAll('-', ' ');
   const description = source.split(/\r?\n\r?\n/).find((p) => /^\w/.test(p))?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 155) ?? `${title} for the DitroniX WREN C5.`;
   const url = new URL(href, siteUrl).href;
   const body = await markdown.parse(/^# /m.test(source) ? source : `# ${title}\n\n${source}`);
-  const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(title)} | DitroniX</title><meta name="description" content="${escape(description)}">
-<link rel="canonical" href="${escape(url)}"><link rel="stylesheet" href="style.css"></head>
-<body><header><nav aria-label="Project navigation"><a href="./">WREN C5 documentation</a>
-<a href="${pages.get(brochure)}">Brochure</a><a href="${pdf}">Download A4 PDF</a></nav></header>
-<main>${body}</main><footer><a href="https://ditronix.net/">DitroniX</a> · <a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></footer></body></html>\n`;
-  const filename = slug === 'Home' ? 'index.html' : `${slug}.html`;
+  const html = pageShell(title, description, url, `<main>${body}</main>
+<footer class="site-footer"><a href="https://ditronix.github.io/">DitroniX Documentation</a> · <a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a> · <a href="sitemap.html">Sitemap</a></footer>`);
+  const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
   await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
   sitemap.push(url);
+  pageLinks.push({ title, href });
 }
+pageLinks.sort((a, b) => a.title.localeCompare(b.title, 'en-GB'));
+await writeFile(path.join(siteDir, 'sitemap.html'), pageShell(
+  'WREN C5 Sitemap', 'Browse all WREN C5 documentation and brochure links.', siteUrl + 'sitemap.html',
+  `<main><h1>WREN C5 Sitemap</h1><ul><li><a href="./">Product overview</a></li>
+<li><a href="${pdf}">A4 brochure PDF</a></li>
+${pageLinks.map(({ title, href }) => `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('\n')}
+</ul></main><footer class="site-footer"><a href="https://ditronix.github.io/">DitroniX Documentation</a> · <a href="sitemap.xml">XML sitemap</a></footer>`,
+));
 await writeFile(path.join(siteDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((url) => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${pages.size} WREN Wiki pages and the brochure PDF.`);
