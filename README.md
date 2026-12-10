@@ -2,6 +2,8 @@
 
 ## Welcome to WREN C5
 
+[Product Overview — WREN C5](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) · [Download the A4 brochure (PDF)](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Product-Overview.pdf)
+
 WREN C5 controls one or two compatible low-voltage DC linear actuators in electric recliners, adjustable beds, greenhouse vents, tilting solar panels, and other projects. On compatible electric recliners and adjustable beds, the original buttons and wired handsets still work.
 
 <p><a href="#add-smart-control-to-a-single-recliner"><img src="Datasheets%20and%20Information/Website%20thumbnails/powered-recliner.jpg" width="20%" alt="Powered recliner" title="Powered recliner"></a><a href="#add-smart-control-to-an-electric-adjustable-bed"><img src="Datasheets%20and%20Information/Website%20thumbnails/adjustable-bed.jpg" width="20%" alt="Adjustable bed" title="Adjustable bed"></a><a href="#connect-a-row-of-home-cinema-recliners"><img src="Datasheets%20and%20Information/Website%20thumbnails/home-cinema.jpg" width="20%" alt="Home cinema" title="Home cinema"></a><a href="#automate-greenhouse-roof-vents"><img src="Datasheets%20and%20Information/Website%20thumbnails/greenhouse.jpg" width="20%" alt="Greenhouse vent" title="Greenhouse vent"></a><a href="#adjust-solar-panel-tilt"><img src="Datasheets%20and%20Information/Website%20thumbnails/solar-panels.jpg" width="20%" alt="Solar panel tilt" title="Solar panel tilt"></a></p>
