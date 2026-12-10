@@ -5,9 +5,13 @@
   background: #f4f0f7;
 }
 body { margin: 0; }
-.site-header, main { padding: 1rem clamp(1rem, 4vw, 2.5rem); }
-.site-header { background: #241841; color: #fff; }
-.site-header nav, main { max-width: 70rem; margin-inline: auto; }
+.site-header, main {
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), var(--ditronix-document-width, 76rem));
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+}
+.site-header { background: var(--ditronix-bar-background, #241841); color: #fff; border-radius: 0 0 .75rem .75rem; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
 .site-header a { color: inherit; }
 .site-logo { display: inline-flex; align-items: center; }
@@ -18,10 +22,9 @@ body { margin: 0; }
 }
 a { color: #50258c; text-underline-offset: .16em; }
 main { margin-block: 1rem; border: 1px solid #d7c9e2; border-radius: .75rem; background: #fff; overflow-wrap: anywhere; }
-.brochure-main { box-sizing: border-box; max-width: 76rem; padding: 0; margin-inline: auto; border: 0; background: none; }
+.brochure-main { padding: 0; border: 0; background: none; }
 .brochure-guides { margin-block-start: 1rem; padding: 1rem clamp(1rem, 4vw, 2.5rem); border: 1px solid #d7c9e2; border-radius: .75rem; background: #fff; }
 .brochure-guides h2 { margin-block-start: 0; }
-@media screen and (max-width: 78rem) { .brochure-main { margin-inline: 1rem; } }
 img { max-width: 100%; height: auto; }
 pre, table { max-width: 100%; overflow-x: auto; }
 pre { padding: 1rem; background: #f4f0f7; }
