@@ -34,6 +34,11 @@ if (!pages.has('Home') || !pages.has(brochure)) {
 function localLink(href) {
   if (href.includes(`/docs/${pdf}`) && (href.startsWith(repoUrl) || href.startsWith('https://raw.githubusercontent.com/'))) return pdf;
   if (href.startsWith(wikiImageUrl)) return href.slice(wikiImageUrl.length);
+  const legacy = URL.parse(href);
+  if (legacy && /^(?:www\.)?ditronix\.net$/i.test(legacy.hostname)) {
+    if (/^\/pages\/github\/?$/i.test(legacy.pathname)) return '/repositories.html' + legacy.search + legacy.hash;
+    if (/^\/pages\/github-documentation\/?$/i.test(legacy.pathname)) return '/' + legacy.search + legacy.hash;
+  }
   const [page, ...anchor] = (href.startsWith(wikiUrl) ? href.slice(wikiUrl.length) : href).split('#');
   if (page === `${repoUrl}/wiki`) return 'documentation.html';
   if (page === '') return href;
