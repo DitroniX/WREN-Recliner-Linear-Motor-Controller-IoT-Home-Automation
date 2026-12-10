@@ -1,5 +1,6 @@
 import { copyFile, cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 
 const [wikiDir, siteDir] = process.argv.slice(2);
@@ -8,6 +9,10 @@ const repoUrl = `https://github.com/${repo}`;
 const siteUrl = `https://ditronix.github.io/${repo.split('/')[1]}/`;
 const wikiUrl = `${repoUrl}/wiki/`;
 const wikiImageUrl = `https://raw.githubusercontent.com/wiki/${repo}/`;
+const rawRepoImageUrl = `https://raw.githubusercontent.com/${repo}/main/`;
+const repoImageUrls = [`${repoUrl}/blob/main/`, rawRepoImageUrl];
+const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
+const repoImages = new Map();
 const brochure = 'WREN-C5-Product-Overview';
 const pdf = `${brochure}.pdf`;
 const escape = (value) => value.replace(/[&<>"']/g, (char) => ({
@@ -38,6 +43,29 @@ function localLink(href) {
   return target ? [target, ...anchor].join('#') : href;
 }
 
+function localRepoImage(href) {
+  const sameRepoPrefix = repoImageUrls.find((candidate) => href.startsWith(candidate));
+  const otherRepo = href.match(/^https:\/\/github\.com\/DitroniX\/([\w.-]+)\/blob\/main\//);
+  const prefix = sameRepoPrefix ?? otherRepo?.[0];
+  if (!prefix) return localLink(href);
+  const url = new URL(href);
+  const fileParts = url.href.slice(prefix.length).split(/[?#]/, 1)[0].split('/').map(decodeURIComponent);
+  if (fileParts.some((part) => !part || part === '.' || part === '..' || /[\\/:]/.test(part))) {
+    throw new Error(`Invalid repository image path: ${href}`);
+  }
+  if (!/\.(?:png|jpe?g|gif|webp|svg|avif|ico)$/i.test(fileParts.at(-1))) return href;
+
+  const encoded = fileParts.map(encodeURIComponent).join('/');
+  const external = !sameRepoPrefix;
+  const source = external
+    ? new URL(`https://raw.githubusercontent.com/DitroniX/${otherRepo[1]}/main/${encoded}`)
+    : path.join(repoRoot, ...fileParts);
+  const directory = external ? `repo-images/${otherRepo[1]}` : 'repo-images';
+  const relative = path.posix.join(directory, ...fileParts);
+  repoImages.set(relative, source);
+  return `${directory}/${encoded}${url.hash}`;
+}
+
 function openExternalLinksInNewTabs(html) {
   return html.replace(/<a\b[^>]*>/gi, (tag) => {
     const href = tag.match(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
@@ -58,7 +86,11 @@ markdown.use({
   },
   hooks: {
     postprocess(html) {
-      return html.replace(/<(\/?)h([1-6])\b[^>]*>([^]*?)<\/h\2>/g, (match, closing, level, text) => {
+      const withLocalImages = html.replace(
+        /(<img\b[^>]*?\bsrc\s*=\s*)(["'])([^"']+)\2/gi,
+        (match, attribute, quote, href) => `${attribute}${quote}${localRepoImage(href)}${quote}`,
+      );
+      return withLocalImages.replace(/<(\/?)h([1-6])\b[^>]*>([^]*?)<\/h\2>/g, (match, closing, level, text) => {
         const plain = text.replace(/<[^>]*>/g, '');
         const id = plain.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-');
         return `<h${level} id="${escape(id)}">${text}</h${level}>`;
@@ -140,6 +172,19 @@ for (const [slug, href] of pages) {
   await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
   sitemap.push(url);
   pageLinks.push({ title, href });
+}
+for (const [relative, source] of repoImages) {
+  const destination = path.join(siteDir, relative);
+  await mkdir(path.dirname(destination), { recursive: true });
+  if (source instanceof URL) {
+    const response = await fetch(source, { signal: AbortSignal.timeout(30_000) });
+    if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) {
+      throw new Error(`Could not download repository image ${source}: HTTP ${response.status}`);
+    }
+    await writeFile(destination, Buffer.from(await response.arrayBuffer()));
+  } else {
+    await copyFile(source, destination);
+  }
 }
 pageLinks.sort((a, b) => a.title.localeCompare(b.title, 'en-GB'));
 await writeFile(path.join(siteDir, 'sitemap.html'), pageShell(
