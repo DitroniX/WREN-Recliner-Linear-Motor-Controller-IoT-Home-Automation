@@ -2,6 +2,8 @@
 
 ## Welcome to WREN C5
 
+[Read the WREN C5 documentation website](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/)
+
 [Product Overview — WREN C5](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Product-Overview) · [Download the A4 brochure (PDF)](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/raw/refs/heads/main/docs/WREN-C5-Product-Overview.pdf)
 
 WREN C5 controls one or two compatible low-voltage DC linear actuators in electric recliners, adjustable beds, greenhouse vents, tilting solar panels, and other projects. On compatible electric recliners and adjustable beds, the original buttons and wired handsets still work.
