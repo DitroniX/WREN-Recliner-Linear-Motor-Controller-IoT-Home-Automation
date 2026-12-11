@@ -1,10 +1,35 @@
 # WREN C5 Home
 
+<!-- ditronix-code-index -->
+## Example index
+
+Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
+
+### Integrations and applications
+
+| Example or folder | What it provides |
+| --- | --- |
+| [WREN C5 Home Windows](WREN%20C5%20Home%20Windows/) | Windows client for WREN C5 Home. |
+| [WREN ESP32-C5 Home Board](WREN%20ESP32-C5%20Home%20Board/) | WREN C5 Home example and companion source. |
+
+### Firmware and reference
+
+| Example or folder | What it provides |
+| --- | --- |
+| [Documents](Documents/) | Supporting documents for the parent project. |
+| [Images](Images/) | Supporting screenshots or artwork. |
+| [OTA](OTA/) | Files related to over-the-air updates. |
+<!-- /ditronix-code-index -->
+
 Control a WREN C5 board with the wired handset, the Android app over Bluetooth LE, or Home Assistant via ESPHome.
 
 The wired handset works offline and takes priority.
 
 After adding the board to Home Assistant over Wi-Fi, you can control it from a web browser or the Home Assistant app.
+
+Firmware **1.2612.4** provides a read-only status dashboard at the board’s Wi-Fi IP address. Find the address in **About** in the Android app. [OTA release history](OTA/README.md)
+
+**Android closed test update.** Version **1.2612.4 (build 63)** was submitted on 8 December 2026 with the updated About panel and the DitroniX App Privacy link. It will reach eligible testers after Google Play approval. [Release status](../../README.md#updates)
 
 ## WREN C5 Home comes pre-installed
 
@@ -19,7 +44,7 @@ For control from a web browser, iPhone or iPad, connect the board to Wi-Fi and a
 | Board firmware | Android Bluetooth app | Windows Bluetooth app |
 | :---: | :---: | :---: |
 | **1. Power up your WREN C5.** Use a board running WREN C5 Home firmware. | **2. Join the Android closed test.** Requires Android 13 or later and Bluetooth LE. | **3. Windows download pending.** A revised app for Home firmware is planned. |
-| **[Download 1.2612.2 factory binary](WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true)**<br>Hardware 1.2611.105 · Released 8 December 2026<br>[USB flashing instructions](WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img align="left" src="Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to join the WREN C5 Home closed test" width="105"></a><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the closed test on the web</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open in Google Play on Android</a> | [Windows app status](WREN%20C5%20Home%20Windows/README.md) |
+| **[Download 1.2612.4 factory binary](WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)**<div align="center">Hardware&nbsp;1.2611.105<br>Released&nbsp;8&nbsp;December&nbsp;2026</div>[USB flashing instructions](WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img align="left" src="Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to join the WREN C5 Home closed test" width="105"></a><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the closed test on the web</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open in Google Play on Android</a> | [Windows app status](WREN%20C5%20Home%20Windows/README.md) |
 
 With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png) · [OTA firmware release history](OTA/README.md)
 
@@ -40,3 +65,28 @@ Sign in with the Google account on the tester list, opt in, and install **WREN C
 ---
 
 Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net/) · 2019 - 2026
+
+[Project README](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation#readme)
+
+## Further information
+
+| Project resources | Community and support |
+| --- | --- |
+| [Code examples](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code) for firmware and sketches | [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions) for questions and feedback |
+| [Datasheets and information](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Datasheets%20and%20Information) for hardware documentation | [Issues](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/issues) for bug reports and fixes |
+| [Certification](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Certification) for project and component records | [Contact DitroniX](https://ditronix.net/pages/contact) |
+| [Project documentation](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html) · [Product brochure](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) | [Other DitroniX projects](https://github.com/DitroniX?tab=repositories) |
+
+[Hackster](https://www.hackster.io/DitroniX) · [X / Twitter](https://twitter.com/DitroniX) · [LinkedIn](https://www.linkedin.com/in/g8puo/) · [Support the STEM projects](https://www.buymeacoffee.com/DitroniX)
+
+**Dave Williams · Maidstone, UK**
+
+Electronics engineer, software developer, R&D support, RF engineering, product certification and testing, and STEM ambassador.
+
+## STEM
+
+**Supporting [STEM Learning](https://www.stem.org.uk/)**
+
+Life is one long exciting learning curve, help others by setting the seed to knowledge.
+
+<p align="center"><a href="https://www.stem.org.uk/"><img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Learning.png" alt="DitroniX supporting STEM Learning" width="49%"></a> <img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Ambassadors%20Volunteer.png" alt="STEM Ambassadors Volunteer" width="49%"></p>
