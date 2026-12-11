@@ -1,6 +1,6 @@
 # WREN C5 Home OTA firmware releases
 
-This page lists the app-only binaries for **Home Assistant** firmware updates over Wi-Fi. The board checks its hardware-specific manifest automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Update guide and screenshot](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#find-the-firmware-update)
+This page lists the app-only binaries for **Home Assistant** firmware updates over Wi-Fi. The board checks its hardware-specific manifest automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Update guide and screenshot](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#find-the-firmware-update)
 
 ## Hardware 1.2611.105
 

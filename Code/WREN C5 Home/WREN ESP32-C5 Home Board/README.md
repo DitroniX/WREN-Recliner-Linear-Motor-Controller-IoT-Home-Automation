@@ -34,7 +34,7 @@ Boards on 1.2612.1 need the current USB factory image once. It installs both the
 
 Once connected to Wi-Fi, the board checks for firmware updates automatically. To install an available release, open the WREN device in Home Assistant and select **Update** under **WREN C5 Home Firmware** while the motors are stopped. The board downloads the app image over Wi-Fi and restarts. Check that Home Assistant reconnects and reports the new version.
 
-[Compare Home Assistant OTA and USB update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png)
+[Compare Home Assistant OTA and USB update options](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png)
 
 [View the OTA firmware release history](../OTA/README.md)
 
