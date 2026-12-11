@@ -1,5 +1,26 @@
 # WREN C5 BLE Demo
 
+<!-- ditronix-code-index -->
+## Example index
+
+Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
+
+### Integrations and applications
+
+| Example or folder | What it provides |
+| --- | --- |
+| [WREN C5 BLE Demo Android](WREN%20C5%20BLE%20Demo%20Android/) | Android client for the WREN BLE demo. |
+| [WREN C5 BLE Demo Windows](WREN%20C5%20BLE%20Demo%20Windows/) | Windows client for the WREN BLE demo. |
+| [WREN ESP32-C5 BLE Demo Board](WREN%20ESP32-C5%20BLE%20Demo%20Board/) | WREN BLE development example and companion files. |
+
+### Firmware and reference
+
+| Example or folder | What it provides |
+| --- | --- |
+| [Documents](Documents/) | Supporting documents for the parent project. |
+| [Images](Images/) | Supporting screenshots or artwork. |
+<!-- /ditronix-code-index -->
+
 Use the WREN C5 BLE Demo apps to select a board, operate its two actuators, and see wired button activity, fault alerts and live readings. The Android and Windows apps connect directly over Bluetooth Low Energy.
 
 ## Quick start
@@ -22,3 +43,28 @@ For your first bench check, disconnect the motor loads and power the board over 
 ---
 
 Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net/) · 2019 - 2026
+
+[Project README](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation#readme)
+
+## Further information
+
+| Project resources | Community and support |
+| --- | --- |
+| [Code examples](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code) for firmware and sketches | [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions) for questions and feedback |
+| [Datasheets and information](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Datasheets%20and%20Information) for hardware documentation | [Issues](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/issues) for bug reports and fixes |
+| [Certification](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Certification) for project and component records | [Contact DitroniX](https://ditronix.net/pages/contact) |
+| [Project documentation](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html) · [Product brochure](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) | [Other DitroniX projects](https://github.com/DitroniX?tab=repositories) |
+
+[Hackster](https://www.hackster.io/DitroniX) · [X / Twitter](https://twitter.com/DitroniX) · [LinkedIn](https://www.linkedin.com/in/g8puo/) · [Support the STEM projects](https://www.buymeacoffee.com/DitroniX)
+
+**Dave Williams · Maidstone, UK**
+
+Electronics engineer, software developer, R&D support, RF engineering, product certification and testing, and STEM ambassador.
+
+## STEM
+
+**Supporting [STEM Learning](https://www.stem.org.uk/)**
+
+Life is one long exciting learning curve, help others by setting the seed to knowledge.
+
+<p align="center"><a href="https://www.stem.org.uk/"><img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Learning.png" alt="DitroniX supporting STEM Learning" width="49%"></a> <img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Ambassadors%20Volunteer.png" alt="STEM Ambassadors Volunteer" width="49%"></p>

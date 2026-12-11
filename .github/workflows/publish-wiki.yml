@@ -1,0 +1,56 @@
+name: Publish WREN Wiki
+
+on:
+  gollum:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/pages/**'
+      - '.github/workflows/publish-wiki.yml'
+      - 'docs/WREN-C5-Product-Overview.pdf'
+      - 'docs/brochure/**'
+      - 'Datasheets and Information/**'
+      - 'Code/**/Images/**'
+  schedule:
+    # Catch Wiki changes made via Git as well as browser edits.
+    - cron: '37 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wren-wiki-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Fetch the public Wiki
+        run: git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-source
+      - name: Install the Markdown renderer
+        run: npm install --prefix .github/pages --no-save --no-package-lock --ignore-scripts marked@16.4.2
+      - name: Build documentation
+        run: node .github/pages/build.mjs wiki-source site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

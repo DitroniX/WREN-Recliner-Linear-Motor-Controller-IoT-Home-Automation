@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  font: 1rem/1.6 system-ui, sans-serif;
+  color: #241841;
+  background: #f4f0f7;
+}
+body { margin: 0; }
+.site-header, main {
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), var(--ditronix-document-width, 76rem));
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+}
+.site-header { background: var(--ditronix-bar-background, #241841); color: #fff; border-radius: 0 0 .75rem .75rem; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.site-header a { color: inherit; }
+.site-header ditronix-theme { margin-inline-start: auto; }
+.site-logo { display: inline-flex; align-items: center; }
+.site-logo img { display: block; width: 7rem; height: auto; }
+.project-brand img { display: block; width: auto; max-width: 8rem; height: 2rem; object-fit: contain; }
+@media screen {
+  .brochure-main .dx-overview .dx-brand > a { display: none; }
+  .brochure-main .dx-overview .dx-brand { justify-content: flex-end; }
+}
+a { color: #50258c; text-underline-offset: .16em; }
+main { margin-block: 1rem; border: 1px solid #d7c9e2; border-radius: .75rem; background: #fff; overflow-wrap: anywhere; }
+.brochure-main { padding: 0; border: 0; background: none; }
+.brochure-guides { margin-block-start: 1rem; padding: 1rem clamp(1rem, 4vw, 2.5rem); border: 1px solid #d7c9e2; border-radius: .75rem; background: #fff; }
+.brochure-guides h2 { margin-block-start: 0; }
+img { max-width: 100%; height: auto; }
+pre, table { max-width: 100%; overflow-x: auto; }
+pre { padding: 1rem; background: #f4f0f7; }
+table { display: block; border-collapse: collapse; }
+th, td { border: 1px solid #d7c9e2; padding: .4rem .6rem; text-align: start; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wiki-layout { display: grid; gap: 1rem 2rem; }
+.wiki-layout article { min-width: 0; }
+.wiki-layout aside { padding-block: 1rem; }
+.wiki-layout summary { cursor: pointer; font-weight: 650; }
+.wiki-layout aside ul { padding-inline-start: 1.1rem; }
+.wiki-layout aside a[aria-current="page"] { font-weight: 700; }
+@media (min-width: 52rem) {
+  .wiki-layout { grid-template-columns: 15rem minmax(0, 1fr); }
+  .wiki-layout aside { border-inline-end: 1px solid #d7c9e2; padding-inline-end: 1rem; }
+}
