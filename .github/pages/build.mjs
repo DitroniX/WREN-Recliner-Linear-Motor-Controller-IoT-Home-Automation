@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { copyFile, cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -107,7 +108,9 @@ markdown.use({
 await mkdir(siteDir, { recursive: true });
 await cp(path.join(wikiDir, 'images'), path.join(siteDir, 'images'), { recursive: true });
 await copyFile(new URL(`../../docs/${pdf}`, import.meta.url), path.join(siteDir, pdf));
-await copyFile(new URL('./style.css', import.meta.url), path.join(siteDir, 'style.css'));
+const stylesheet = await readFile(new URL('./style.css', import.meta.url));
+const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
+await writeFile(path.join(siteDir, 'style.css'), stylesheet);
 const brochureSource = new URL('../../docs/brochure/', import.meta.url);
 await cp(brochureSource, path.join(siteDir, 'brochure'), {
   recursive: true,
@@ -137,7 +140,7 @@ function pageShell(title, description, canonical, content, brochureStyles = '') 
   return `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | DitroniX</title><meta name="description" content="${escape(description)}">
-<link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="style.css">${brochureStyles}
+<link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="style.css?v=${stylesheetVersion}">${brochureStyles}
 <link rel="stylesheet" href="/assets/ditronix-theme.css?v=purple-links"><script src="/assets/ditronix-theme.js"></script></head>
 <body><header class="site-header"><nav aria-label="Project navigation">
 <a class="site-logo" href="/" aria-label="DitroniX Documentation home"><img src="/ditronix-logo.png" alt="DitroniX"></a>${overviewLink}
