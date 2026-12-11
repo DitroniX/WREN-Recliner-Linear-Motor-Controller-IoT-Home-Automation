@@ -133,18 +133,25 @@ function indexPage(title, url, html) {
   searchPages.push({ title, url, text });
 }
 
-function pageShell(title, description, canonical, content, brochureStyles = '') {
+function pageShell(title, description, canonical, content, { brochureStyles = '', printable = false } = {}) {
   const overviewLink = brochureStyles
     ? '<a href="./">WREN C5 overview</a>'
     : '<a class="project-brand" href="./" aria-label="WREN C5 overview"><img src="brochure/wren-logo.png" alt="WREN C5"></a>';
+  const printAssets = printable
+    ? '<link rel="stylesheet" href="/assets/document-print.css"><script src="/assets/document-print.js" defer></script>'
+    : '';
+  const theme = '<ditronix-theme></ditronix-theme>';
+  const controls = printable
+    ? '<div class="document-tools"><button class="document-print" type="button">Print</button>' + theme + '</div>'
+    : theme;
   return `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | DitroniX</title><meta name="description" content="${escape(description)}">
-<link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="style.css?v=${stylesheetVersion}">${brochureStyles}
+<link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="style.css?v=${stylesheetVersion}">${brochureStyles}${printAssets}
 <link rel="stylesheet" href="/assets/ditronix-theme.css?v=purple-links"><script src="/assets/ditronix-theme.js"></script></head>
 <body><header class="site-header"><nav aria-label="Project navigation">
 <a class="site-logo" href="/" aria-label="DitroniX Documentation home"><img src="/ditronix-logo.png" alt="DitroniX"></a>${overviewLink}
-<a href="documentation.html#all-guides">All guides</a><a href="${pdf}">Download A4 PDF</a><ditronix-theme></ditronix-theme></nav></header>
+<a href="documentation.html#all-guides">All guides</a><a href="${pdf}">Download A4 PDF</a>${controls}</nav></header>
 ${content}
 <ditronix-footer></ditronix-footer><script src="/assets/ditronix-footer.js?v=files-nav" defer></script>
 </body></html>\n`;
@@ -164,7 +171,7 @@ const illustratedPage = openExternalLinksInNewTabs(pageShell(
 <li><a href="WREN-C5-Home.html">WREN C5 Home setup</a></li>
 <li><a href="Home-Assistant-and-ESPHome.html">Home Assistant and ESPHome</a></li></ul>
 </section></main>`,
-  '<link rel="stylesheet" href="brochure/brochure.css">',
+  { brochureStyles: '<link rel="stylesheet" href="brochure/brochure.css">' },
 ));
 await writeFile(path.join(siteDir, 'index.html'), illustratedPage);
 await writeFile(path.join(siteDir, `${brochure}.html`), illustratedPage);
@@ -185,7 +192,7 @@ ${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
 <li><a href="${brochure}.html">Product overview and brochure</a></li></ul>
 <p><a href="${wikiUrl}Home">GitHub Wiki</a></p></details></aside>`;
   const html = pageShell(title, description, url, `<main class="wiki-layout">${guideList}<article>${body}
-<p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></article></main>`);
+<p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></article></main>`, { printable: true });
   const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
   await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
   sitemap.push(url);
