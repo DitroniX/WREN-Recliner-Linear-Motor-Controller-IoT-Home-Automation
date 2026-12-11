@@ -1,5 +1,27 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
+<!-- ditronix-code-index -->
+## Example index
+
+Open the selected sketch from its own folder in Arduino IDE. Use the board, libraries and serial settings specified in the sketch or its own README, then select the board and port before uploading.
+
+| Folder | Contents |
+| --- | --- |
+| [GetMAC Serial Test](GetMAC_Serial_Test/) | Arduino sketches. |
+| [GPIO Expected State Test](GPIO_Expected_State_Test/) | Arduino sketches. |
+| [GPIO State Test](GPIO_State_Test/) | Arduino sketches. |
+| [I2C Port Scanner Test](I2C_Port_Scanner_Test/) | Arduino sketches. |
+| [Inputs Check Test](Inputs_Check_Test/) | Arduino sketches. |
+| [LED Blue Test](LED_Blue_Test/) | Arduino sketches. |
+| [RS 485 Comms TX Test](RS_485_Comms_TX_Test/) | Arduino sketches. |
+| [TMP102 Test](TMP102_Test/) | Arduino sketches. |
+| [User Button Test](User_Button_Test/) | Arduino sketches. |
+| [WiFi Advanced Scan Test](WiFi_Advanced_Scan_Test/) | Arduino sketches. |
+| [WiFi Scan Test](WiFi_Scan_Test/) | Arduino sketches. |
+| [WREN C5 SDK Test SFLAG 2606](WREN_C5_SDK_Test_SFLAG_2606/) | Arduino sketches. |
+| [WREN C5 SDK Test SFLAG ISR 2606](WREN_C5_SDK_Test_SFLAG_ISR_2606/) | Arduino sketches. |
+<!-- /ditronix-code-index -->
+
 ------------
 
 This folder contains Example Source Code.
@@ -54,4 +76,3 @@ Electronics Engineer | Software Developer | R&D Support | RF Engineering | Produ
 Life is one long exciting learning curve, help others by setting the seed to knowledge.
 
 ![DitroniX Supporting STEM](https://hackster.imgix.net/uploads/attachments/1606838/stem_ambassador_-_100_volunteer_badge_edxfxlrfbc1_bjdqharfoe1_xbqi2KUcri.png?auto=compress%2Cformat&w=540&fit=max)
-

@@ -1,5 +1,19 @@
 # WREN C5 Home
 
+<!-- ditronix-code-index -->
+## Example index
+
+Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
+
+| Folder | Contents |
+| --- | --- |
+| [Documents](Documents/) | Supporting files and documentation. |
+| [Images](Images/) | Supporting files and documentation. |
+| [OTA](OTA/) | Firmware images and supporting files. |
+| [WREN C5 Home Windows](WREN%20C5%20Home%20Windows/) | Supporting files and documentation. |
+| [WREN ESP32-C5 Home Board](WREN%20ESP32-C5%20Home%20Board/) | Firmware images and supporting files. |
+<!-- /ditronix-code-index -->
+
 Control a WREN C5 board with the wired handset, the Android app over Bluetooth LE, or Home Assistant via ESPHome.
 
 The wired handset works offline and takes priority.

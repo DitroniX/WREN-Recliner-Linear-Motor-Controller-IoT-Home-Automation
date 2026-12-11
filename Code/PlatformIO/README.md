@@ -1,5 +1,19 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
+<!-- ditronix-code-index -->
+## Example index
+
+Open the individual example folder containing `platformio.ini`. Read that file for the board, dependencies and serial settings. Build with `pio run`, upload with `pio run -t upload`, and open the monitor with `pio device monitor`. Select the correct port if auto-detection fails.
+
+| Folder | Contents |
+| --- | --- |
+| [WREN ESP32-C5 Basic](WREN%20ESP32-C5%20Basic/) | PlatformIO project files and examples. |
+| [WREN ESP32-C5 RS 485 Comms TX Test](WREN%20ESP32-C5%20RS_485_Comms_TX_Test/) | PlatformIO project files and examples. |
+| [WREN ESP32-C5 Scan I2C Bus](WREN%20ESP32-C5%20Scan%20I2C%20Bus/) | PlatformIO project files and examples. |
+| [WREN ESP32-C5 SFLAG Test](WREN%20ESP32-C5%20SFLAG%20Test/) | PlatformIO project files and examples. |
+| [WREN ESP32-C5 SFLAG Test using ISR](WREN%20ESP32-C5%20SFLAG%20Test%20using%20ISR/) | PlatformIO project files and examples. |
+<!-- /ditronix-code-index -->
+
 ------------
 
 This folder contains Example Source Code.
@@ -54,4 +68,3 @@ Electronics Engineer | Software Developer | R&D Support | RF Engineering | Produ
 Life is one long exciting learning curve, help others by setting the seed to knowledge.
 
 ![DitroniX Supporting STEM](https://hackster.imgix.net/uploads/attachments/1606838/stem_ambassador_-_100_volunteer_badge_edxfxlrfbc1_bjdqharfoe1_xbqi2KUcri.png?auto=compress%2Cformat&w=540&fit=max)
-
