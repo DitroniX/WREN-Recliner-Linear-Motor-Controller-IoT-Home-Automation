@@ -1,3 +1,13 @@
+<!-- ditronix-code-index -->
+## Example index
+
+Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
+
+| Folder | Contents |
+| --- | --- |
+| [Arduino](Arduino/) | Arduino sketches (2 entry files). |
+<!-- /ditronix-code-index -->
+
 **WREN ESP8266 DC Linear Motor Controller**
 
 ------------
