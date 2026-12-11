@@ -20,9 +20,9 @@ Read the chosen example’s README, configuration and source header before build
 | [WREN C5 Home](WREN%20C5%20Home/) | WREN C5 Home example and companion source. |
 <!-- /ditronix-code-index -->
 
-Other pages [Home Assistant Dev](https://github.com/DitroniX/Home-Assistant-Dev/tree/main/YAML%20Examples/WREN%20C5)
+Other pages [Home Assistant Dev](https://ditronix.github.io/code/Home-Assistant-Dev/YAML%20Examples/WREN%20C5/)
 
-[![ESPHome - Home Assistant Integrations](https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true)](https://github.com/DitroniX/Home-Assistant-Dev)
+[![ESPHome - Home Assistant Integrations](https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true)](https://ditronix.github.io/projects/home-assistant/)
 
 ------------
 
