@@ -26,7 +26,7 @@ The WREN C5 Home app gives you direct Bluetooth control from a compatible Androi
 - [Setup guides and tutorials](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html)
 - [FAQs](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/FAQ.html)
 - [Code examples](Code/)
-- [Home Assistant and ESPHome integrations](https://github.com/DitroniX/Home-Assistant-Dev)
+- [Home Assistant and ESPHome integrations](https://ditronix.github.io/projects/home-assistant/)
 - [Project updates](#updates)
 
 ## What does WREN control?
@@ -207,7 +207,7 @@ The **WREN C5 SDK board**:
 
 WREN C5 can control two DC linear motors independently. In a two-motor recliner, this lets you move the backrest and footrest separately. In a single-motor chair, use one channel. The existing side buttons or wired handset continue to work.
 
-With the appropriate firmware, you can also control the motors over Bluetooth from an Android phone or Windows computer using the [WREN Bluetooth demo apps](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20BLE%20Demo). For smart home control, WREN C5 can integrate with [Home Assistant through ESPHome](https://github.com/DitroniX/Home-Assistant-Dev).
+With the appropriate firmware, you can also control the motors over Bluetooth from an Android phone or Windows computer using the [WREN Bluetooth demo apps](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20BLE%20Demo). For smart home control, WREN C5 can integrate with [Home Assistant through ESPHome](https://ditronix.github.io/projects/home-assistant/).
 
 ## Typical Uses
 
