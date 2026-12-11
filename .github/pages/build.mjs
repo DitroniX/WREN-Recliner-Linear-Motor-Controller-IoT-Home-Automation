@@ -138,7 +138,7 @@ function pageShell(title, description, canonical, content, { brochureStyles = ''
     ? '<a href="./">WREN C5 overview</a>'
     : '<a class="project-brand" href="./" aria-label="WREN C5 overview"><img src="brochure/wren-logo.png" alt="WREN C5"></a>';
   const printAssets = printable
-    ? '<link rel="stylesheet" href="/assets/document-print.css?v=footer"><script src="/assets/document-print.js" defer></script>'
+    ? '<link rel="stylesheet" href="/assets/document-print.css?v=page-url"><script src="/assets/document-print.js" defer></script>'
     : '';
   const theme = '<ditronix-theme></ditronix-theme>';
   const controls = printable
@@ -192,7 +192,8 @@ ${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
 <li><a href="${brochure}.html">Product overview and brochure</a></li></ul>
 <p><a href="${wikiUrl}Home">GitHub Wiki</a></p></details></aside>`;
   const html = pageShell(title, description, url, `<main class="wiki-layout">${guideList}<article>${body}
-<footer class="document-source-footer"><p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></footer></article></main>`, { printable: true });
+<footer class="document-source-footer"><p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></footer></article>
+<footer class="document-print-footer" hidden><a href="${escape(url)}">${escape(url)}</a><a href="https://ditronix.net/">ditronix.net</a></footer></main>`, { printable: true });
   const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
   await writeFile(path.join(siteDir, filename), openExternalLinksInNewTabs(html));
   sitemap.push(url);
