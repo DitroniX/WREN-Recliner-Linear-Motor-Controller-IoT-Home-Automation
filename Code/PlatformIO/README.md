@@ -5,13 +5,25 @@
 
 Open the individual example folder containing `platformio.ini`. Read that file for the board, dependencies and serial settings. Build with `pio run`, upload with `pio run -t upload`, and open the monitor with `pio device monitor`. Select the correct port if auto-detection fails.
 
-| Folder | Contents |
+### Getting started
+
+| Example or folder | What it provides |
 | --- | --- |
-| [WREN ESP32-C5 Basic](WREN%20ESP32-C5%20Basic/) | PlatformIO project files and examples. |
-| [WREN ESP32-C5 RS 485 Comms TX Test](WREN%20ESP32-C5%20RS_485_Comms_TX_Test/) | PlatformIO project files and examples. |
-| [WREN ESP32-C5 Scan I2C Bus](WREN%20ESP32-C5%20Scan%20I2C%20Bus/) | PlatformIO project files and examples. |
-| [WREN ESP32-C5 SFLAG Test](WREN%20ESP32-C5%20SFLAG%20Test/) | PlatformIO project files and examples. |
-| [WREN ESP32-C5 SFLAG Test using ISR](WREN%20ESP32-C5%20SFLAG%20Test%20using%20ISR/) | PlatformIO project files and examples. |
+| [WREN ESP32-C5 Basic](WREN%20ESP32-C5%20Basic/) | Check basic board initialization, pin assignments and serial output before testing individual peripherals. |
+| [WREN ESP32-C5 SFLAG Test](WREN%20ESP32-C5%20SFLAG%20Test/) | Check WREN SFLAG input behaviour. |
+| [WREN ESP32-C5 SFLAG Test using ISR](WREN%20ESP32-C5%20SFLAG%20Test%20using%20ISR/) | Observe WREN SFLAG transitions using an interrupt service routine. |
+
+### Inputs, outputs and I²C peripherals
+
+| Example or folder | What it provides |
+| --- | --- |
+| [WREN ESP32-C5 Scan I2C Bus](WREN%20ESP32-C5%20Scan%20I2C%20Bus/) | List addresses that acknowledge on the I²C bus. |
+
+### Communications
+
+| Example or folder | What it provides |
+| --- | --- |
+| [WREN ESP32-C5 RS 485 Comms TX Test](WREN%20ESP32-C5%20RS_485_Comms_TX_Test/) | Send a test message over RS-485 and check it at a receiving device. |
 <!-- /ditronix-code-index -->
 
 ------------

@@ -5,21 +5,33 @@
 
 Open the selected sketch from its own folder in Arduino IDE. Use the board, libraries and serial settings specified in the sketch or its own README, then select the board and port before uploading.
 
-| Folder | Contents |
+### Getting started
+
+| Example or folder | What it provides |
 | --- | --- |
-| [GetMAC Serial Test](GetMAC_Serial_Test/) | Arduino sketches. |
-| [GPIO Expected State Test](GPIO_Expected_State_Test/) | Arduino sketches. |
-| [GPIO State Test](GPIO_State_Test/) | Arduino sketches. |
-| [I2C Port Scanner Test](I2C_Port_Scanner_Test/) | Arduino sketches. |
-| [Inputs Check Test](Inputs_Check_Test/) | Arduino sketches. |
-| [LED Blue Test](LED_Blue_Test/) | Arduino sketches. |
-| [RS 485 Comms TX Test](RS_485_Comms_TX_Test/) | Arduino sketches. |
-| [TMP102 Test](TMP102_Test/) | Arduino sketches. |
-| [User Button Test](User_Button_Test/) | Arduino sketches. |
-| [WiFi Advanced Scan Test](WiFi_Advanced_Scan_Test/) | Arduino sketches. |
-| [WiFi Scan Test](WiFi_Scan_Test/) | Arduino sketches. |
-| [WREN C5 SDK Test SFLAG 2606](WREN_C5_SDK_Test_SFLAG_2606/) | Arduino sketches. |
-| [WREN C5 SDK Test SFLAG ISR 2606](WREN_C5_SDK_Test_SFLAG_ISR_2606/) | Arduino sketches. |
+| [GetMAC Serial Test](GetMAC_Serial_Test/) | Print the Wi-Fi MAC address and ESP chip identifier on the serial console. |
+| [WREN C5 SDK Test SFLAG 2606](WREN_C5_SDK_Test_SFLAG_2606/) | Check WREN SFLAG input behaviour. |
+| [WREN C5 SDK Test SFLAG ISR 2606](WREN_C5_SDK_Test_SFLAG_ISR_2606/) | Observe WREN SFLAG transitions using an interrupt service routine. |
+
+### Inputs, outputs and I²C peripherals
+
+| Example or folder | What it provides |
+| --- | --- |
+| [GPIO Expected State Test](GPIO_Expected_State_Test/) | Read and report input states against the test setup. |
+| [GPIO State Test](GPIO_State_Test/) | Read and report input states against the test setup. |
+| [I2C Port Scanner Test](I2C_Port_Scanner_Test/) | List addresses that acknowledge on the I²C bus. |
+| [Inputs Check Test](Inputs_Check_Test/) | Read and report input states against the test setup. |
+| [LED Blue Test](LED_Blue_Test/) | Exercise the named onboard indicator LED. |
+| [TMP102 Test](TMP102_Test/) | Read temperature from the TMP102 sensor. |
+| [User Button Test](User_Button_Test/) | Observe the user-button input and its reported state. |
+
+### Communications
+
+| Example or folder | What it provides |
+| --- | --- |
+| [RS 485 Comms TX Test](RS_485_Comms_TX_Test/) | Send a test message over RS-485 and check it at a receiving device. |
+| [WiFi Advanced Scan Test](WiFi_Advanced_Scan_Test/) | Run the expanded Wi-Fi scan and report nearby networks. |
+| [WiFi Scan Test](WiFi_Scan_Test/) | Scan for nearby Wi-Fi networks and report them to serial. |
 <!-- /ditronix-code-index -->
 
 ------------
