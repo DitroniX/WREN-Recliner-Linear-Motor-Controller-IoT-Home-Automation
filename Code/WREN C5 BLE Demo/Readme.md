@@ -1,5 +1,19 @@
 # WREN C5 BLE Demo
 
+<!-- ditronix-code-index -->
+## Example index
+
+Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
+
+| Folder | Contents |
+| --- | --- |
+| [Documents](Documents/) | Supporting files and documentation. |
+| [Images](Images/) | Supporting files and documentation. |
+| [WREN C5 BLE Demo Android](WREN%20C5%20BLE%20Demo%20Android/) | Android application source and examples. |
+| [WREN C5 BLE Demo Windows](WREN%20C5%20BLE%20Demo%20Windows/) | Supporting files and documentation. |
+| [WREN ESP32-C5 BLE Demo Board](WREN%20ESP32-C5%20BLE%20Demo%20Board/) | PlatformIO project files and examples. |
+<!-- /ditronix-code-index -->
+
 Use the WREN C5 BLE Demo apps to select a board, operate its two actuators, and see wired button activity, fault alerts and live readings. The Android and Windows apps connect directly over Bluetooth Low Energy.
 
 ## Quick start
