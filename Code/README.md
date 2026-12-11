@@ -53,17 +53,17 @@ Other pages [Home Assistant Dev](https://ditronix.github.io/code/Home-Assistant-
 | Feature | WREN C5 BLE Demo | WREN C5 Home |
 | --- | --- | --- |
 | Purpose | Board bring-up, basic testing and development | Complete board application, preinstalled on new WREN C5 boards |
-| Firmware updates | USB flashing | Automatic checks over Wi-Fi. Select **Update** in Home Assistant. [Update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png) |
+| Firmware updates | USB flashing | Automatic checks over Wi-Fi. Select **Update** in Home Assistant. [Update options](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png) |
 | Wired controls | Chair buttons and handset, with priority over app commands | Chair buttons and handset, with priority over remote commands |
 | Direct Bluetooth LE control | [Android and Windows demo apps](WREN%20C5%20BLE%20Demo/) | [WREN C5 Home Android app](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home) |
 | Motor controls | Two actuator channels and combined movement | Two actuator channels and combined movement, with a choice of handset icons or text labels in the app |
 | Board feedback | Wired button activity, faults and live readings | Wired button activity, motion and faults, with live voltage and temperature in the app |
 | Android distribution | Google Play tester track and direct APK | Google Play closed testing |
 | Windows app | Demo installer available for matching Demo firmware | Home-compatible Windows app in development |
-| Wi-Fi setup | — | Optional board Wi-Fi setup from Android, using a Wi-Fi QR code or manual entry. [Setup guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home#quick-start) |
-| Home Assistant | — | Appears under **Discovered** as an [ESPHome device](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home#quick-start). Add it for local motor controls, status and diagnostics via Wi-Fi |
+| Wi-Fi setup | — | Optional board Wi-Fi setup from Android, using a Wi-Fi QR code or manual entry. [Setup guide](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html#quick-start) |
+| Home Assistant | — | Appears under **Discovered** as an [ESPHome device](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html#quick-start). Add it for local motor controls, status and diagnostics via Wi-Fi |
 | Browser, iPhone and iPad | — | Control via the Home Assistant dashboard in a browser or the Home Assistant app |
-| RS485 and DMX | — | Provisional port options. [RS485 wiring and control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control). Off by default |
+| RS485 and DMX | — | Provisional port options. [RS485 wiring and control](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/RS485-Control.html). Off by default |
 
 ### [Join the WREN C5 Home Android Closed Test](https://play.google.com/apps/testing/net.ditronix.wrenc5home)
 
