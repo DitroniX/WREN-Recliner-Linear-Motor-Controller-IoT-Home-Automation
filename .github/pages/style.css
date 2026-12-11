@@ -32,6 +32,7 @@ pre, table { max-width: 100%; overflow-x: auto; }
 pre { padding: 1rem; background: #f4f0f7; }
 table { display: block; border-collapse: collapse; }
 th, td { border: 1px solid #d7c9e2; padding: .4rem .6rem; text-align: start; }
+:is(#provisional-wren-rs485-commands, #provisional-wren-rs485-commands + blockquote) + table :is(th, td):nth-child(-n + 2) { white-space: nowrap; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .wiki-layout { display: grid; gap: 1rem 2rem; }
 .wiki-layout article { min-width: 0; }
