@@ -83,3 +83,4 @@
   }
 }
 .dx-overview .dx-edition{display:inline-flex;align-items:center;gap:16px}
+.dx-overview .dx-about-grid>div{display:flex;flex-direction:column;align-items:flex-start}.dx-overview .dx-about-grid>div>a{margin-top:auto}
