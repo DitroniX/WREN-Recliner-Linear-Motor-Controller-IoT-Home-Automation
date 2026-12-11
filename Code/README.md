@@ -5,12 +5,19 @@
 
 Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
 
-| Folder | Contents |
+### Getting started
+
+| Example or folder | What it provides |
 | --- | --- |
-| [Arduino](Arduino/) | Arduino sketches (13 entry files). |
-| [PlatformIO](PlatformIO/) | PlatformIO project files and examples (5 entry files). |
-| [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) | PlatformIO project files and examples. |
-| [WREN C5 Home](WREN%20C5%20Home/) | Firmware images and supporting files. |
+| [Arduino](Arduino/) | Standalone Arduino sketches. Open a sketch from its own folder and follow its board and library settings. |
+| [PlatformIO](PlatformIO/) | PlatformIO projects with a platformio.ini for target board, libraries, upload and serial settings. |
+
+### Integrations and applications
+
+| Example or folder | What it provides |
+| --- | --- |
+| [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) | WREN BLE development example and companion files. |
+| [WREN C5 Home](WREN%20C5%20Home/) | WREN C5 Home example and companion source. |
 <!-- /ditronix-code-index -->
 
 Other pages [Home Assistant Dev](https://github.com/DitroniX/Home-Assistant-Dev/tree/main/YAML%20Examples/WREN%20C5)
