@@ -16,15 +16,15 @@ The WREN C5 Home app gives you direct Bluetooth control from a compatible Androi
 
 **Examples**
 
-- [One recliner](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector) — Add smart control to one chair.
-- [Multiple recliners](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#connect-two-or-more-wren-c5-boards) — Connect several chairs to one setup.
-- [Home cinema](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control#control-a-row-of-home-cinema-recliners) — Control a row and keep the controls at each seat.
-- [Electrically adjustable beds](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electrically-Adjustable-Bed) — Keep the handset and check the connector.
+- [One recliner](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Electric-Recliner-Chair-Connector.html) — Add smart control to one chair.
+- [Multiple recliners](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/RS485-Control.html#connect-two-or-more-wren-c5-boards) — Connect several chairs to one setup.
+- [Home cinema](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/RS485-Control.html#control-a-row-of-home-cinema-recliners) — Control a row and keep the controls at each seat.
+- [Electrically adjustable beds](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Electrically-Adjustable-Bed.html) — Keep the handset and check the connector.
 
 **Help and setup**
 
-- [Setup guides and tutorials](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki)
-- [FAQs](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/FAQ)
+- [Setup guides and tutorials](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html)
+- [FAQs](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/FAQ.html)
 - [Code examples](Code/)
 - [Home Assistant and ESPHome integrations](https://github.com/DitroniX/Home-Assistant-Dev)
 - [Project updates](#updates)
@@ -41,9 +41,9 @@ Before fitting, check the supply voltage, available motor current and connector 
 
 ### Under the hood
 
-WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Connect directly over Bluetooth LE with the [WREN C5 Home Android app](Code/WREN%20C5%20Home/), or use dual-band Wi-Fi to add WREN to Home Assistant through [ESPHome](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome).
+WREN C5 drives two low-voltage DC actuators independently, such as a backrest and footrest. Connect directly over Bluetooth LE with the [WREN C5 Home Android app](Code/WREN%20C5%20Home/), or use dual-band Wi-Fi to add WREN to Home Assistant through [ESPHome](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html).
 
-Use wired [RS-485](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control) to link multiple boards. The same port supports a provisional [DMX512 control mode](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/DMX-Control) for compatible audio and lighting equipment with DMX output.
+Use wired [RS-485](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/RS485-Control.html) to link multiple boards. The same port supports a provisional [DMX512 control mode](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/DMX-Control.html) for compatible audio and lighting equipment with DMX output.
 
 ## WREN C5 Home
 
@@ -54,7 +54,7 @@ WREN C5 is a compact ESP32-C5 controller board for compatible low-voltage linear
 **[Download the WREN C5 Home 1.2612.4 factory binary](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)** for hardware **1.2611.105**. Released **8 December 2026**. [USB flashing instructions](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash)
 
 
-With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options) · [OTA firmware release history](Code/WREN%20C5%20Home/OTA/README.md) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png)
+With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#firmware-update-options) · [OTA firmware release history](Code/WREN%20C5%20Home/OTA/README.md) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png)
 
 ### Board status in a browser
 
@@ -64,11 +64,11 @@ The Android app now reports the board’s Home Assistant connection status. [OTA
 
 ### Home Assistant integration
 
-Connect the board to Wi-Fi and add it under **Discovered** in Home Assistant. WREN C5 Home appears as an **ESPHome device**, with local motor controls, motion status, and board diagnostics. Use the Home Assistant dashboard in a web browser or the Home Assistant app on Android, iPhone, or iPad. [Home Assistant and ESPHome setup](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome)
+Connect the board to Wi-Fi and add it under **Discovered** in Home Assistant. WREN C5 Home appears as an **ESPHome device**, with local motor controls, motion status, and board diagnostics. Use the Home Assistant dashboard in a web browser or the Home Assistant app on Android, iPhone, or iPad. [Home Assistant and ESPHome setup](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html)
 
 ### Board, cable and enclosure
 
-For a compatible recliner, WREN fits inline using a **5-pin DIN plug and socket**. The cable has **six conductors** for DC positive, DC negative, and four control signals. The board can be fitted in an optional enclosure with cable glands. The complete kit includes the board, cable, and enclosure. [Recliner connector and fitting guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector)
+For a compatible recliner, WREN fits inline using a **5-pin DIN plug and socket**. The cable has **six conductors** for DC positive, DC negative, and four control signals. The board can be fitted in an optional enclosure with cable glands. The complete kit includes the board, cable, and enclosure. [Recliner connector and fitting guide](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Electric-Recliner-Chair-Connector.html)
 
 [WREN C5 board](https://ditronix.net/products/wren-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx) · [5-pin DIN cable](https://ditronix.net/products/wren-cable-din-5-pin-power-recliner-chair-six-wires) · [Optional enclosure](https://ditronix.net/products/enclosure-abs-ip65-bmc-70020-with-glands) · [Complete WREN C5 kit](https://ditronix.net/products/wren-kit-esp32-c5-recliner-linear-motor-controller-iot-home-automation-rs485-dmx)
 
@@ -78,11 +78,11 @@ For a compatible recliner, WREN fits inline using a **5-pin DIN plug and socket*
 
 <p align="center"><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img src="Code/WREN%20C5%20Home/Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to join the WREN C5 Home Android closed test" width="220"></a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open Google Play after joining</a></p>
 
-[Home Quick Start](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home) · [Board Firmware & Flashing Guide](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md)
+[Home Quick Start](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html) · [Board Firmware & Flashing Guide](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md)
 
 ## Development
 
-[Arduino IDE](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Arduino-IDE) · [PlatformIO](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/PlatformIO-ESP32%E2%80%90C5) · [GPIO pin matrix](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/GPIO-Pin-Matrix) · [Schematic diagrams](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Schematic-Diagrams)
+[Arduino IDE](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Arduino-IDE.html) · [PlatformIO](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/PlatformIO-ESP32%E2%80%90C5.html) · [GPIO pin matrix](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/GPIO-Pin-Matrix.html) · [Schematic diagrams](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Schematic-Diagrams.html)
 
 ### WREN C5 BLE Demo
 
@@ -111,18 +111,18 @@ Use the BLE Demo for basic testing, development and board bring-up. It includes 
 | Feature | WREN C5 BLE Demo | WREN C5 Home |
 | --- | --- | --- |
 | Purpose | Board bring-up, basic testing and development | Complete board application, preinstalled on new WREN C5 boards |
-| Firmware updates | USB flashing | Automatic checks over Wi-Fi. Select **Update** in Home Assistant. [Update options](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options) |
+| Firmware updates | USB flashing | Automatic checks over Wi-Fi. Select **Update** in Home Assistant. [Update options](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#firmware-update-options) |
 | Wired controls | Chair buttons and handset, with priority over app commands | Chair buttons and handset, with priority over remote commands |
 | Direct Bluetooth LE control | [Android and Windows demo apps](Code/WREN%20C5%20BLE%20Demo/) | [WREN C5 Home Android app](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home) |
 | Motor controls | Two actuator channels and combined movement | Two actuator channels and combined movement, with a choice of handset icons or text labels in the app |
 | Board feedback | Wired button activity, faults and live readings | Wired button activity, motion and faults, with live voltage and temperature in the app |
 | Android distribution | Google Play tester track and direct APK | Google Play closed testing |
 | Windows app | Demo installer available for matching Demo firmware | Home-compatible Windows app in development |
-| Wi-Fi setup | — | Optional board Wi-Fi setup from Android, using a Wi-Fi QR code or manual entry. [Setup guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home#quick-start) |
-| Home Assistant | — | Appears under **Discovered** as an [ESPHome device](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Home#quick-start). Add it for local motor controls, status and diagnostics via Wi-Fi |
+| Wi-Fi setup | — | Optional board Wi-Fi setup from Android, using a Wi-Fi QR code or manual entry. [Setup guide](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html#quick-start) |
+| Home Assistant | — | Appears under **Discovered** as an [ESPHome device](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html#quick-start). Add it for local motor controls, status and diagnostics via Wi-Fi |
 | Board-hosted browser status | — | Read-only dashboard at the board’s Wi-Fi IP address, with live motor output and board diagnostics |
 | Browser, iPhone and iPad | — | Control via the Home Assistant dashboard in a browser or the Home Assistant app |
-| [RS485](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control) and [DMX](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/DMX-Control) | — | Provisional port options. [RS485 wiring and control](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/RS485-Control). Off by default |
+| [RS485](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/RS485-Control.html) and [DMX](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/DMX-Control.html) | — | Provisional port options. [RS485 wiring and control](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/RS485-Control.html). Off by default |
 
 ## Device control (recliners, beds and vents)
 
@@ -143,7 +143,7 @@ Choose controls the person can activate deliberately and make sure they can stop
 
 ### Add smart control to a single recliner
 
-[Electric recliner connector and fitting guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector)
+[Electric recliner connector and fitting guide](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Electric-Recliner-Chair-Connector.html)
 
 WREN C5 plugs in line with a compatible electric recliner. Keep using the original wired controls and add phone or voice control through a Home Assistant and ESPHome setup.
 
@@ -157,7 +157,7 @@ For a home cinema, fit one WREN C5 per compatible seat. Link the controllers ove
 
 ### Add smart control to an electric adjustable bed
 
-[Electrically adjustable bed connector and compatibility guide](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electrically-Adjustable-Bed)
+[Electrically adjustable bed connector and compatibility guide](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Electrically-Adjustable-Bed.html)
 
 On a compatible electric adjustable bed, WREN C5 can add control through Home Assistant and ESPHome, including voice control through a configured voice assistant. The original handset continues to work as before.
 
@@ -173,7 +173,7 @@ For multiple vents, use a WREN C5 at each vent. Link the controllers over RS-485
 
 Before installation, check that the actuator voltage and current suit the controller and that its stroke and force suit the vent.
 
-[Linear motor applications and actuator selection](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Linear-Motors)
+[Linear motor applications and actuator selection](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Linear-Motors.html)
 
 ![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-greenhouse-ventilation-rounded.svg)
 
@@ -185,7 +185,7 @@ The illustration shows two actuators lifting the free edge of one rigid panel fr
 
 Check the actuator voltage, current, stroke and force against the controller and mounting system. The frame, hinges and fixings must suit the panels and expected wind loads, with suitable travel limits and a defined safe position.
 
-[Linear motor applications and actuator selection](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Linear-Motors)
+[Linear motor applications and actuator selection](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Linear-Motors.html)
 
 ![WREN C5 solar-panel tilting concept with two linear actuators lifting a rigid frame about fixed front hinges](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Datasheets%20and%20Information/wren-c5-solar-panel-tilting-rounded.svg)
 
@@ -197,7 +197,7 @@ The **WREN C5 SDK board**:
  - Is designed to fit inline with compatible DC-powered electric reclining chairs.
  - Allows continued use of any existing push buttons, or remote hand controller, through isolated input and outputs.
  - Enables simultaneous electrical control from Smart Home Automation.
- - Includes electronic [Hardware Safety Lockout](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Bench-Safety-Circuit-Testing) and Shutdown.
+ - Includes electronic [Hardware Safety Lockout](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Bench-Safety-Circuit-Testing.html) and Shutdown.
  - Designed for standard 5 Pin DIN connections, typically used for Electric Recliners
  - Although most chairs operate at 24 V DC, **WREN** could be used on systems from 9V to 48V DC.
  - The **WREN** Dual Linear Motors Controller can be internally linked to provide increased single motor current control - heavy duty.
@@ -248,7 +248,7 @@ When integrated with Home Automation with Voice Control, this could be used to c
 
 ## Power
 
-Power is taken from the [existing 5 Pin DIN connector](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Electric-Recliner-Chair-Connector).  This typically is 24V DC.
+Power is taken from the [existing 5 Pin DIN connector](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Electric-Recliner-Chair-Connector.html).  This typically is 24V DC.
 
 **WREN** could be used on systems from 9V to 48V DC.
 
@@ -256,7 +256,7 @@ Power is taken from the [existing 5 Pin DIN connector](https://github.com/Ditron
 
 Installation of a **WREN** is normally simply by placing the **WREN** inline with an existing 5 Pin DIN connector, under the chair. for the majority of chairs, this can be mostly 'plug and play' approach.
 
-Example connections are [shown here](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-DIN-Connections)
+Example connections are [shown here](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-DIN-Connections.html)
 
 ## WREN C5
 
@@ -281,7 +281,7 @@ Shop for the WREN C5 board, kit and compatible recliner cables directly from Dit
 
 -   26-12-08 - Released **WREN C5 Home 1.2612.4** for hardware **1.2611.105**. Adds the read-only browser dashboard and Home Assistant connection status in the Android app. [OTA release history](Code/WREN%20C5%20Home/OTA/README.md) · [USB factory download and flashing guide](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md#start-here)
 
--   26-12-08 - Added over-the-air firmware updates in Home Assistant with **WREN C5 Home 1.2612.2**. The board checks automatically over Wi-Fi. Select **Update** under **WREN C5 Home Firmware** to install a release. [Update guide and screenshot](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Home-Assistant-and-ESPHome#firmware-update-options)
+-   26-12-08 - Added over-the-air firmware updates in Home Assistant with **WREN C5 Home 1.2612.2**. The board checks automatically over Wi-Fi. Select **Update** under **WREN C5 Home Firmware** to install a release. [Update guide and screenshot](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#firmware-update-options)
 -   26-12-08 - Released the complete [WREN C5 Home board firmware](Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/) and made the WREN C5 Home Android app available through [Google Play closed testing](https://play.google.com/apps/testing/net.ditronix.wrenc5home).
 -   26-12-01 - Released the WREN C5 BLE Demo for Android and Windows. The current [Android APK is v1.2612.6 (build 29)](Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Android/README.md). The current [Windows x64 installer is v1.2612.7](Code/WREN%20C5%20BLE%20Demo/WREN%20C5%20BLE%20Demo%20Windows/README.md).
 -   26-06-18 - ESPHome YAML Dev Code released, together with Arduino and Platform IO examples.
@@ -307,7 +307,7 @@ Shop for the WREN C5 board, kit and compatible recliner cables directly from Dit
 | [Code examples](Code/) for firmware and sketches | [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions) for questions and feedback |
 | [Datasheets and information](Datasheets%20and%20Information/) for hardware documentation | [Issues](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/issues) for bug reports and fixes |
 | [Certification](Certification/) for project and component records | [Contact DitroniX](https://ditronix.net/contact/) |
-| [Project wiki](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki) for setup and technical guidance | [Other DitroniX projects](https://github.com/DitroniX?tab=repositories) |
+| [Project wiki](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html) for setup and technical guidance | [Other DitroniX projects](https://github.com/DitroniX?tab=repositories) |
 
 [Hackster](https://www.hackster.io/DitroniX) · [X / Twitter](https://twitter.com/DitroniX) · [LinkedIn](https://www.linkedin.com/in/g8puo/) · [Support the STEM projects](https://www.buymeacoffee.com/DitroniX)
 
