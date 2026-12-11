@@ -39,6 +39,23 @@ jobs:
         run: npm install --prefix .github/pages --no-save --no-package-lock --ignore-scripts marked@16.4.2
       - name: Build documentation
         run: node .github/pages/build.mjs wiki-source site
+      - name: Check out the shared documentation image validator
+        uses: actions/checkout@v5
+        with:
+          repository: DitroniX/ditronix.github.io
+          ref: 5de99353cd948c9905140b6005e8a1514ec21b96
+          path: documentation-tools
+          sparse-checkout: .github/pages/check-images.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Validate documentation images
+        run: >-
+          python documentation-tools/.github/pages/check-images.py site
+          --site-url https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
