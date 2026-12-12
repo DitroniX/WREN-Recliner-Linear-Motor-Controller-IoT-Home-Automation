@@ -14,6 +14,7 @@ const rawRepoImageUrl = `https://raw.githubusercontent.com/${repo}/main/`;
 const repoImageUrls = [`${repoUrl}/blob/main/`, rawRepoImageUrl];
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 const repoImages = new Map();
+const firmwareFiles = new Map();
 const brochure = 'WREN-C5-Product-Overview';
 const pdf = `${brochure}.pdf`;
 const escape = (value) => value.replace(/[&<>"']/g, (char) => ({
@@ -33,6 +34,16 @@ if (!pages.has('Home') || !pages.has(brochure)) {
 }
 
 function localLink(href) {
+  const firmwareSource = [repoUrl + '/raw/main/', repoUrl + '/blob/main/', rawRepoImageUrl]
+    .find((prefix) => href.startsWith(prefix));
+  if (firmwareSource) {
+    try {
+      const file = decodeURIComponent(new URL(href).pathname.slice(new URL(firmwareSource).pathname.length));
+      if (firmwareFiles.has(file)) return firmwareFiles.get(file);
+    } catch {
+      // Keep malformed or unrelated links at their source.
+    }
+  }
   if (href.includes(`/docs/${pdf}`) && (href.startsWith(repoUrl) || href.startsWith('https://raw.githubusercontent.com/'))) return pdf;
   if (href.startsWith(wikiImageUrl)) return href.slice(wikiImageUrl.length);
   const legacy = URL.parse(href);
@@ -96,7 +107,8 @@ markdown.use({
         /(<img\b[^>]*?\bsrc\s*=\s*)(["'])([^"']+)\2/gi,
         (match, attribute, quote, href) => `${attribute}${quote}${localRepoImage(href)}${quote}`,
       );
-      return withLocalImages.replace(/<(\/?)h([1-6])\b[^>]*>([^]*?)<\/h\2>/g, (match, closing, level, text) => {
+      return withLocalImages.replace(/<a href="(downloads\/[^"]+\.bin)">/gi, '<a href="$1" download>')
+        .replace(/<(\/?)h([1-6])\b[^>]*>([^]*?)<\/h\2>/g, (match, closing, level, text) => {
         const plain = text.replace(/<[^>]*>/g, '');
         const id = plain.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-');
         return `<h${level} id="${escape(id)}">${text}</h${level}>`;
@@ -106,6 +118,18 @@ markdown.use({
 });
 
 await mkdir(siteDir, { recursive: true });
+for (const folder of ['WREN C5 BLE Demo', 'WREN C5 Home']) {
+  const source = path.join(repoRoot, 'Code', folder);
+  for (const entry of await readdir(source, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !/\.bin$/i.test(entry.name)) continue;
+    const file = path.join(entry.parentPath, entry.name);
+    const relative = path.relative(repoRoot, file).split(path.sep).join('/');
+    const target = path.join(siteDir, 'downloads', relative);
+    await mkdir(path.dirname(target), { recursive: true });
+    await copyFile(file, target);
+    firmwareFiles.set(relative, 'downloads/' + relative.split('/').map(encodeURIComponent).join('/'));
+  }
+}
 await cp(path.join(wikiDir, 'images'), path.join(siteDir, 'images'), { recursive: true });
 await copyFile(new URL(`../../docs/${pdf}`, import.meta.url), path.join(siteDir, pdf));
 const stylesheet = await readFile(new URL('./style.css', import.meta.url));
