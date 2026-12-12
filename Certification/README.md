@@ -1,3 +1,49 @@
+# WREN Linear Motor Controller certification documents
+
+<!-- ditronix-resource-guide -->
+
+Certification and compliance reference documents. Each PDF identifies the equipment and scope it covers.
+
+[WREN Linear Motor Controller documentation](https://ditronix.github.io/projects/wren-legacy/) · [Datasheets and Information](../Datasheets%20and%20Information/README.md)
+
+## Europe (CE)
+
+- [ESP-12F CE](ESP-12F_CE.pdf)
+- [ESP-12S CE](ESP-12S_CE.pdf)
+
+## United States (FCC)
+
+- [ESP-12F FCC](ESP-12F_FCC.pdf)
+- [ESP-12S FCC](ESP-12S_FCC.pdf)
+
+## Canada (IC / ISED)
+
+- [ESP-12F IC](ESP-12F_IC.pdf)
+
+## Other regional documents
+
+- [ESP-12F SRRC](ESP-12F%20SRRC.pdf)
+- [ESP-12S SRRC](ESP-12S_SRRC.pdf)
+
+## Other certification PDFs
+
+- [19AC095LP 深圳市安信可 (電信管制射頻器材型式認證證明)(Ver.04) r3](19AC095LP_%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%AE%89%E4%BF%A1%E5%8F%AF%20%28%E9%9B%BB%E4%BF%A1%E7%AE%A1%E5%88%B6%E5%B0%84%E9%A0%BB%E5%99%A8%E6%9D%90%E5%9E%8B%E5%BC%8F%E8%AA%8D%E8%AD%89%E8%AD%89%E6%98%8E%29%28Ver.04%29%20r3.pdf)
+- [\[ESP-12F\] 필증](%5BESP-12F%5D_%ED%95%84%EC%A6%9D.pdf)
+- [Certificado de Homologação Anatel ESP-12F](Certificado%20de%20Homologa%C3%A7%C3%A3o%20Anatel%20ESP-12F.pdf)
+- [ESP-12F RoHS Declarations](ESP-12F_RoHS_Declarations.pdf)
+- [ESP8266EX Alibaba Cloud IoT Technical Certification](ESP8266EX%20Alibaba%20Cloud%20IoT%20Technical%20Certification.pdf)
+- [SHEB32 JP Cert](SHEB32_JP_Cert.pdf)
+
+## Other reference files
+
+- [ESP12 CE Certificate](ESP12%20CE%20Certificate.jpg)
+- [ESP12S CE Certificate](ESP12S%20CE%20Certificate.png)
+- [ESP12S FCC Certificate](ESP12S%20FCC%20Certificate.png)
+- [ESP8266 FCC Certificate](ESP8266%20FCC%20Certificate.jpg)
+- [ESP8266 TCB Certificate](ESP8266%20TCB%20Certificate.jpg)
+
+## Repository notes
+
 **Certification Documentation - External**
 
 These Certification Documents pertain to the related Manufacturer MCU, covering Wireless RF Testing.
@@ -11,3 +57,7 @@ Further information can be found:
 - **Shop**  https://ditronix.net/shop/
 
 Dave Williams | G8PUO | DitroniX 1981-2024 | ditronix.net
+
+---
+
+DitroniX · STEM technology for the community · WREN Linear Motor Controller
