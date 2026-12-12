@@ -1,44 +1,53 @@
+# WREN C5 certification documents
+
+<!-- ditronix-resource-guide -->
+
+Certification and compliance reference documents. Each PDF identifies the equipment and scope it covers.
+
+[WREN C5 documentation](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html) · [Datasheets and Information](../Datasheets%20and%20Information/README.md)
+
+## Europe (CE)
+
+- [E22-900M22S-CE-Report EN300220+Appendix](E22-900M22S-CE-Report%20EN300220%2BAppendix.pdf)
+- [E22-900M22S-CE-Report-Ebyte-EN62311](E22-900M22S-CE-Report-Ebyte-EN62311.pdf)
+- [E22-900M22S-CE-Report-EN 62368-1](E22-900M22S-CE-Report-EN%2062368-1.pdf)
+- [E22-900M22S-CE-Report-EN301 489](E22-900M22S-CE-Report-EN301%20489.pdf)
+- [E22-900M22S-CE](E22-900M22S-CE.pdf)
+- [ESP32-C5-WROOM-1 CE Certification](ESP32-C5-WROOM-1%20CE%20Certification.pdf)
+
+## United States (FCC)
+
+- [E22-900M22S FCC](E22-900M22S%20FCC.pdf)
+
+## Other regional documents
+
+- [ESP32-C5-WROOM-1 SRRC Certification](ESP32-C5-WROOM-1%20SRRC%20Certification.pdf)
+- [ESP32-C5-WROOM-1U MIC 2484MHz Certification](ESP32-C5-WROOM-1U%20MIC%202484MHz%20Certification.pdf)
+- [ESP32-C5-WROOM-1U MIC 5G Certification](ESP32-C5-WROOM-1U%20MIC%205G%20Certification.pdf)
+- [KC Cert for ESP32-C5-WROOM-1 2025.9.29](KC%20Cert%20for%20ESP32-C5-WROOM-1_2025.9.29.pdf)
+
+## Wireless programme and interoperability records
+
+- [ESP32-C5 modules BQB certificaiton - Qualified Product Details](ESP32-C5%20modules%20BQB%20certificaiton%20-%20Qualified%20Product%20Details.pdf)
+- [ESP32-C5-WROOM-1U WFA](ESP32-C5-WROOM-1U%20WFA.pdf)
+
+## Other certification PDFs
+
+- [25092203-0 Espressif ESP32-C5-WROOM-1U 19 CRT](25092203-0_Espressif_ESP32-C5-WROOM-1U_19_CRT.pdf)
+- [Critical Safety Certification](Critical%20Safety%20Certification.pdf)
+- [Environmental Compliance Declaration for Espressif Products](Environmental%20Compliance%20Declaration%20for%20Espressif%20Products.pdf)
+- [ESP32-C5-WROOM-1U KCC](ESP32-C5-WROOM-1U%20KCC.pdf)
+- [EU Declaration of Conformity for Espressif Modules and Development Boards](EU%20Declaration%20of%20Conformity%20for%20Espressif%20Modules%20and%20Development%20Boards.pdf)
+- [Microchip REACH Statement](Microchip_REACH_Statement.pdf)
+- [Microchip RoHS Certificate](Microchip_RoHS_Certificate.pdf)
+- [SN25C0297 Espressif ESP32-C5-WROOM-1U EU-TEC](SN25C0297_Espressif_ESP32-C5-WROOM-1U_EU-TEC.pdf)
+
+## Repository notes
+
 **Certification Documentation - External**
 
 These Certification Documents pertain to the related Manufacturer MCU, covering both Wireless and Bluetooth RF Testing.
 
+---
 
-## **Further Information**
-
-Additional information, and other technical details on this project, may be found in the related repository pages.
-
-**Repository Folders**
-
- - **Code** *(Code examples for Arduino  IDE, Raspberry Pi and PlatformIO)*
- -  **Datasheets and Information** *(Component Datasheets, Schematics, Board Layouts, Photos, Technical Documentation)*
- - **Certification** *(Related Repository Project or Part, Certification Information)*
-
-**Repository Tabs**
-
- - **Wiki** *(Related Repository Wiki pages and Technical User Information)*
- - **Discussions** *(Related Repository User Discussion Forum)*
- - **Issues** *(Related Repository Technical Issues and Fixes)*
-
-***
-
-We value our Customers, Users of our designs and STEM Communities, all over the World . Should you have any other questions, or feedback to share to others, please feel free to:
-
-* Visit the related [Project](https://github.com/DitroniX?tab=repositories) *plus the related* **Discussions** and **Wiki** Pages.  See tab in each separate repository.
-* **Project Community Information** can be found at https://www.hackster.io/DitroniX
-* [DitroniX.net Website - Contact Us](https://ditronix.net/contact/)
-* **Twitter**: [https://twitter.com/DitroniX](https://twitter.com/DitroniX)
-* [Supporting the STEM Projects - BuyMeACoffee](https://www.buymeacoffee.com/DitroniX)
-*  **LinkedIN**: [https://www.linkedin.com/in/g8puo/](https://www.linkedin.com/in/g8puo/)
-
-***Dave Williams, Maidstone, UK.***
-
-Electronics Engineer | Software Developer | R&D Support | RF Engineering | Product Certification and Testing | STEM Ambassador
-
-## STEM
-
-**Supporting [STEM Learning](https://www.stem.org.uk/)**
-
-Life is one long exciting learning curve, help others by setting the seed to knowledge.
-
-![DitroniX Supporting STEM](https://hackster.imgix.net/uploads/attachments/1606838/stem_ambassador_-_100_volunteer_badge_edxfxlrfbc1_bjdqharfoe1_xbqi2KUcri.png?auto=compress%2Cformat&w=540&fit=max)
-
+DitroniX · STEM technology for the community · WREN C5
