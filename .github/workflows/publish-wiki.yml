@@ -12,6 +12,7 @@ on:
       - 'docs/brochure/**'
       - 'Datasheets and Information/**'
       - 'Code/**/Images/**'
+      - 'Code/**/*.bin'
   schedule:
     # Catch Wiki changes made via Git as well as browser edits.
     - cron: '37 4 * * *'
