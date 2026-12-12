@@ -28,12 +28,24 @@ main { margin-block: 1rem; border: 1px solid #d7c9e2; border-radius: .75rem; bac
 .brochure-guides { margin-block-start: 1rem; padding: 1rem clamp(1rem, 4vw, 2.5rem); border: 1px solid #d7c9e2; border-radius: .75rem; background: #fff; }
 .brochure-guides h2 { margin-block-start: 0; }
 img { max-width: 100%; height: auto; }
-pre, table { max-width: 100%; overflow-x: auto; }
+pre { max-width: 100%; overflow-x: auto; }
 pre { padding: 1rem; background: #f4f0f7; }
-table { display: block; border-collapse: collapse; }
+table { border-collapse: collapse; }
+.wiki-table-scroll { max-inline-size: 100%; overflow-x: auto; }
+.wiki-table-scroll > table { inline-size: 100%; }
+.wiki-example-table > table { min-inline-size: max(34rem, calc(var(--wiki-label-min, 22rem) + 12rem)); table-layout: fixed; }
+.wiki-example-table :is(th, td):first-child { width: max(var(--wiki-label-min, 22rem), min(36%, 28rem)); }
+.wiki-example-table td:first-child,
+.wiki-label-table td:first-child { white-space: nowrap; }
+@media print {
+  .wiki-table-scroll { overflow: visible; }
+  .wiki-example-table > table { min-inline-size: 0; table-layout: auto; }
+  .wiki-example-table :is(th, td):first-child { width: 36%; }
+  .wiki-table-scroll :is(th, td, code) { white-space: normal !important; overflow-wrap: anywhere; }
+}
 th, td { border: 1px solid #d7c9e2; padding: .4rem .6rem; text-align: start; overflow-wrap: normal; }
 th, td code, table:has(a[download][href$=".bin"]) td:not(:nth-last-child(2)) { white-space: nowrap; }
-:is(#provisional-wren-rs485-commands, #provisional-wren-rs485-commands + blockquote) + table :is(th, td):nth-child(-n + 2) { white-space: nowrap; }
+:is(#provisional-wren-rs485-commands, #provisional-wren-rs485-commands + blockquote) + .wiki-table-scroll :is(th, td):nth-child(-n + 2) { white-space: nowrap; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .wiki-layout { display: grid; gap: 1rem 2rem; }
 .wiki-layout article { min-width: 0; }

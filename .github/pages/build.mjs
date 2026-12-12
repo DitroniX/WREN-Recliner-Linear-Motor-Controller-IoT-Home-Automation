@@ -96,6 +96,24 @@ function openExternalLinksInNewTabs(html) {
   });
 }
 
+function layoutDocumentationTables(html) {
+  let longestExampleLabel = 0;
+  const content = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (table) => {
+    const firstHeader = table.match(/<th\b[^>]*>([\s\S]*?)<\/th>/i)?.[1].replace(/<[^>]*>/g, '').trim();
+    const example = /^Example or folder$/i.test(firstHeader ?? '');
+    const labels = [...table.matchAll(/<tr\b[^>]*>\s*<td\b[^>]*>([\s\S]*?)<\/td>/gi)];
+    const lengths = labels.map(([, cell]) => cell.replace(/<[^>]*>/g, '').trim().length);
+    if (example) longestExampleLabel = Math.max(longestExampleLabel, ...lengths);
+    const shortLabels = lengths.length && lengths.every((length) => length <= 64);
+    const layout = example ? ' wiki-example-table' : shortLabels ? ' wiki-label-table' : '';
+    return '<div class="wiki-table-scroll' + layout + '" tabindex="0">' + table + '</div>';
+  });
+  if (longestExampleLabel <= 48) return content;
+  const width = Math.ceil(longestExampleLabel * 0.6);
+  return content.replaceAll('class="wiki-table-scroll wiki-example-table"',
+    'class="wiki-table-scroll wiki-example-table" style="--wiki-label-min:' + width + 'rem"');
+}
+
 const markdown = new Marked({ gfm: true });
 markdown.use({
   walkTokens(token) {
@@ -215,7 +233,7 @@ ${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
   .map(([name, link]) => `<li><a href="${escape(link)}"${name === slug ? ' aria-current="page"' : ''}>${escape(name.replaceAll('-', ' '))}</a></li>`).join('\n')}
 <li><a href="${brochure}.html">Product overview and brochure</a></li></ul>
 <p><a href="${wikiUrl}Home">GitHub Wiki</a></p></details></aside>`;
-  const html = pageShell(title, description, url, `<main class="wiki-layout">${guideList}<article>${body}
+  const html = pageShell(title, description, url, `<main class="wiki-layout">${guideList}<article>${layoutDocumentationTables(body)}
 <footer class="document-source-footer"><p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></footer></article>
 <footer class="document-print-footer" hidden><a href="${escape(url)}">${escape(url)}</a><a href="https://ditronix.net/">ditronix.net</a></footer></main>`, { printable: true });
   const filename = slug === 'Home' ? 'documentation.html' : `${slug}.html`;
