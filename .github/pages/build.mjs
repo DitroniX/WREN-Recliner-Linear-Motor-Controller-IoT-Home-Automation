@@ -26,7 +26,7 @@ const pages = new Map(entries
   .filter((entry) => entry.isFile() && entry.name.endsWith('.md') && !entry.name.startsWith('_'))
   .map((entry) => {
     const slug = entry.name.slice(0, -3);
-    return [slug, slug === 'Home' ? 'documentation.html' : `${encodeURIComponent(slug)}.html`];
+    return [slug, slug === 'Home' ? 'documentation' : encodeURIComponent(slug)];
   }));
 
 if (!pages.has('Home') || !pages.has(brochure)) {
@@ -46,16 +46,23 @@ function localLink(href) {
   }
   if (href.includes(`/docs/${pdf}`) && (href.startsWith(repoUrl) || href.startsWith('https://raw.githubusercontent.com/'))) return pdf;
   if (href.startsWith(wikiImageUrl)) return href.slice(wikiImageUrl.length);
+  const publicPage = URL.parse(href, siteUrl);
+  if (publicPage?.href.startsWith(siteUrl) && /\.html$/i.test(publicPage.pathname)) {
+    const slug = publicPage.pathname.slice(new URL(siteUrl).pathname.length, -5);
+    if (slug === 'sitemap' || [...pages.values()].includes(slug)) {
+      return slug + publicPage.search + publicPage.hash;
+    }
+  }
   const legacy = URL.parse(href);
   if (legacy && /^(?:www\.)?ditronix\.net$/i.test(legacy.hostname)) {
-    if (/^\/pages\/github\/?$/i.test(legacy.pathname)) return '/repositories.html' + legacy.search + legacy.hash;
+    if (/^\/pages\/github\/?$/i.test(legacy.pathname)) return '/repositories' + legacy.search + legacy.hash;
     if (/^\/pages\/github-documentation\/?$/i.test(legacy.pathname)) return '/' + legacy.search + legacy.hash;
   }
   const [page, ...anchor] = (href.startsWith(wikiUrl) ? href.slice(wikiUrl.length) : href).split('#');
-  if (page === `${repoUrl}/wiki`) return 'documentation.html';
+  if (page === `${repoUrl}/wiki`) return 'documentation';
   if (page === '') return href;
   if (/^(?:https?:|mailto:|\/)/.test(page)) return href;
-  const slug = decodeURI(page).replace(/^\.\//, '').replace(/\.md$/, '').replaceAll(' ', '-');
+  const slug = decodeURI(page).replace(/^\.\//, '').replace(/\.(?:md|html)$/, '').replaceAll(' ', '-');
   const target = pages.get(slug);
   return target ? [target, ...anchor].join('#') : href;
 }
@@ -159,7 +166,7 @@ await cp(brochureSource, path.join(siteDir, 'brochure'), {
   filter: (source) => path.basename(source) !== 'article.html',
 });
 
-const sitemap = [siteUrl, siteUrl + pdf, siteUrl + 'sitemap.html'];
+const sitemap = [siteUrl, siteUrl + pdf, siteUrl + 'sitemap'];
 const pageLinks = [];
 const searchPages = [];
 
@@ -193,7 +200,7 @@ function pageShell(title, description, canonical, content, { brochureStyles = ''
 <link rel="stylesheet" href="/assets/ditronix-theme.css?v=purple-links"><script src="/assets/ditronix-theme.js"></script></head>
 <body><header class="site-header"><nav aria-label="Project navigation">
 <a class="site-logo" href="/" aria-label="DitroniX Documentation home"><img src="/ditronix-logo.png" alt="DitroniX"></a>${overviewLink}
-<a href="documentation.html#all-guides">All guides</a><a href="${pdf}">Download A4 PDF</a>${controls}</nav></header>
+<a href="documentation#all-guides">All guides</a><a href="${pdf}">Download A4 PDF</a>${controls}</nav></header>
 ${content}
 <ditronix-footer></ditronix-footer><script src="/assets/ditronix-footer.js?v=files-nav" defer></script>
 </body></html>\n`;
@@ -208,10 +215,10 @@ const illustratedPage = openExternalLinksInNewTabs(pageShell(
   `<main class="brochure-main">${article}
 <section class="brochure-guides" aria-labelledby="wren-guides">
 <h2 id="wren-guides">Documentation</h2>
-<ul><li><a href="documentation.html#all-guides">Browse all WREN C5 guides</a></li>
-<li><a href="Electric-Recliner-Chair-Connector.html">Recliner connector and wiring</a></li>
-<li><a href="WREN-C5-Home.html">WREN C5 Home setup</a></li>
-<li><a href="Home-Assistant-and-ESPHome.html">Home Assistant and ESPHome</a></li></ul>
+<ul><li><a href="documentation#all-guides">Browse all WREN C5 guides</a></li>
+<li><a href="Electric-Recliner-Chair-Connector">Recliner connector and wiring</a></li>
+<li><a href="WREN-C5-Home">WREN C5 Home setup</a></li>
+<li><a href="Home-Assistant-and-ESPHome">Home Assistant and ESPHome</a></li></ul>
 </section></main>`,
   { brochureStyles: '<link rel="stylesheet" href="brochure/brochure.css">' },
 ));
@@ -227,11 +234,11 @@ for (const [slug, href] of pages) {
   const body = await markdown.parse(/^# /m.test(source) ? source : `# ${title}\n\n${source}`);
   indexPage(slug === 'Home' ? 'WREN C5 documentation' : title, url, body);
   const guideList = `<aside aria-label="WREN C5 Wiki pages"><details id="all-guides" open><summary>All WREN C5 guides</summary>
-<ul><li><a href="documentation.html"${slug === 'Home' ? ' aria-current="page"' : ''}>Wiki Home</a></li>
+<ul><li><a href="documentation"${slug === 'Home' ? ' aria-current="page"' : ''}>Wiki Home</a></li>
 ${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
   .sort(([a], [b]) => a.localeCompare(b, 'en-GB'))
   .map(([name, link]) => `<li><a href="${escape(link)}"${name === slug ? ' aria-current="page"' : ''}>${escape(name.replaceAll('-', ' '))}</a></li>`).join('\n')}
-<li><a href="${brochure}.html">Product overview and brochure</a></li></ul>
+<li><a href="${brochure}">Product overview and brochure</a></li></ul>
 <p><a href="${wikiUrl}Home">GitHub Wiki</a></p></details></aside>`;
   const html = pageShell(title, description, url, `<main class="wiki-layout">${guideList}<article>${layoutDocumentationTables(body)}
 <footer class="document-source-footer"><p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></footer></article>
@@ -256,7 +263,7 @@ for (const [relative, source] of repoImages) {
 }
 pageLinks.sort((a, b) => a.title.localeCompare(b.title, 'en-GB'));
 await writeFile(path.join(siteDir, 'sitemap.html'), pageShell(
-  'WREN C5 Sitemap', 'Browse all WREN C5 documentation and brochure links.', siteUrl + 'sitemap.html',
+  'WREN C5 Sitemap', 'Browse all WREN C5 documentation and brochure links.', siteUrl + 'sitemap',
   `<main><h1>WREN C5 Sitemap</h1><ul><li><a href="./">Product overview</a></li>
 <li><a href="${pdf}">A4 brochure PDF</a></li>
 ${pageLinks.map(({ title, href }) => `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('\n')}
