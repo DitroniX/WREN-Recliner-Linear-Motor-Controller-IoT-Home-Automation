@@ -4,7 +4,7 @@ Arduino sketches for this repository.
 
 ## Example index
 
-Open the selected sketch from its own folder in Arduino IDE. Use the board, libraries and serial settings specified in the sketch or its own README, then select the board and port before uploading.
+**Arduino IDE board** · Choose the profile matching your ESP8266 board. For a D1 mini, select **LOLIN(WEMOS) D1 R2 & mini**. Open the example sketch and select the connected port.
 
 ### Getting started
 
