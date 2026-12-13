@@ -6,27 +6,34 @@ Certification and compliance reference documents. Each PDF identifies the equipm
 
 [WREN C5 documentation](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html) · [Datasheets and Information](../Datasheets%20and%20Information/README.md)
 
-## Europe (CE)
+## RF Module Certification
 
-**United Kingdom.** Great Britain recognises CE marking for products covered by the applicable regulations. In Northern Ireland, CE marking applies under the relevant rules, with UKNI added where a UK conformity assessment body carries out a required third-party assessment. See [UK government guidance for Great Britain](https://www.gov.uk/guidance/placing-ukca-or-ce-marked-products-on-the-market-in-great-britain) and [Northern Ireland radio equipment guidance](https://www.gov.uk/government/publications/radio-equipment-regulations-2017/radio-equipment-regulations-2017-northern-ireland).
+These reports cover the named radio modules and the tests identified in each report.
+
+### Europe (CE) module reports
 
 - [E22-900M22S-CE-Report EN300220+Appendix](E22-900M22S-CE-Report%20EN300220%2BAppendix.pdf)
 - [E22-900M22S-CE-Report-Ebyte-EN62311](E22-900M22S-CE-Report-Ebyte-EN62311.pdf)
-- [E22-900M22S-CE-Report-EN 62368-1](E22-900M22S-CE-Report-EN%2062368-1.pdf)
 - [E22-900M22S-CE-Report-EN301 489](E22-900M22S-CE-Report-EN301%20489.pdf)
 - [E22-900M22S-CE](E22-900M22S-CE.pdf)
 - [ESP32-C5-WROOM-1 CE Certification](ESP32-C5-WROOM-1%20CE%20Certification.pdf)
 
-## United States (FCC)
+### United States (FCC)
 
 - [E22-900M22S FCC](E22-900M22S%20FCC.pdf)
 
-## Other regional documents
+### Other regional documents
 
 - [ESP32-C5-WROOM-1 SRRC Certification](ESP32-C5-WROOM-1%20SRRC%20Certification.pdf)
 - [ESP32-C5-WROOM-1U MIC 2484MHz Certification](ESP32-C5-WROOM-1U%20MIC%202484MHz%20Certification.pdf)
 - [ESP32-C5-WROOM-1U MIC 5G Certification](ESP32-C5-WROOM-1U%20MIC%205G%20Certification.pdf)
 - [KC Cert for ESP32-C5-WROOM-1 2025.9.29](KC%20Cert%20for%20ESP32-C5-WROOM-1_2025.9.29.pdf)
+
+## Europe (CE)
+
+**United Kingdom.** Great Britain recognises CE marking for products covered by the applicable regulations. In Northern Ireland, CE marking applies under the relevant rules, with UKNI added where a UK conformity assessment body carries out a required third-party assessment. See [UK government guidance for Great Britain](https://www.gov.uk/guidance/placing-ukca-or-ce-marked-products-on-the-market-in-great-britain) and [Northern Ireland radio equipment guidance](https://www.gov.uk/government/publications/radio-equipment-regulations-2017/radio-equipment-regulations-2017-northern-ireland).
+
+- [E22-900M22S-CE-Report-EN 62368-1](E22-900M22S-CE-Report-EN%2062368-1.pdf)
 
 ## Wireless programme and interoperability records
 
