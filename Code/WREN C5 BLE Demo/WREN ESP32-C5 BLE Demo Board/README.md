@@ -1,5 +1,7 @@
 # WREN ESP32-C5 BLE Demo Firmware
 
+**PlatformIO environment** · `esp32c5` (board `esp32-c5-devkitc-1`). Use this project’s `platformio.ini`. Build with `pio run -e esp32c5`, then add `-t upload` to upload.
+
 Production WREN C5 boards ship with the BLE Demo firmware already flashed. Power the board and follow the [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) or [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md) instructions to connect. Use the flashing instructions below for recovery or development.
 
 - **Firmware** — v1.2612.5 for WREN hardware revision 1.2611.105. It works with Android app v1.2612.6 and Windows app v1.2612.7 and reports BLE status protocol 01.

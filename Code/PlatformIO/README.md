@@ -3,7 +3,7 @@
 <!-- ditronix-code-index -->
 ## Example index
 
-Open the individual example folder containing `platformio.ini`. Read that file for the board, dependencies and serial settings. Build with `pio run`, upload with `pio run -t upload`, and open the monitor with `pio device monitor`. Select the correct port if auto-detection fails.
+**PlatformIO environment** · `esp32c5` (board `esp32-c5-devkitc-1`). Open the example folder containing `platformio.ini`. Build with `pio run -e esp32c5`, then add `-t upload` to upload.
 
 ### Getting started
 
