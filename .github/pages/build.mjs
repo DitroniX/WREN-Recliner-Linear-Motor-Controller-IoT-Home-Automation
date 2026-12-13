@@ -104,21 +104,30 @@ function openExternalLinksInNewTabs(html) {
 }
 
 function layoutDocumentationTables(html) {
-  let longestExampleLabel = 0;
-  const content = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (table) => {
-    const firstHeader = table.match(/<th\b[^>]*>([\s\S]*?)<\/th>/i)?.[1].replace(/<[^>]*>/g, '').trim();
-    const example = /^Example or folder$/i.test(firstHeader ?? '');
-    const labels = [...table.matchAll(/<tr\b[^>]*>\s*<td\b[^>]*>([\s\S]*?)<\/td>/gi)];
-    const lengths = labels.map(([, cell]) => cell.replace(/<[^>]*>/g, '').trim().length);
-    if (example) longestExampleLabel = Math.max(longestExampleLabel, ...lengths);
-    const shortLabels = lengths.length && lengths.every((length) => length <= 64);
-    const layout = example ? ' wiki-example-table' : shortLabels ? ' wiki-label-table' : '';
-    return '<div class="wiki-table-scroll' + layout + '" tabindex="0">' + table + '</div>';
+  return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (table) => {
+    const head = table.match(/<thead>\s*<tr>([\s\S]*?)<\/tr>\s*<\/thead>/i);
+    const labels = [...(head?.[1] ?? '').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)]
+      .map(([, text]) => text.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').trim());
+    const example = /^Example or folder$/i.test(labels[0] ?? '');
+    const body = table.match(/<tbody>([\s\S]*?)<\/tbody>/i);
+    const rows = [...(body?.[1] ?? '').matchAll(/<tr>([\s\S]*?)<\/tr>/gi)];
+    const stack = labels.length >= 4 && labels.every(Boolean) && rows.length > 0
+      && !/\b(?:rowspan|colspan|role)\s*=/i.test(table)
+      && rows.every(([, row]) => [...row.matchAll(/<td\b/gi)].length === labels.length);
+    if (stack) {
+      table = table.replace(body[0], (section) => section.replace(/<tr>([\s\S]*?)<\/tr>/gi, (_, row) => {
+        let column = 0;
+        return '<tr role="row">' + row.replace(/<td\b([^>]*)>/gi, (_, attributes) =>
+          '<td role="cell"' + attributes + '><span class="wiki-table-label" aria-hidden="true">'
+          + labels[column++] + '</span>') + '</tr>';
+      })).replace('<tbody>', '<tbody role="rowgroup">')
+        .replace('<thead>', '<thead role="rowgroup">')
+        .replace(/<thead role="rowgroup">\s*<tr>/i, '<thead role="rowgroup"><tr role="row">')
+        .replace(/<th(?=\s|>)/gi, '<th role="columnheader"')
+        .replace(/<table(?=\s|>)/i, '<table role="table"');
+    }
+    return '<div class="wiki-table' + (stack ? ' wiki-table-stack' : example ? ' wiki-example-table' : '') + '">' + table + '</div>';
   });
-  if (longestExampleLabel <= 48) return content;
-  const width = Math.ceil(longestExampleLabel * 0.6);
-  return content.replaceAll('class="wiki-table-scroll wiki-example-table"',
-    'class="wiki-table-scroll wiki-example-table" style="--wiki-label-min:' + width + 'rem"');
 }
 
 const markdown = new Marked({ gfm: true });

@@ -31,21 +31,26 @@ img { max-width: 100%; height: auto; }
 pre { max-width: 100%; overflow-x: auto; }
 pre { padding: 1rem; background: #f4f0f7; }
 table { border-collapse: collapse; }
-.wiki-table-scroll { max-inline-size: 100%; overflow-x: auto; }
-.wiki-table-scroll > table { inline-size: 100%; }
-.wiki-example-table > table { min-inline-size: max(34rem, calc(var(--wiki-label-min, 22rem) + 12rem)); table-layout: fixed; }
-.wiki-example-table :is(th, td):first-child { width: max(var(--wiki-label-min, 22rem), min(36%, 28rem)); }
-.wiki-example-table td:first-child,
-.wiki-label-table td:first-child { white-space: nowrap; }
-@media print {
-  .wiki-table-scroll { overflow: visible; }
-  .wiki-example-table > table { min-inline-size: 0; table-layout: auto; }
-  .wiki-example-table :is(th, td):first-child { width: 36%; }
-  .wiki-table-scroll :is(th, td, code) { white-space: normal !important; overflow-wrap: anywhere; }
+.wiki-table { max-inline-size: 100%; container-type: inline-size; }
+.wiki-layout article table { inline-size: 100%; }
+.wiki-example-table > table { table-layout: fixed; }
+.wiki-example-table :is(th, td):first-child { width: 36%; }
+.wiki-layout article :is(th, td, td code, th code) { white-space: normal; overflow-wrap: anywhere; }
+.wiki-layout article :is(th, td) :is(img, svg, pre) { max-inline-size: 100%; }
+.wiki-table-label { display: none; }
+
+@media screen {
+  @container (max-width: 34rem) {
+    .wiki-table-stack > table, .wiki-table-stack tbody,
+    .wiki-table-stack tr, .wiki-table-stack td { display: block; }
+    .wiki-table-stack thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
+    .wiki-table-stack tr { margin-block-end: .75rem; }
+    .wiki-table-stack td + td { border-block-start: 0; }
+    .wiki-table-stack td { padding: .35rem .6rem; }
+    .wiki-table-stack .wiki-table-label { display: block; font-weight: 650; }
+  }
 }
-th, td { border: 1px solid #d7c9e2; padding: .4rem .6rem; text-align: start; overflow-wrap: normal; }
-th, td code, table:has(a[download][href$=".bin"]) td:not(:nth-last-child(2)) { white-space: nowrap; }
-:is(#provisional-wren-rs485-commands, #provisional-wren-rs485-commands + blockquote) + .wiki-table-scroll :is(th, td):nth-child(-n + 2) { white-space: nowrap; }
+th, td { border: 1px solid #d7c9e2; padding: .4rem .6rem; text-align: start; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .wiki-layout { display: grid; gap: 1rem 2rem; }
 .wiki-layout article { min-width: 0; }
