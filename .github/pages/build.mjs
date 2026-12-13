@@ -92,11 +92,12 @@ function localRepoImage(href) {
 
 function openExternalLinksInNewTabs(html) {
   return html.replace(/<a\b[^>]*>/gi, (tag) => {
+    if (/\sdownload(?:\s|=|>)/i.test(tag)) return tag;
     const href = tag.match(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
     if (!href) return tag;
 
     const url = URL.parse(href[1] ?? href[2] ?? href[3], siteUrl);
-    if (!url || !['https:', 'http:'].includes(url.protocol) || url.origin === new URL(siteUrl).origin) return tag;
+    if (!url || !['https:', 'http:'].includes(url.protocol) || ['ditronix.github.io', 'docs.ditronix.net'].includes(url.hostname)) return tag;
 
     const link = tag.replace(/\s+(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
     return `${link.slice(0, -1)} target="_blank" rel="noopener">`;
@@ -231,8 +232,8 @@ const illustratedPage = openExternalLinksInNewTabs(pageShell(
 </section></main>`,
   { brochureStyles: '<link rel="stylesheet" href="brochure/brochure.css">' },
 ));
-await writeFile(path.join(siteDir, 'index.html'), illustratedPage);
-await writeFile(path.join(siteDir, `${brochure}.html`), illustratedPage);
+await writeFile(path.join(siteDir, 'index.html'), openExternalLinksInNewTabs(illustratedPage));
+await writeFile(path.join(siteDir, `${brochure}.html`), openExternalLinksInNewTabs(illustratedPage));
 
 for (const [slug, href] of pages) {
   if (slug === brochure) continue;
@@ -271,13 +272,13 @@ for (const [relative, source] of repoImages) {
   }
 }
 pageLinks.sort((a, b) => a.title.localeCompare(b.title, 'en-GB'));
-await writeFile(path.join(siteDir, 'sitemap.html'), pageShell(
+await writeFile(path.join(siteDir, 'sitemap.html'), openExternalLinksInNewTabs(pageShell(
   'WREN C5 Sitemap', 'Browse all WREN C5 documentation and brochure links.', siteUrl + 'sitemap',
   `<main><h1>WREN C5 Sitemap</h1><ul><li><a href="./">Product overview</a></li>
 <li><a href="${pdf}">A4 brochure PDF</a></li>
 ${pageLinks.map(({ title, href }) => `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('\n')}
 </ul><p><a href="sitemap.xml">XML sitemap</a></p></main>`,
-));
+)));
 await writeFile(path.join(siteDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((url) => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(path.join(siteDir, 'search-index.json'), JSON.stringify({ project: 'WREN C5', pages: searchPages }));
