@@ -2,6 +2,8 @@
 
 <!-- ditronix-resource-guide -->
 
+> **Original WREN 12S (ESP8266).** This board has been replaced by the [WREN C5 (ESP32-C5)](https://docs.ditronix.net/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/). The documents below cover the original board. For the current model, see [WREN C5 certification](https://docs.ditronix.net/code/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Certification/).
+
 Certification and compliance reference documents. Each PDF identifies the equipment and scope it covers.
 
 [WREN Linear Motor Controller documentation](https://ditronix.github.io/projects/wren-legacy/) · [Datasheets and Information](../Datasheets%20and%20Information/README.md)
