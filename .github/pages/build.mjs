@@ -7,7 +7,8 @@ import { Marked } from 'marked';
 const [wikiDir, siteDir] = process.argv.slice(2);
 const repo = 'DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation';
 const repoUrl = `https://github.com/${repo}`;
-const siteUrl = `https://ditronix.github.io/${repo.split('/')[1]}/`;
+const legacySiteUrl = `https://ditronix.github.io/${repo.split('/')[1]}/`;
+const siteUrl = process.env.WREN_SITE_URL ?? legacySiteUrl;
 const wikiUrl = `${repoUrl}/wiki/`;
 const wikiImageUrl = `https://raw.githubusercontent.com/wiki/${repo}/`;
 const rawRepoImageUrl = `https://raw.githubusercontent.com/${repo}/main/`;
@@ -47,7 +48,7 @@ function localLink(href) {
   if (href.includes(`/docs/${pdf}`) && (href.startsWith(repoUrl) || href.startsWith('https://raw.githubusercontent.com/'))) return pdf;
   if (href.startsWith(wikiImageUrl)) return href.slice(wikiImageUrl.length);
   const publicPage = URL.parse(href, siteUrl);
-  if (publicPage?.href.startsWith(siteUrl) && /\.html$/i.test(publicPage.pathname)) {
+  if (publicPage && [siteUrl, legacySiteUrl].some((root) => publicPage.href.startsWith(root)) && /\.html$/i.test(publicPage.pathname)) {
     const slug = publicPage.pathname.slice(new URL(siteUrl).pathname.length, -5);
     if (slug === 'sitemap' || [...pages.values()].includes(slug)) {
       return slug + publicPage.search + publicPage.hash;
