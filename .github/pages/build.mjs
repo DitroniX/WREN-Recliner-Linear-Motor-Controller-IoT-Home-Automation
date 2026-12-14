@@ -236,6 +236,12 @@ const illustratedPage = openExternalLinksInNewTabs(pageShell(
 await writeFile(path.join(siteDir, 'index.html'), openExternalLinksInNewTabs(illustratedPage));
 await writeFile(path.join(siteDir, `${brochure}.html`), openExternalLinksInNewTabs(illustratedPage));
 
+const guideLinks = [...pages]
+  .filter(([name]) => name !== 'Home' && name !== brochure)
+  .map(([name, href]) => ({ name, href, label: name.replaceAll('-', ' ') }));
+guideLinks.push({ name: brochure, href: brochure, label: 'Product overview and brochure' });
+guideLinks.sort((a, b) => a.label.localeCompare(b.label, 'en-GB'));
+
 for (const [slug, href] of pages) {
   if (slug === brochure) continue;
   const source = await readFile(path.join(wikiDir, `${slug}.md`), 'utf8');
@@ -246,10 +252,8 @@ for (const [slug, href] of pages) {
   indexPage(slug === 'Home' ? 'WREN C5 documentation' : title, url, body);
   const guideList = `<aside aria-label="WREN C5 Wiki pages"><details id="all-guides" open><summary>All WREN C5 guides</summary>
 <ul><li><a href="documentation"${slug === 'Home' ? ' aria-current="page"' : ''}>Wiki Home</a></li>
-${[...pages].filter(([name]) => name !== 'Home' && name !== brochure)
-  .sort(([a], [b]) => a.localeCompare(b, 'en-GB'))
-  .map(([name, link]) => `<li><a href="${escape(link)}"${name === slug ? ' aria-current="page"' : ''}>${escape(name.replaceAll('-', ' '))}</a></li>`).join('\n')}
-<li><a href="${brochure}">Product overview and brochure</a></li></ul>
+${guideLinks.map(({ name, href, label }) => `<li><a href="${escape(href)}"${name === slug ? ' aria-current="page"' : ''}>${escape(label)}</a></li>`).join('\n')}
+</ul>
 <p><a href="${wikiUrl}Home">GitHub Wiki</a></p></details></aside>`;
   const html = pageShell(title, description, url, `<main class="wiki-layout">${guideList}<article>${layoutDocumentationTables(body)}
 <footer class="document-source-footer"><p><a href="${repoUrl}">GitHub project</a> · <a href="${wikiUrl}${encodeURIComponent(slug)}">Wiki source</a></p></footer></article>
