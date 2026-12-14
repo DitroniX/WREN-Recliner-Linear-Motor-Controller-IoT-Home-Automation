@@ -1,0 +1,1 @@
+![](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/blob/main/Datasheets%20and%20Information/WREN%2012S%20SDK%202.0%20Schematic%20(2.019P).png)
