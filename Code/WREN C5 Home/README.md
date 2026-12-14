@@ -29,7 +29,7 @@ After adding the board to Home Assistant over Wi-Fi, you can control it from a w
 
 Firmware **1.2612.4** provides a read-only status dashboard at the board’s Wi-Fi IP address. Find the address in **About** in the Android app. [OTA release history](OTA/README.md)
 
-**Android closed test update.** Version **1.2612.4 (build 63)** was submitted on 8 December 2026 with the updated About panel and the DitroniX App Privacy link. It will reach eligible testers after Google Play approval. [Release status](../../README.md#updates)
+**Android early access update.** Version **1.2612.4 (build 63)** was submitted on 8 December 2026 with the updated About panel and the DitroniX App Privacy link. It will reach eligible testers after Google Play approval. [Release status](../../README.md#updates)
 
 ## WREN C5 Home comes pre-installed
 
@@ -43,12 +43,14 @@ For control from a web browser, iPhone or iPad, connect the board to Wi-Fi and a
 
 | Board firmware | Android Bluetooth app | Windows Bluetooth app |
 | :---: | :---: | :---: |
-| **1. Power up your WREN C5.** Use a board running WREN C5 Home firmware. | **2. Join the Android closed test.** Requires Android 13 or later and Bluetooth LE. | **3. Windows download pending.** A revised app for Home firmware is planned. |
-| **[Download 1.2612.4 factory binary](WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)**<div align="center">Hardware&nbsp;1.2611.105<br>Released&nbsp;8&nbsp;December&nbsp;2026</div>[USB flashing instructions](WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img align="left" src="Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to join the WREN C5 Home closed test" width="105"></a><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the closed test on the web</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open in Google Play on Android</a> | [Windows app status](WREN%20C5%20Home%20Windows/README.md) |
+| **1. Power up your WREN C5.** Use a board running WREN C5 Home firmware. | **2. Try the Android early release.** Requires Android 13 or later and Bluetooth LE. | **3. Windows download pending.** A revised app for Home firmware is planned. |
+| **[Download 1.2612.4 factory binary](WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)**<div align="center">Hardware&nbsp;1.2611.105<br>Released&nbsp;8&nbsp;December&nbsp;2026</div>[USB flashing instructions](WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img align="left" src="Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to opt in to WREN C5 Home Android early access" width="105"></a><a href="https://ditronix.net/pages/contact">Request early access</a><br><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Opt in on Google Play</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open in Google Play on Android</a> | [Windows app status](WREN%20C5%20Home%20Windows/README.md) |
 
 With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png) · [OTA firmware release history](OTA/README.md)
 
-Sign in with the Google account on the tester list, opt in, and install **WREN C5 Home**. Open the app, tap **Search**, and select the board by name or short ID.
+Anyone is welcome to request early access. Google Play calls this release a closed test because it uses a tester list. [Request access](https://ditronix.net/pages/contact) with the email address you use for Google Play. Once it is added, [opt in to the test](https://play.google.com/apps/testing/net.ditronix.wrenc5home) and [install WREN C5 Home](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home) with the same account.
+
+Open the app, tap **Search**, and select the board by name or short ID.
 
 [Compare BLE Demo and Home features](../README.md#ble-demo-and-home-feature-comparison)
 
