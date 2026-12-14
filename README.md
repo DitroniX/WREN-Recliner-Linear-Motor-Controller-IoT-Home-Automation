@@ -1,7 +1,5 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
-> Looking for the original ESP8266 controller? See the [WREN 12S source archive](Legacy/WREN-12S/) and [archived Wiki](Legacy/WREN-12S-Wiki/Home.md).
-
 ## Welcome to WREN C5
 
 [Read the WREN C5 documentation website](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/)
