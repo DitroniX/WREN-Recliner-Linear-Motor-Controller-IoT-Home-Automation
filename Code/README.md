@@ -43,7 +43,7 @@ Other pages [Home Assistant Dev](https://ditronix.github.io/code/Home-Assistant-
   </tr>
   <tr>
     <td width="50%" align="center"><h3><a href="WREN%20C5%20BLE%20Demo/Readme.md">Quick Start &amp; Downloads</a></h3><a href="WREN%20C5%20BLE%20Demo/Documents/WREN%20C5%20BLE%20Demo%20Operating%20Guide.pdf">Operating guide (PDF)</a><br>Android APK and Windows installer available.</td>
-    <td width="50%" align="center"><h3><a href="WREN%20C5%20Home/README.md">Quick Start &amp; Downloads</a></h3><h3><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Join the Android Closed Test</a></h3><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Install from Google Play after joining</a><h3><a href="WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md">Board Firmware &amp; Flashing Guide</a></h3>Windows app for Home in development.</td>
+    <td width="50%" align="center"><h3><a href="WREN%20C5%20Home/README.md">Quick Start &amp; Downloads</a></h3><h3><a href="https://docs.ditronix.net/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home#android-early-access">Try WREN C5 Home for Android</a></h3><a href="https://ditronix.net/pages/contact">Request early access</a> · <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Opt in on Google Play</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Install from Google Play after opting in</a><h3><a href="WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/README.md">Board Firmware &amp; Flashing Guide</a></h3>Windows app for Home in development.</td>
   </tr>
 </table>
 
@@ -58,14 +58,16 @@ Other pages [Home Assistant Dev](https://ditronix.github.io/code/Home-Assistant-
 | Direct Bluetooth LE control | [Android and Windows demo apps](WREN%20C5%20BLE%20Demo/) | [WREN C5 Home Android app](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home) |
 | Motor controls | Two actuator channels and combined movement | Two actuator channels and combined movement, with a choice of handset icons or text labels in the app |
 | Board feedback | Wired button activity, faults and live readings | Wired button activity, motion and faults, with live voltage and temperature in the app |
-| Android distribution | Google Play tester track and direct APK | Google Play closed testing |
+| Android distribution | Google Play tester track and direct APK | Google Play Android early access |
 | Windows app | Demo installer available for matching Demo firmware | Home-compatible Windows app in development |
 | Wi-Fi setup | — | Optional board Wi-Fi setup from Android, using a Wi-Fi QR code or manual entry. [Setup guide](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html#quick-start) |
 | Home Assistant | — | Appears under **Discovered** as an [ESPHome device](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html#quick-start). Add it for local motor controls, status and diagnostics via Wi-Fi |
 | Browser, iPhone and iPad | — | Control via the Home Assistant dashboard in a browser or the Home Assistant app |
 | RS485 and DMX | — | Provisional port options. [RS485 wiring and control](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/RS485-Control.html). Off by default |
 
-### [Join the WREN C5 Home Android Closed Test](https://play.google.com/apps/testing/net.ditronix.wrenc5home)
+### Try WREN C5 Home for Android
+
+Anyone is welcome to request early access. Google Play calls this release a closed test because it uses a tester list. [Request access](https://ditronix.net/pages/contact) with the email address you use for Google Play. Once it is added, [opt in to the test](https://play.google.com/apps/testing/net.ditronix.wrenc5home) and [install WREN C5 Home](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home) with the same account.
 
 ## Developer examples
 
