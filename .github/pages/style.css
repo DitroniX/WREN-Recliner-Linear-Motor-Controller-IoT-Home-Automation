@@ -28,6 +28,7 @@ main { margin-block: 1rem; border: 1px solid #d7c9e2; border-radius: .75rem; bac
 .brochure-guides { margin-block-start: 1rem; padding: 1rem clamp(1rem, 4vw, 2.5rem); border: 1px solid #d7c9e2; border-radius: .75rem; background: #fff; }
 .brochure-guides h2 { margin-block-start: 0; }
 img { max-width: 100%; height: auto; }
+.wiki-layout img { border-radius: .5rem; }
 pre { max-width: 100%; overflow-x: auto; }
 pre { padding: 1rem; background: #f4f0f7; }
 table { border-collapse: collapse; }
