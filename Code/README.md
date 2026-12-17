@@ -25,7 +25,25 @@ Read the chosen example’s README, configuration and source header before build
 ```text
 Code/
 ├── Arduino/                         Standalone Arduino sketches
+│   ├── GetMAC_Serial_Test/          MAC address
+│   ├── GPIO_Expected_State_Test/    GPIO expected-state check
+│   ├── GPIO_State_Test/             GPIO state check
+│   ├── I2C_Port_Scanner_Test/       I²C scanner
+│   ├── Inputs_Check_Test/           Input check
+│   ├── LED_Blue_Test/               Blue LED
+│   ├── RS_485_Comms_TX_Test/        RS-485 transmit
+│   ├── TMP102_Test/                 TMP102 temperature
+│   ├── User_Button_Test/            User button
+│   ├── WiFi_Advanced_Scan_Test/     Advanced Wi-Fi scan
+│   ├── WiFi_Scan_Test/              Wi-Fi scan
+│   ├── WREN_C5_SDK_Test_SFLAG_2606/ SFLAG test
+│   └── WREN_C5_SDK_Test_SFLAG_ISR_2606/ SFLAG ISR test
 ├── PlatformIO/                      PlatformIO projects
+│   ├── WREN ESP32-C5 Basic/         Basic firmware
+│   ├── WREN ESP32-C5 RS_485_Comms_TX_Test/ RS-485 transmit
+│   ├── WREN ESP32-C5 Scan I2C Bus/  I²C scan
+│   ├── WREN ESP32-C5 SFLAG Test/    SFLAG test
+│   └── WREN ESP32-C5 SFLAG Test using ISR/ SFLAG ISR test
 ├── WREN C5 BLE Demo/                BLE demo and companion applications
 └── WREN C5 Home/                    WREN C5 Home firmware and tools
 ```
@@ -120,28 +138,4 @@ Electronics engineer, software developer, R&D support, RF engineering, product c
 Life is one long exciting learning curve, help others by setting the seed to knowledge.
 
 <p align="center"><a href="https://www.stem.org.uk/"><img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Learning.png" alt="DitroniX supporting STEM Learning" width="49%"></a> <img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Ambassadors%20Volunteer.png" alt="STEM Ambassadors Volunteer" width="49%"></p>
-
-<!-- codex-code-tree -->
-## Code tree
-
-```text
-Code/
-├── Arduino/
-├── PlatformIO/
-├── WREN C5 BLE Demo/
-├── WREN C5 Home/
-```
-
-This tree lists the firmware and example areas in this repository.
-<!-- /codex-code-tree -->
-
-## Code tree
-
-```text
-Code/
-├── Arduino/
-├── PlatformIO/
-├── WREN C5 BLE Demo/
-└── WREN C5 Home/
-```
 
