@@ -342,3 +342,16 @@ Code/
 ```
 <!-- /codex-root-tree -->
 
+# WREN C5 Home Automation
+
+<!-- codex-root-tree -->
+## Firmware and code tree
+
+```text
+Code/
+├── Arduino/
+├── PlatformIO/
+├── WREN C5 BLE Demo/
+└── WREN C5 Home/
+```
+<!-- /codex-root-tree -->
