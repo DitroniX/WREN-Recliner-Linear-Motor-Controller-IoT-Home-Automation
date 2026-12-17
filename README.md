@@ -330,18 +330,3 @@ Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditro
 Life is one long exciting learning curve, help others by setting the seed to knowledge.
 
 <p align="center"><a href="https://www.stem.org.uk/"><img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Learning.png" alt="DitroniX supporting STEM Learning" width="49%"></a> <img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Ambassadors%20Volunteer.png" alt="STEM Ambassadors Volunteer" width="49%"></p>
-[Firmware and examples](Code/) · [Project documentation](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/)
-
-# WREN C5 Home Automation
-
-<!-- codex-root-tree -->
-## Firmware and code tree
-
-```text
-Code/
-├── Arduino/
-├── PlatformIO/
-├── WREN C5 BLE Demo/
-└── WREN C5 Home/
-```
-<!-- /codex-root-tree -->
