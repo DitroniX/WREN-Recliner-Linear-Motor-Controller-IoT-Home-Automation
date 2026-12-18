@@ -1,3 +1,7 @@
+## Getting started
+
+Open an example from this folder, read its local README and source configuration, select the matching board and port, install the required libraries, and upload using the documented serial settings.
+
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
 <!-- ditronix-code-index -->
