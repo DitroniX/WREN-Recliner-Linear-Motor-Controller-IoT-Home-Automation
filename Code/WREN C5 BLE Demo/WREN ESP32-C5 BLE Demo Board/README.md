@@ -1,5 +1,20 @@
 # WREN ESP32-C5 BLE Demo Firmware
 
+## Project files
+
+<!-- ditronix-project-tree -->
+```text
+WREN ESP32-C5 BLE Demo Board/
+├── Release 1.2612.5/
+│   └── WREN-C5-BLE-Demo-1.2612.5-factory.bin
+├── src/
+│   └── main.cpp
+├── Flash-WREN-C5.ps1
+├── platformio.ini
+└── README.md
+```
+<!-- /ditronix-project-tree -->
+
 **PlatformIO environment** · `esp32c5` (board `esp32-c5-devkitc-1`). Use this project’s `platformio.ini`. Build with `pio run -e esp32c5`, then add `-t upload` to upload.
 
 Production WREN C5 boards ship with the BLE Demo firmware already flashed. Power the board and follow the [Android app](../WREN%20C5%20BLE%20Demo%20Android/README.md) or [Windows app](../WREN%20C5%20BLE%20Demo%20Windows/README.md) instructions to connect. Use the flashing instructions below for recovery or development.
@@ -125,3 +140,7 @@ Firmware v1.2612.5 reports the output active at the first SFLAG edge of a latche
 ---
 
 Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditronix.net/) · 2019 - 2026
+
+## Reference documents
+
+- [Board devices and functions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/Board-Devices-and-Functions)
