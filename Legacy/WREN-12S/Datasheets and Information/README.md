@@ -27,7 +27,7 @@ Hardware reference files, component documents and design graphics available in t
 - [WREN 12S SDK 2.0 Safety Logic](WREN%2012S%20SDK%202.0%20Safety%20Logic.jpg)
 - [WREN 12S SDK 2.0 Schematic (2.019P)](WREN%2012S%20SDK%202.0%20Schematic%20%282.019P%29.png)
 - [WREN 12S SDK 2.0 Schematic (2.03P)](WREN%2012S%20SDK%202.0%20Schematic%20%282.03P%29.jpg)
-- [WREN 12S SDK 2.03P Production Electrical Test](WREN%2012S%20SDK%202.03P%20Production%20Electrical%20Test%20.jpg)
+- [WREN 12S SDK 2.03P Production Electrical Test](WREN%2012S%20SDK%202.03P%20Production%20Electrical%20Test.jpg)
 - [WREN 12S SDK Input and Outputs](WREN%2012S%20SDK%20Input%20and%20Outputs.PNG)
 - [WREN 12S SDK UART](WREN%2012S%20SDK%20UART.PNG)
 - [WREN 12S SDK V2 Component Overview](WREN%2012S%20SDK%20V2%20Component%20Overview.jpg)

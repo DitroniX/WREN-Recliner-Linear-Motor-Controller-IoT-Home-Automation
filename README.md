@@ -84,7 +84,7 @@ Anyone is welcome to request early access. Google Play calls this release a clos
 
 ## Development
 
-[Arduino IDE](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Arduino-IDE.html) · [PlatformIO](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/PlatformIO-ESP32%E2%80%90C5.html) · [GPIO pin matrix](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/GPIO-Pin-Matrix.html) · [Schematic diagrams](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Schematic-Diagrams.html)
+[Arduino IDE](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Arduino-IDE.html) · [PlatformIO](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/PlatformIO-ESP32-C5.html) · [GPIO pin matrix](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/GPIO-Pin-Matrix.html) · [Schematic diagrams](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Schematic-Diagrams.html)
 
 ### WREN C5 BLE Demo
 
