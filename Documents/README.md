@@ -6,12 +6,12 @@ Hardware reference files, component documents and design graphics available in t
 
 [WREN C5 documentation](https://ditronix.github.io/projects/wren/) · [Certification](Certification/README.md)
 
-## Schematics and system overviews (PDF)
+## Schematics
 
-- [WREN ESP32C5 1.2606.104 Schematic BLK](Schematics/WREN%20ESP32C5%201.2606.104%20Schematic%20BLK.pdf)
-- [WREN ESP32C5 1.2606.104 Schematic](Schematics/WREN%20ESP32C5%201.2606.104%20Schematic.pdf)
-- [WREN ESP32C5 1.2610.104 Schematic BK](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic%20BK.pdf)
+- [WREN ESP32C5 1.2611.105 Schematic](Schematics/WREN%20ESP32C5%201.2611.105%20Schematic.pdf)
+- [WREN ESP32C5 1.2611.105 Schematic BK](Schematics/WREN%20ESP32C5%201.2611.105%20Schematic%20BK.pdf)
 - [WREN ESP32C5 1.2610.104 Schematic](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic.pdf)
+- [WREN ESP32C5 1.2610.104 Schematic BK](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic%20BK.pdf)
 
 ## Datasheets, manuals and reference PDFs
 
@@ -44,8 +44,6 @@ Hardware reference files, component documents and design graphics available in t
 - [WREN C5 TCA6408A Pin Matrix](Diagrams/WREN%20C5%20TCA6408A%20Pin%20Matrix.png)
 - [WREN Comparison Diagram](Diagrams/WREN%20Comparison%20Diagram.jpg)
 - [WREN DIN Connections](Diagrams/WREN%20DIN%20Connections.png)
-- [WREN ESP32C5 1.2606.104 Schematic](Schematics/WREN%20ESP32C5%201.2606.104%20Schematic.png)
-- [WREN ESP32C5 1.2610.104 Schematic](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic.png)
 - [WREN Test Jig with Controller](../Images/WREN%20Test%20Jig%20with%20Controller.jpg)
 - [wren-c5-electric-bed-compatibility-rounded](../Images/wren-c5-electric-bed-compatibility-rounded.svg)
 - [wren-c5-electric-bed-compatibility](../Images/wren-c5-electric-bed-compatibility.png)

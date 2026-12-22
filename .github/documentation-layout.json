@@ -52,12 +52,12 @@
     "Datasheets and Information/WREN C5 TCA6408A Pin Matrix.png": "Documents/Diagrams/WREN C5 TCA6408A Pin Matrix.png",
     "Datasheets and Information/WREN Comparison Diagram.jpg": "Documents/Diagrams/WREN Comparison Diagram.jpg",
     "Datasheets and Information/WREN DIN Connections.png": "Documents/Diagrams/WREN DIN Connections.png",
-    "Datasheets and Information/WREN ESP32C5 1.2606.104 Schematic BLK.pdf": "Documents/Schematics/WREN ESP32C5 1.2606.104 Schematic BLK.pdf",
-    "Datasheets and Information/WREN ESP32C5 1.2606.104 Schematic.pdf": "Documents/Schematics/WREN ESP32C5 1.2606.104 Schematic.pdf",
-    "Datasheets and Information/WREN ESP32C5 1.2606.104 Schematic.png": "Documents/Schematics/WREN ESP32C5 1.2606.104 Schematic.png",
+    "Datasheets and Information/WREN ESP32C5 1.2606.104 Schematic BLK.pdf": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic BK.pdf",
+    "Datasheets and Information/WREN ESP32C5 1.2606.104 Schematic.pdf": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf",
+    "Datasheets and Information/WREN ESP32C5 1.2606.104 Schematic.png": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf",
     "Datasheets and Information/WREN ESP32C5 1.2610.104 Schematic BK.pdf": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic BK.pdf",
     "Datasheets and Information/WREN ESP32C5 1.2610.104 Schematic.pdf": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf",
-    "Datasheets and Information/WREN ESP32C5 1.2610.104 Schematic.png": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.png",
+    "Datasheets and Information/WREN ESP32C5 1.2610.104 Schematic.png": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf",
     "Datasheets and Information/WREN ESP32C5 1.2611.105 Schematic.pdf": "Documents/Schematics/WREN ESP32C5 1.2611.105 Schematic.pdf",
     "Datasheets and Information/WREN Test Jig with Controller.jpg": "Images/WREN Test Jig with Controller.jpg",
     "Datasheets and Information/Website thumbnails/adjustable-bed.jpg": "Images/adjustable-bed.jpg",
@@ -89,7 +89,11 @@
     "docs/brochure/wren-overview-esphome.png": "Images/wren-overview-esphome.png",
     "docs/brochure/wren-overview-home-assistant.png": "Images/wren-overview-home-assistant.png",
     "docs/brochure/article.html": "Documents/Brochure/article.html",
-    "docs/brochure/brochure.css": "Documents/Brochure/brochure.css"
+    "docs/brochure/brochure.css": "Documents/Brochure/brochure.css",
+    "Documents/Schematics/WREN ESP32C5 1.2606.104 Schematic BLK.pdf": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic BK.pdf",
+    "Documents/Schematics/WREN ESP32C5 1.2606.104 Schematic.pdf": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf",
+    "Documents/Schematics/WREN ESP32C5 1.2606.104 Schematic.png": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf",
+    "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.png": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf"
   },
   "directories": {
     "Datasheets and Information": "Documents",
@@ -190,5 +194,26 @@
     "Legacy/WREN-12S/Datasheets and Information/WREN S2 De SDK Kit.jpg": "https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/main/Datasheets%20and%20Information/WREN%20S2%20De%20SDK%20Kit.jpg",
     "Legacy/WREN-12S/LICENSE": "https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/main/LICENSE",
     "Legacy/WREN-12S/README.md": "https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/main/README.md"
+  },
+  "schematics": {
+    "latest": "1.2611.105",
+    "files": [
+      {
+        "file": "Documents/Schematics/WREN ESP32C5 1.2611.105 Schematic.pdf",
+        "sha256": "51ee37d4966168650079dff32a08e99c59a8bc2b0da0aca22eecdf6df91e5457"
+      },
+      {
+        "file": "Documents/Schematics/WREN ESP32C5 1.2611.105 Schematic BK.pdf",
+        "sha256": "6c4d90281448dda21842f7fc5261e15150008ac55b97bdc1d63fd2f4a9a83a81"
+      },
+      {
+        "file": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic.pdf",
+        "sha256": "b8110ba4eba3c6c6aad4c2c6aadb1bd43353791ad07e8574c931abc523fa7318"
+      },
+      {
+        "file": "Documents/Schematics/WREN ESP32C5 1.2610.104 Schematic BK.pdf",
+        "sha256": "2ad6b4a69263feaf19790fcc68b4ae3978896be1c0f2e4e74740b3e7b6468a94"
+      }
+    ]
   }
 }
