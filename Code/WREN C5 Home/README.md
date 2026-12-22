@@ -46,7 +46,7 @@ For control from a web browser, iPhone or iPad, connect the board to Wi-Fi and a
 | **1. Power up your WREN C5.** Use a board running WREN C5 Home firmware. | **2. Try the Android early release.** Requires Android 13 or later and Bluetooth LE. | **3. Windows download pending.** A revised app for Home firmware is planned. |
 | **[Download 1.2612.4 factory binary](WREN%20ESP32-C5%20Home%20Board/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)**<div align="center">Hardware&nbsp;1.2611.105<br>Released&nbsp;8&nbsp;December&nbsp;2026</div>[USB flashing instructions](WREN%20ESP32-C5%20Home%20Board/README.md#before-you-flash) | <a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home"><img align="left" src="Images/WREN%20C5%20Home%20Android%20tester%20QR.png" alt="Scan to opt in to WREN C5 Home Android early access" width="105"></a><a href="https://ditronix.net/pages/contact">Request early access</a><br><a href="https://play.google.com/apps/testing/net.ditronix.wrenc5home">Opt in on Google Play</a><br><a href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Open in Google Play on Android</a> | [Windows app status](WREN%20C5%20Home%20Windows/README.md) |
 
-With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/Home-Assistant-and-ESPHome.html#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/wiki/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/images/wren-home-firmware-update-available.png) · [OTA firmware release history](OTA/README.md)
+With OTA-enabled firmware and Wi-Fi, the board checks for updates automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Firmware update options](https://ditronix.github.io/projects/wren/Home-Assistant-and-ESPHome#firmware-update-options) · [View the Home Assistant update screenshot](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-home-firmware-update-available.png) · [OTA firmware release history](OTA/README.md)
 
 Anyone is welcome to request early access. Google Play calls this release a closed test because it uses a tester list. [Request access](https://ditronix.net/pages/contact) with the email address you use for Google Play. Once it is added, [opt in to the test](https://play.google.com/apps/testing/net.ditronix.wrenc5home) and [install WREN C5 Home](https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home) with the same account.
 
@@ -62,7 +62,7 @@ Open the app, tap **Search**, and select the board by name or short ID.
 
 ## Further information
 
-- **Home Assistant setup.** In the Android app, open **Configuration**, then **Wi-Fi setup for Home Assistant**. Once the board joins Wi-Fi, add it under **Discovered** in Home Assistant. [WREN C5 Home setup guide](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/WREN-C5-Home.html) · [ESPHome integration guide](https://www.home-assistant.io/integrations/esphome/)
+- **Home Assistant setup.** In the Android app, open **Configuration**, then **Wi-Fi setup for Home Assistant**. Once the board joins Wi-Fi, add it under **Discovered** in Home Assistant. [WREN C5 Home setup guide](https://ditronix.github.io/projects/wren/WREN-C5-Home) · [ESPHome integration guide](https://www.home-assistant.io/integrations/esphome/)
 
 ---
 
@@ -75,9 +75,9 @@ Dave Williams · DitroniX · IoT Home Automation · [ditronix.net](https://ditro
 | Project resources | Community and support |
 | --- | --- |
 | [Code examples](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code) for firmware and sketches | [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions) for questions and feedback |
-| [Datasheets and information](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Datasheets%20and%20Information) for hardware documentation | [Issues](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/issues) for bug reports and fixes |
-| [Certification](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Certification) for project and component records | [Contact DitroniX](https://ditronix.net/pages/contact) |
-| [Project documentation](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/documentation.html) · [Product brochure](https://ditronix.github.io/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) | [Other DitroniX projects](https://github.com/DitroniX?tab=repositories) |
+| [Datasheets and information](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Documents) for hardware documentation | [Issues](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/issues) for bug reports and fixes |
+| [Certification](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Documents/Certification) for project and component records | [Contact DitroniX](https://ditronix.net/pages/contact) |
+| [Project documentation](https://ditronix.github.io/projects/wren/) · [Product brochure](https://ditronix.github.io/projects/wren/brochure/) | [Other DitroniX projects](https://github.com/DitroniX?tab=repositories) |
 
 [Hackster](https://www.hackster.io/DitroniX) · [X / Twitter](https://twitter.com/DitroniX) · [LinkedIn](https://www.linkedin.com/in/g8puo/) · [Support the STEM projects](https://www.buymeacoffee.com/DitroniX)
 
