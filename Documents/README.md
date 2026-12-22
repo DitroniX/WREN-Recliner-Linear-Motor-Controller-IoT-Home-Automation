@@ -1,17 +1,21 @@
 # WREN C5 datasheets and design information
 
+<!-- schematic-pdf-table:start -->
+## Schematic PDF downloads
+
+The colour PDF helps distinguish signals and connections when viewing the schematic on screen. The BK (black) PDF gives fine lines and small component labels stronger contrast, which can make them clearer on some printers, particularly in monochrome. Choose the version that reads best on your printer, and always use the drawing revision that matches your board.
+
+| Board revision | Colour PDF | BK (black) PDF |
+| --- | --- | --- |
+| 105 — 1.2611.105 | [Colour](Schematics/WREN%20ESP32C5%201.2611.105%20Schematic.pdf) | [BK (black)](Schematics/WREN%20ESP32C5%201.2611.105%20Schematic%20BK.pdf) |
+| 104 — 1.2610.104 | [Colour](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic.pdf) | [BK (black)](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic%20BK.pdf) |
+<!-- schematic-pdf-table:end -->
+
 <!-- ditronix-resource-guide -->
 
 Hardware reference files, component documents and design graphics available in this folder.
 
 [WREN C5 documentation](https://ditronix.github.io/projects/wren/) · [Certification](Certification/README.md)
-
-## Schematics
-
-- [WREN ESP32C5 1.2611.105 Schematic](Schematics/WREN%20ESP32C5%201.2611.105%20Schematic.pdf)
-- [WREN ESP32C5 1.2611.105 Schematic BK](Schematics/WREN%20ESP32C5%201.2611.105%20Schematic%20BK.pdf)
-- [WREN ESP32C5 1.2610.104 Schematic](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic.pdf)
-- [WREN ESP32C5 1.2610.104 Schematic BK](Schematics/WREN%20ESP32C5%201.2610.104%20Schematic%20BK.pdf)
 
 ## Datasheets, manuals and reference PDFs
 
