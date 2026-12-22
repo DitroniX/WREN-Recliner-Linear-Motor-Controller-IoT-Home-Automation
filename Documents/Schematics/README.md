@@ -1,0 +1,17 @@
+# Schematics
+
+WREN C5 project documentation.
+
+
+
+<!-- FILE INDEX START -->
+## Contents
+
+- [WREN ESP32C5 1.2606.104 Schematic BLK.pdf](WREN%20ESP32C5%201.2606.104%20Schematic%20BLK.pdf)
+- [WREN ESP32C5 1.2606.104 Schematic.pdf](WREN%20ESP32C5%201.2606.104%20Schematic.pdf)
+- [WREN ESP32C5 1.2606.104 Schematic.png](WREN%20ESP32C5%201.2606.104%20Schematic.png)
+- [WREN ESP32C5 1.2610.104 Schematic BK.pdf](WREN%20ESP32C5%201.2610.104%20Schematic%20BK.pdf)
+- [WREN ESP32C5 1.2610.104 Schematic.pdf](WREN%20ESP32C5%201.2610.104%20Schematic.pdf)
+- [WREN ESP32C5 1.2610.104 Schematic.png](WREN%20ESP32C5%201.2610.104%20Schematic.png)
+- [WREN ESP32C5 1.2611.105 Schematic.pdf](WREN%20ESP32C5%201.2611.105%20Schematic.pdf)
+<!-- FILE INDEX END -->
