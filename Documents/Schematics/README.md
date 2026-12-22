@@ -1,6 +1,8 @@
 # WREN C5 schematics
 
-Two board revisions are provided, each in colour and BK (black):
+Two board revisions are provided, each in colour and BK (black).
+
+The colour PDF helps distinguish signals and connections when viewing the schematic on screen. The BK (black) PDF gives fine lines and small component labels stronger contrast, which can make them clearer on some printers, particularly in monochrome. Choose the version that reads best on your printer, and always use the drawing revision that matches your board.
 
 | Board revision | Colour PDF | BK PDF |
 | --- | --- | --- |
