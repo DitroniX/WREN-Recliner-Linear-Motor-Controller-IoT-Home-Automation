@@ -81,3 +81,5 @@ DitroniX · STEM technology for the community · WREN C5
 - [Guides](Guides/)
 - [Schematics](Schematics/)
 <!-- FILE INDEX END -->
+
+- [Brochure source](Brochure/): editable brochure text and stylesheet.

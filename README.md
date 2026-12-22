@@ -336,7 +336,7 @@ Life is one long exciting learning curve, help others by setting the seed to kno
 - [Documents](Documents/): schematics, datasheets, diagrams, guides and certification.
 - [Images](Images/): canonical photographs, application images and logos used by the Wiki and website.
 - [Code](Code/): WREN C5 firmware and applications.
-- `docs/brochure/`: brochure text and stylesheet consumed by the shared documentation build.
-- `Legacy/`: preserved historical snapshots; not C5 hardware guidance.
+- [Documents/Brochure](Documents/Brochure/): brochure text and stylesheet consumed by the shared documentation build.
+- [Historical WREN ESP8266 repository](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller) and [historical Wiki](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller/wiki): preserved at their original archived sources, separate from current C5 hardware guidance.
 
-The documentation website is built by [ditronix.github.io](https://github.com/DitroniX/ditronix.github.io) using the shared project templates. Brochure content remains in docs/brochure/; graphics are maintained in Images/ and technical documents in Documents/. The earlier WREN-only renderer is retired.
+The documentation website is built by [ditronix.github.io](https://github.com/DitroniX/ditronix.github.io) using the shared project templates. Brochure content remains in Documents/Brochure/; graphics are maintained in Images/ and technical documents in Documents/. The earlier WREN-only renderer is retired.
