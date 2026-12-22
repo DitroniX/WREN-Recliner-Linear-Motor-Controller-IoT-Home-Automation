@@ -55,13 +55,13 @@
 <text x="1643" y="343" font-size="20" font-weight="400" fill="#596579" text-anchor="start">Use the documented board pinout</text>
 </g>
 <polyline data-wire="host--temperature" points="1100,580 1100,445 333.5,445 333.5,400" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1100,580 1100,445 333.5,445 333.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
+<polyline points="1100,580 1100,445 333.5,445 333.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
 <polyline data-wire="host--eeprom" points="1100,580 1100,445 844.5,445 844.5,400" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1100,580 1100,445 844.5,445 844.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
+<polyline points="1100,580 1100,445 844.5,445 844.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
 <polyline data-wire="host--expander" points="1100,580 1100,445 1355.5,445 1355.5,400" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1100,580 1100,445 1355.5,445 1355.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
+<polyline points="1100,580 1100,445 1355.5,445 1355.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
 <polyline data-wire="host--i2c-exp" points="1100,580 1100,445 1866.5,445 1866.5,400" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1100,580 1100,445 1866.5,445 1866.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
+<polyline points="1100,580 1100,445 1866.5,445 1866.5,400" fill="none" stroke="#087F80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#i2c-end)" marker-start="url(#i2c-start)"/>
 <rect x="60" y="540" width="730" height="500" rx="18" fill="#F8FAFE" stroke="#D8DFEB" />
 <rect x="80" y="557" width="34" height="34" rx="8" fill="#E9E4F5" stroke="none" />
 <text x="97" y="581" font-size="18" font-weight="700" fill="#241B41" text-anchor="middle">02</text>
@@ -85,9 +85,9 @@
 <text x="440" y="794" font-size="18" font-weight="400" fill="#596579" text-anchor="start">Conditioned logic into the MCU</text>
 </g>
 <polyline data-wire="handset--conditioning" points="340,735 420,735" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="340,735 420,735" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="340,735 420,735" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <polyline data-wire="conditioning--host" points="720,735 880,735" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="720,735 880,735" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="720,735 880,735" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <g data-node="local-io" data-box="90,905,650,110">
 <rect x="90" y="905" width="650" height="110" rx="12" fill="#FFFFFF" stroke="#B34568" stroke-width="2" />
 <rect x="91" y="918" width="5" height="84" rx="2" fill="#B34568" stroke="none" />
@@ -96,7 +96,7 @@
 <text x="110" y="1003" font-size="20" font-weight="400" fill="#596579" text-anchor="start">Handset inputs are distinct from motor-drive outputs</text>
 </g>
 <polyline data-wire="host--local-io" points="880,850 790,850 790,960 740,960" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="880,850 790,850 790,960 740,960" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" marker-start="url(#gpio-start)"/>
+<polyline points="880,850 790,850 790,960 740,960" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" marker-start="url(#gpio-start)"/>
 <rect x="1450" y="540" width="690" height="540" rx="18" fill="#F8FAFE" stroke="#D8DFEB" />
 <rect x="1470" y="557" width="34" height="34" rx="8" fill="#E9E4F5" stroke="none" />
 <text x="1487" y="581" font-size="18" font-weight="700" fill="#241B41" text-anchor="middle">03</text>
@@ -134,17 +134,17 @@
 <text x="1870" y="999" font-size="18" font-weight="400" fill="#596579" text-anchor="start">Polarity sets motion</text>
 </g>
 <polyline data-wire="expander--motor1-bridge" points="1390,400 1390,495 1470,495 1470,710 1490,710" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1390,400 1390,495 1470,495 1470,710 1490,710" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1390,400 1390,495 1470,495 1470,710 1490,710" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <polyline data-wire="expander--motor2-bridge" points="1455,400 1455,1010 1490,1010" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1455,400 1455,1010 1490,1010" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1455,400 1455,1010 1490,1010" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <polyline data-wire="host--motor1-bridge" points="1320,650 1490,650" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1320,650 1490,650" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1320,650 1490,650" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <polyline data-wire="host--motor2-bridge" points="1320,820 1400,820 1400,940 1490,940" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1320,820 1400,820 1400,940 1490,940" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1320,820 1400,820 1400,940 1490,940" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <polyline data-wire="motor1-bridge--motor1" points="1790,695 1850,695" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1790,695 1850,695" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1790,695 1850,695" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <polyline data-wire="motor2-bridge--motor2" points="1790,960 1850,960" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1790,960 1850,960" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1790,960 1850,960" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <g data-node="supervision" data-box="880,1070,440,170">
 <rect x="880" y="1070" width="440" height="170" rx="12" fill="#FFFFFF" stroke="#B34568" stroke-width="2" />
 <rect x="881" y="1083" width="5" height="144" rx="2" fill="#B34568" stroke="none" />
@@ -154,11 +154,13 @@
 <text x="900" y="1194" font-size="20" font-weight="400" fill="#596579" text-anchor="start">Monitors direction and enable signals</text>
 </g>
 <polyline data-wire="expander--supervision" points="1280,400 1280,485 850,485 850,1140 880,1140" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1280,400 1280,485 850,485 850,1140 880,1140" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
-<polyline data-wire="host--supervision" points="1250,890 1250,1020 1360,1020 1360,1150 1320,1150" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1250,890 1250,1020 1360,1020 1360,1150 1320,1150" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1280,400 1280,485 850,485 850,1140 880,1140" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
+<polyline data-wire="motor1-bridge--supervision" points="1510,785 1510,830 1370,830 1370,1110 1320,1110" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1510,785 1510,830 1370,830 1370,1110 1320,1110" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#gpio-end)" />
+<polyline data-wire="motor2-bridge--supervision" points="1510,1050 1510,1090 1400,1090 1400,1200 1320,1200" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1510,1050 1510,1090 1400,1090 1400,1200 1320,1200" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#gpio-end)" />
 <polyline data-wire="supervision--host" points="1100,1070 1100,890" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1100,1070 1100,890" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gpio-end)" />
+<polyline points="1100,1070 1100,890" fill="none" stroke="#B34568" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#gpio-end)" />
 <g data-node="usb" data-box="90,1060,650,175">
 <rect x="90" y="1060" width="650" height="175" rx="12" fill="#FFFFFF" stroke="#8651B5" stroke-width="2" />
 <rect x="91" y="1073" width="5" height="149" rx="2" fill="#8651B5" stroke="none" />
@@ -168,7 +170,7 @@
 <text x="110" y="1184" font-size="20" font-weight="400" fill="#596579" text-anchor="start">UART TX GPIO11 / RX GPIO12</text>
 </g>
 <polyline data-wire="host--usb" points="880,820 810,820 810,1015 415,1015 415,1060" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="880,820 810,820 810,1015 415,1015 415,1060" fill="none" stroke="#8651B5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#uart-end)" marker-start="url(#uart-start)"/>
+<polyline points="880,820 810,820 810,1015 415,1015 415,1060" fill="none" stroke="#8651B5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#uart-end)" marker-start="url(#uart-start)"/>
 <g data-node="rs485" data-box="1490,1130,290,130">
 <rect x="1490" y="1130" width="290" height="130" rx="12" fill="#FFFFFF" stroke="#8651B5" stroke-width="2" />
 <rect x="1491" y="1143" width="5" height="104" rx="2" fill="#8651B5" stroke="none" />
@@ -184,13 +186,13 @@
 <text x="1870" y="1228" font-size="18" font-weight="400" fill="#596579" text-anchor="start">Termination / protection</text>
 </g>
 <polyline data-wire="host--rs485" points="1320,780 1435,780 1435,1195 1490,1195" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1320,780 1435,780 1435,1195 1490,1195" fill="none" stroke="#8651B5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#uart-end)" marker-start="url(#uart-start)"/>
+<polyline points="1320,780 1435,780 1435,1195 1490,1195" fill="none" stroke="#8651B5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#uart-end)" marker-start="url(#uart-start)"/>
 <polyline data-wire="rs485--rs485-port" points="1780,1195 1850,1195" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1780,1195 1850,1195" fill="none" stroke="#8651B5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#uart-end)" marker-start="url(#uart-start)"/>
-<rect x="60" y="1320" width="2080" height="185" rx="18" fill="#F8FAFE" stroke="#D8DFEB" />
-<rect x="80" y="1337" width="34" height="34" rx="8" fill="#E9E4F5" stroke="none" />
-<text x="97" y="1361" font-size="18" font-weight="700" fill="#241B41" text-anchor="middle">06</text>
-<text x="128" y="1363" font-size="25" font-weight="700" fill="#241B41" text-anchor="start">Protected motor rail and separately regulated logic supply</text>
+<polyline points="1780,1195 1850,1195" fill="none" stroke="#8651B5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#uart-end)" marker-start="url(#uart-start)"/>
+<rect x="60" y="1295" width="2080" height="210" rx="18" fill="#F8FAFE" stroke="#D8DFEB" />
+<rect x="80" y="1312" width="34" height="34" rx="8" fill="#E9E4F5" stroke="none" />
+<text x="97" y="1336" font-size="18" font-weight="700" fill="#241B41" text-anchor="middle">06</text>
+<text x="128" y="1338" font-size="25" font-weight="700" fill="#241B41" text-anchor="start">Protected motor rail and separately regulated logic supply</text>
 <g data-node="motor-input" data-box="90,1395,360,90">
 <rect x="90" y="1395" width="360" height="90" rx="12" fill="#FFFFFF" stroke="#BC7A16" stroke-width="2" />
 <rect x="91" y="1408" width="5" height="64" rx="2" fill="#BC7A16" stroke="none" />
@@ -222,22 +224,23 @@
 <text x="1870" y="1467" font-size="18" font-weight="400" fill="#596579" text-anchor="start">MCU / I²C / interfaces</text>
 </g>
 <polyline data-wire="motor-input--motor-rail" points="450,1440 570,1440" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="450,1440 570,1440" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#power-end)" />
+<polyline points="450,1440 570,1440" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#power-end)" />
 <polyline data-wire="motor-input--logic-feed" points="270,1395 270,1380 1130,1380 1130,1395" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="270,1395 270,1380 1130,1380 1130,1395" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#power-end)" />
+<polyline points="270,1395 270,1380 1130,1380 1130,1395" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#power-end)" />
 <polyline data-wire="usb--logic-feed" points="415,1235 415,1300 1250,1300 1250,1395" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="415,1235 415,1300 1250,1300 1250,1395" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#power-end)" />
+<polyline points="415,1235 415,1300 1250,1300 1250,1395" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#power-end)" />
 <polyline data-wire="logic-feed--regulator" points="1360,1440 1440,1440" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1360,1440 1440,1440" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#power-end)" />
+<polyline points="1360,1440 1440,1440" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#power-end)" />
 <polyline data-wire="regulator--rail3" points="1740,1440 1850,1440" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1740,1440 1850,1440" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#power-end)" />
-<polyline data-wire="motor-rail--motor1-bridge" points="890,1395 890,1375 2160,1375 2160,1090 1800,1090 1800,810 1640,810 1640,785" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="890,1395 890,1375 2160,1375 2160,1090 1800,1090 1800,810 1640,810 1640,785" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#power-end)" />
-<polyline data-wire="motor-rail--motor2-bridge" points="890,1395 890,1375 2160,1375 2160,1090 1800,1090 1800,1075 1640,1075 1640,1050" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="890,1395 890,1375 2160,1375 2160,1090 1800,1090 1800,1075 1640,1075 1640,1050" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#power-end)" />
+<polyline points="1740,1440 1850,1440" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#power-end)" />
+<polyline data-wire="motor-rail--motor1-bridge" points="890,1395 890,1360 2160,1360 2160,1090 1800,1090 1800,810 1640,810 1640,785" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="890,1395 890,1360 2160,1360 2160,1090 1800,1090 1800,810 1640,810 1640,785" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#power-end)" />
+<polyline data-wire="motor-rail--motor2-bridge" points="890,1395 890,1360 2160,1360 2160,1090 1800,1090 1800,1075 1640,1075 1640,1050" fill="none" stroke="#F4F6FB" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="890,1395 890,1360 2160,1360 2160,1090 1800,1090 1800,1075 1640,1075 1640,1050" fill="none" stroke="#BC7A16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#power-end)" />
 <circle cx="844.5" cy="445" r="5.5" fill="#087F80" stroke="white" stroke-width="1.5"/>
 <circle cx="1355.5" cy="445" r="5.5" fill="#087F80" stroke="white" stroke-width="1.5"/>
 <circle cx="1100" cy="445" r="5.5" fill="#087F80" stroke="white" stroke-width="1.5"/>
+<circle cx="1800" cy="1075" r="5.5" fill="#BC7A16" stroke="white" stroke-width="1.5"/>
 <path d="M76 1533h40" stroke="#087F80" stroke-width="4"/>
 <text x="127" y="1540" font-size="18" font-weight="600" fill="#596579" text-anchor="start">I²C</text>
 <path d="M236 1533h40" stroke="#2864C4" stroke-width="4"/>
@@ -257,9 +260,9 @@
 <rect x="1330" y="584" width="120" height="33" rx="6" fill="#FFFFFF" stroke="none" />
 <text x="1390" y="605" font-size="17" font-weight="600" fill="#B34568" text-anchor="middle">Enable GPIO5</text>
 </g>
-<g data-label="Enable GPIO6" data-box="1330,829,100,33">
-<rect x="1330" y="829" width="100" height="33" rx="6" fill="#FFFFFF" stroke="none" />
-<text x="1380" y="850" font-size="16" font-weight="600" fill="#B34568" text-anchor="middle">Enable GPIO6</text>
+<g data-label="Dashed: motor enable sensing" data-box="950,1249,340,33">
+<rect x="950" y="1249" width="340" height="33" rx="6" fill="#FFFFFF" stroke="none" />
+<text x="1120" y="1270" font-size="17" font-weight="600" fill="#B34568" text-anchor="middle">Dashed: motor enable sensing</text>
 </g>
 <g data-label="SFLAG · GPIO10" data-box="985,964,230,33">
 <rect x="985" y="964" width="230" height="33" rx="6" fill="#FFFFFF" stroke="none" />
