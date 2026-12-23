@@ -1,10 +1,26 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
+<!-- ditronix-project-overview -->
+WREN C5 controls one or two compatible low-voltage DC linear actuators, adding connected control while retaining the original buttons and wired handsets on compatible equipment.
+<!-- /ditronix-project-overview -->
+
 <!-- ditronix-guide-links -->
 ## Find a guide
 
 [Project overview](https://docs.ditronix.net/projects/wren/) · [Code docs](https://docs.ditronix.net/code/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) · [Home Assistant](https://docs.ditronix.net/projects/wren/Home-Assistant-and-ESPHome) · [FAQ](https://docs.ditronix.net/projects/wren/FAQ) · [Board updates](https://docs.ditronix.net/projects/wren/Updates) · [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
 <!-- /ditronix-guide-links -->
+
+<!-- ditronix-project-at-a-glance -->
+## Board at a glance
+
+| What it offers | Details |
+| --- | --- |
+| Controller | ESP32-C5 with wireless connectivity. |
+| Motor outputs | Two independently reversing motor-output stages. |
+| Local control | Connections for compatible existing handset and button controls. |
+| Monitoring | Hardware safety monitor and alert, plus board and supply monitoring. |
+| Integration | Bluetooth control examples, Home Assistant/ESPHome and RS-485. |
+<!-- /ditronix-project-at-a-glance -->
 
 ## Welcome to WREN C5
 
