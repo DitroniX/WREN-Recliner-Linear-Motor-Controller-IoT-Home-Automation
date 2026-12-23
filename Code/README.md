@@ -1,5 +1,15 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
+<!-- ditronix-code-introduction -->
+Use this folder to explore the code and firmware for **WREN C5**. The available folders include `Arduino`, `PlatformIO`. Choose an example for your hardware, read its README, and check its dependencies and configuration before building or uploading.
+<!-- /ditronix-code-introduction -->
+
+<!-- ditronix-guide-links -->
+## Find a guide
+
+[Project overview](https://docs.ditronix.net/projects/wren/) · [Board devices](https://docs.ditronix.net/projects/wren/Board-Devices-and-Functions) · [Home Assistant](https://docs.ditronix.net/projects/wren/Home-Assistant-and-ESPHome) · [FAQ](https://docs.ditronix.net/projects/wren/FAQ) · [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
+<!-- /ditronix-guide-links -->
+
 <!-- ditronix-code-index -->
 ## Example index
 
@@ -50,7 +60,6 @@ Code/
 
 Other pages [Home Assistant Dev](https://ditronix.github.io/code/Home-Assistant-Dev/YAML%20Examples/WREN%20C5/)
 
-[![ESPHome - Home Assistant Integrations](https://github.com/DitroniX/DitroniX/blob/main/Files/Home%20Assistant%20-ESPHome%20Integration.png?raw=true)](https://ditronix.github.io/projects/home-assistant/)
 
 ------------
 
