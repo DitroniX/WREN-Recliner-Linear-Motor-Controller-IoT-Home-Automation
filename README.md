@@ -1,5 +1,11 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
+<!-- ditronix-guide-links -->
+## Find a guide
+
+[Project overview](https://docs.ditronix.net/projects/wren/) · [Code docs](https://docs.ditronix.net/code/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) · [Home Assistant](https://docs.ditronix.net/projects/wren/Home-Assistant-and-ESPHome) · [FAQ](https://docs.ditronix.net/projects/wren/FAQ) · [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
+<!-- /ditronix-guide-links -->
+
 ## Welcome to WREN C5
 
 [Read the WREN C5 documentation website](https://ditronix.github.io/projects/wren/brochure/)
