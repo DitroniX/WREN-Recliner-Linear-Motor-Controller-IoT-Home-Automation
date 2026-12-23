@@ -7,7 +7,7 @@ Use this folder to explore the code and firmware for **WREN C5**. The available 
 <!-- ditronix-guide-links -->
 ## Find a guide
 
-[Project overview](https://docs.ditronix.net/projects/wren/) · [Board devices](https://docs.ditronix.net/projects/wren/Board-Devices-and-Functions) · [Home Assistant](https://docs.ditronix.net/projects/wren/Home-Assistant-and-ESPHome) · [FAQ](https://docs.ditronix.net/projects/wren/FAQ) · [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
+[Project overview](https://docs.ditronix.net/projects/wren/) · [Board devices](https://docs.ditronix.net/projects/wren/Board-Devices-and-Functions) · [Home Assistant](https://docs.ditronix.net/projects/wren/Home-Assistant-and-ESPHome) · [FAQ](https://docs.ditronix.net/projects/wren/FAQ) · [Board updates](https://docs.ditronix.net/projects/wren/Updates) · [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
 <!-- /ditronix-guide-links -->
 
 <!-- ditronix-code-index -->
