@@ -3,7 +3,7 @@
 <!-- ditronix-guide-links -->
 ## Find a guide
 
-[Project overview](https://docs.ditronix.net/projects/wren/) · [Code docs](https://docs.ditronix.net/code/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) · [Home Assistant](https://docs.ditronix.net/projects/wren/Home-Assistant-and-ESPHome) · [FAQ](https://docs.ditronix.net/projects/wren/FAQ) · [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
+[Project overview](https://docs.ditronix.net/projects/wren/) · [Code docs](https://docs.ditronix.net/code/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/) · [Home Assistant](https://docs.ditronix.net/projects/wren/Home-Assistant-and-ESPHome) · [FAQ](https://docs.ditronix.net/projects/wren/FAQ) · [Board updates](https://docs.ditronix.net/projects/wren/Updates) · [Discussions](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/discussions)
 <!-- /ditronix-guide-links -->
 
 ## Welcome to WREN C5
