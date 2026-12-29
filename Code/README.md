@@ -1,5 +1,12 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
+> **Community Beta - updated 29 December 2026**
+>
+> [Android **1.2612.6-beta.4**](WREN%20C5%20Home/Community%20Beta/Android/) with voltage traces, sharing and updated configuration.
+>
+> [Windows **1.2612.6-beta.1**](WREN%20C5%20Home/Community%20Beta/Windows/) | [Board firmware **1.2612.6**](WREN%20C5%20Home/Community%20Beta/Board/) | [All beta downloads and tests](WREN%20C5%20Home/Community%20Beta/)
+
+
 <!-- ditronix-code-introduction -->
 Use this folder to explore the code and firmware for **WREN C5**. The available folders include `Arduino`, `PlatformIO`. Choose an example for your hardware, read its README, and check its dependencies and configuration before building or uploading.
 <!-- /ditronix-code-introduction -->
@@ -13,7 +20,7 @@ Use this folder to explore the code and firmware for **WREN C5**. The available 
 <!-- ditronix-code-index -->
 ## Example index
 
-**[WREN C5 Home Community Beta](WREN%20C5%20Home/Community%20Beta/)** — board firmware, Windows Bluetooth app, Android compatibility status, USB tools and recorded testing. Located under **Code → WREN C5 Home → Community Beta**.
+**[WREN C5 Home Community Beta](WREN%20C5%20Home/Community%20Beta/)** — board firmware, Windows Bluetooth app, Android diagnostic app, USB tools and recorded testing. Located under **Code → WREN C5 Home → Community Beta**.
 
 Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
 
@@ -30,7 +37,7 @@ Read the chosen example’s README, configuration and source header before build
 | --- | --- |
 | [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) | WREN BLE development example and companion files. |
 | [WREN C5 Home](WREN%20C5%20Home/) | WREN C5 Home example and companion source. |
-| [WREN C5 Home → Community Beta](WREN%20C5%20Home/Community%20Beta/) | Diagnostic board firmware, Windows app, USB tools and test results. |
+| [WREN C5 Home → Community Beta](WREN%20C5%20Home/Community%20Beta/) | Diagnostic board firmware, Android and Windows apps, USB tools and test results. |
 <!-- /ditronix-code-index -->
 
 ## Firmware tree

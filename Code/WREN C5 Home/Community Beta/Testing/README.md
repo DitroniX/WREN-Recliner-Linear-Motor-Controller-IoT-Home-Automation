@@ -9,3 +9,7 @@ The wiki consolidates normal use, rapid nudges/reversals, individual/dual/overla
 The rig supports unloaded, spring-loaded, controlled obstruction and resistive-load configurations. A resistive load permits quiet, repeatable electrical/endurance tests; motor tests cover startup, reversal and mechanical-load effects. Not every available configuration has a completed result. Photographs published on the wiki have metadata removed, and source photographs remain unchanged.
 
 Recorded voltage samples and board temperature are useful diagnostics, not an oscilloscope trace, motor-current measurement or driver-junction temperature. No recorded unexplained motor-driver fault occurred in the completed mixed endurance profile. Deliberately obstructing M1 produced repeatable physical faults; that does not establish the cause of a customer's unexplained normal-use fault.
+
+## Android Community Beta - 29 December 2026
+
+[Android changes, four-screen gallery and download](../Android/) | [Scoped verification report](../Android/TEST-REPORT.md). Android 1.2612.6-beta.4 includes the voltage trace, sharing, grouped configuration and state-based recovery feedback. Manual results, unit checks, earlier beta.3 comparisons and continuing qualification limits are distinguished.

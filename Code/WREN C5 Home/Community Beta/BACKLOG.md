@@ -24,10 +24,14 @@
 
 ## Android diagnostic update
 
-- Add history/fault timeline, voltage/temperature detail and privacy-conscious diagnostic sharing, then build/install/test the separate APK.
-- Qualify rapid/multiple app presses and focus/reconnect behaviour; clarify press-and-hold instructions and STOP wording.
-- Add compact reverse controls and optional open/close icons; move appearance settings into configuration as planned.
-- Add an in-app Help/report panel with issue category, automatically collected non-private versions/diagnostic context and a free-text description.
-- Open a pre-filled GitHub issue for the user to review and submit; normal GitHub issue creation requires the user's GitHub login. Do not embed a shared GitHub token or silently post reports.
+Released Android 1.2612.6-beta.4 includes circular-history download, raw/averaged fault graph, PNG/CSV/text sharing, grouped configuration, per-device icon preference, hold instructions, explicit recovery-state feedback and clear Beta identification. A manual fault-clear/control check was confirmed by the user and the app's readiness record.
+
+Remaining work:
+
+- Investigate the earlier physical-test wait after clearing a fault without assuming a root cause.
+- Add an authenticated Bluetooth recorder on/off command and read-back to matching firmware; current firmware uses USB HISTON/HISTOFF.
+- Qualify wider phones, larger fonts, long sessions, focus/reconnect combinations and multiple boards.
+- Add the planned saved-device selector, preserving one selected control target and fresh-press behaviour.
+- Add a reviewed issue/report flow with free-text context. Reports must remain user-initiated; no shared GitHub token or silent submission.
 
 The [execution matrix](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Testing-and-Methodology) remains the source for what was actually tested. Items here are not promises that an unfinished feature is already included.

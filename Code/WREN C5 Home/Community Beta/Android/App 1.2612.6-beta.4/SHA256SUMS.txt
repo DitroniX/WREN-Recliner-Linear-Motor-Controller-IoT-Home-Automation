@@ -1,0 +1,2 @@
+261d3d4a670c07cf4877fde1e29d9532532f886d2bb4bcb59af0a6a337cbaf27  WREN-C5-Home-Android-1.2612.6-beta.4.apk
+a38a256bf8795e9eef458d9404396191ca8a53f08b5471c6da6cf545f448594f  WREN-C5-Home-Android-1.2612.6-beta.4-source.zip

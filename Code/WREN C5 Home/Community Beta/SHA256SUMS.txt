@@ -2,3 +2,5 @@ fb1e974193cc907c4a76e4838aad8d4c90dd0461c6d2962a645a9d0aaa735041  Board/USB Port
 7cb2279802966eac2e69e5c388062d10753a6c88ee4fdf128112eb606b83a5bc  Board/WREN-C5-Home-fw-1.2612.6-hw-1.2611.105-community-beta-factory.bin
 2f3f09ba215be4960d0e7a53c811ed7d82df43fa553014a97a7355e1210e80c6  Testing/WREN-C5-Home-measurements-2026-12-29.zip
 a5480cfbc640521ff98ff77c647133fad1e9bdf03ac3f198fc24055ecda0c4c4  Windows/WREN-C5-Home-Windows-1.2612.6-beta.1-win-x64.zip
+261d3d4a670c07cf4877fde1e29d9532532f886d2bb4bcb59af0a6a337cbaf27  Android/App 1.2612.6-beta.4/WREN-C5-Home-Android-1.2612.6-beta.4.apk
+a38a256bf8795e9eef458d9404396191ca8a53f08b5471c6da6cf545f448594f  Android/App 1.2612.6-beta.4/WREN-C5-Home-Android-1.2612.6-beta.4-source.zip

@@ -1,5 +1,12 @@
 # WREN C5 Home
 
+> **Community Beta - updated 29 December 2026**
+>
+> [Android **1.2612.6-beta.4**](Community%20Beta/Android/) with voltage traces, sharing and updated configuration.
+>
+> [Windows **1.2612.6-beta.1**](Community%20Beta/Windows/) | [Board firmware **1.2612.6**](Community%20Beta/Board/) | [All beta downloads and tests](Community%20Beta/)
+
+
 <!-- ditronix-code-index -->
 ## Example index
 
@@ -9,7 +16,7 @@ Read the chosen example’s README, configuration and source header before build
 
 | Example or folder | What it provides |
 | --- | --- |
-| [Community Beta](Community%20Beta/) | Diagnostic board firmware, Windows Bluetooth app, Android status, USB tools and test results. |
+| [Community Beta](Community%20Beta/) | Diagnostic board firmware, Windows Bluetooth app, Android diagnostic app, USB tools and test results. |
 | [WREN C5 Home Windows](WREN%20C5%20Home%20Windows/) | Windows client for WREN C5 Home. |
 | [WREN ESP32-C5 Home Board](WREN%20ESP32-C5%20Home%20Board/) | WREN C5 Home example and companion source. |
 
@@ -34,7 +41,7 @@ Firmware **1.2612.4** provides a read-only status dashboard at the board’s Wi-
 
 ## Community diagnostic beta
 
-[Board, Windows, Android status and testing](Community%20Beta/) — USB-only board diagnostics and the Windows Home Bluetooth beta, with change notes, qualification results, plots and measurement downloads. The current stable firmware and Android early-access links remain below.
+[Board, Windows, Android diagnostic app and testing](Community%20Beta/) — USB-only board diagnostics and the Android/Windows Home Bluetooth betas, with change notes, qualification results, plots and measurement downloads. The current stable firmware and Android early-access links remain below.
 
 ## WREN C5 Home comes pre-installed
 
