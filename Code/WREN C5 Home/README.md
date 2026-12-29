@@ -9,6 +9,7 @@ Read the chosen example’s README, configuration and source header before build
 
 | Example or folder | What it provides |
 | --- | --- |
+| [Community Beta](Community%20Beta/) | Diagnostic board firmware, Windows Bluetooth app, Android status, USB tools and test results. |
 | [WREN C5 Home Windows](WREN%20C5%20Home%20Windows/) | Windows client for WREN C5 Home. |
 | [WREN ESP32-C5 Home Board](WREN%20ESP32-C5%20Home%20Board/) | WREN C5 Home example and companion source. |
 

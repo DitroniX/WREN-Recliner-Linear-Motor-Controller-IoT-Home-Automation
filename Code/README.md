@@ -13,6 +13,8 @@ Use this folder to explore the code and firmware for **WREN C5**. The available 
 <!-- ditronix-code-index -->
 ## Example index
 
+**[WREN C5 Home Community Beta](WREN%20C5%20Home/Community%20Beta/)** — board firmware, Windows Bluetooth app, Android compatibility status, USB tools and recorded testing. Located under **Code → WREN C5 Home → Community Beta**.
+
 Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
 
 ### Getting started
@@ -28,6 +30,7 @@ Read the chosen example’s README, configuration and source header before build
 | --- | --- |
 | [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) | WREN BLE development example and companion files. |
 | [WREN C5 Home](WREN%20C5%20Home/) | WREN C5 Home example and companion source. |
+| [WREN C5 Home → Community Beta](WREN%20C5%20Home/Community%20Beta/) | Diagnostic board firmware, Windows app, USB tools and test results. |
 <!-- /ditronix-code-index -->
 
 ## Firmware tree
@@ -56,6 +59,7 @@ Code/
 │   └── WREN ESP32-C5 SFLAG Test using ISR/ SFLAG ISR test
 ├── WREN C5 BLE Demo/                BLE demo and companion applications
 └── WREN C5 Home/                    WREN C5 Home firmware and tools
+    └── Community Beta/             Diagnostic beta: Board, Windows, Android status, Testing
 ```
 
 Other pages [Home Assistant Dev](https://ditronix.github.io/code/Home-Assistant-Dev/YAML%20Examples/WREN%20C5/)
