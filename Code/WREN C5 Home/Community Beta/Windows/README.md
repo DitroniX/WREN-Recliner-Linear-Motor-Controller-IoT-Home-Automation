@@ -4,7 +4,7 @@ Version **1.2612.6-beta.1**, Windows 10 version 2004 or later / Windows 11, x64 
 
 [Download the portable ZIP](WREN-C5-Home-Windows-1.2612.6-beta.1-win-x64.zip?raw=true) · [SHA-256 checksums](../SHA256SUMS.txt)
 
-Extract the whole ZIP to a folder, then run **WrenC5Home.exe** with its accompanying files. This package uses the **.NET 9 Desktop Runtime (x64)**. It is an unsigned community beta, not an installer. Disconnect another phone/controller before connecting Windows; the board supports one controlling Bluetooth connection at a time.
+Extract the whole ZIP to a folder, then run **WrenC5Home.exe** with its accompanying files. This package uses the **.NET 9 Desktop Runtime (x64)**. It is an unsigned community beta, not an installer. This build retains the existing .NET 9 toolchain; [Microsoft now marks .NET 9 as out of support](https://dotnet.microsoft.com/en-us/download/dotnet/9.0). Migration to a supported runtime is tracked before stable promotion. Disconnect another phone/controller before connecting Windows; the board supports one controlling Bluetooth connection at a time.
 
 ## Connect and operate
 

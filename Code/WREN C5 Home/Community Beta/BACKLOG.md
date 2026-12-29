@@ -17,6 +17,8 @@
 
 ## Windows follow-up
 
+- Migrate the existing .NET 9 build to a supported runtime before stable promotion; the present beta retains its tested toolchain.
+
 - Resolve/qualify longer Bluetooth holds and strict write-deadline behaviour across adapters; retain fail-safe stopping.
 - Complete any open Wi-Fi/Easy Connect/low-resolution display checks shown in the matrix and wider installation/adapter testing.
 
