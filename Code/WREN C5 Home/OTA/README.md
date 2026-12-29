@@ -1,5 +1,8 @@
 # WREN C5 Home OTA firmware releases
 
+The separate [Community Beta](../Community%20Beta/) contains USB-only diagnostic firmware and Windows/Android status. It is not offered by this stable OTA feed.
+
+
 This page lists the app-only binaries for **Home Assistant** firmware updates over Wi-Fi. The board checks its hardware-specific manifest automatically. To install an available release, select **Update** under **WREN C5 Home Firmware** in Home Assistant while the motors are stopped. [Update guide and screenshot](https://ditronix.github.io/projects/wren/Home-Assistant-and-ESPHome#find-the-firmware-update)
 
 ## Hardware 1.2611.105

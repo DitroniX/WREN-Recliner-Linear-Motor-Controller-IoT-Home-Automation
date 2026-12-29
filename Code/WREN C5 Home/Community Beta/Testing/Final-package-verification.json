@@ -1,0 +1,18 @@
+{
+  "board_version": "1.2612.6",
+  "windows_version": "1.2612.6-beta.1",
+  "hardware": "1.2611.105",
+  "factory_image_hash_verified_on_com4": true,
+  "legacy_bluetooth_version_and_telemetry_verified": true,
+  "usb_port_utility_eight_jog_cycles_passed": true,
+  "usb_lease_ms": 724,
+  "clear_during_motion": "ERR STOP FIRST",
+  "software_capture_samples": 500,
+  "software_capture_timestamps_strictly_increasing": true,
+  "physical_fault_captures_on_development_builds": 7,
+  "firmware_motor_endurance_development_span_minutes": 31.35,
+  "private_wifi_values_excluded_from_factory_image": true,
+  "fresh_wifi_enrollment": "not_verified",
+  "windows_long_hold_deadline": "known_beta_limitation",
+  "android_final_image_runtime": "not_verified"
+}
