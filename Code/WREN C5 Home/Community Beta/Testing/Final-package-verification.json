@@ -14,5 +14,16 @@
   "private_wifi_values_excluded_from_factory_image": true,
   "fresh_wifi_enrollment": "not_verified",
   "windows_long_hold_deadline": "known_beta_limitation",
-  "android_final_image_runtime": "not_verified"
+  "android_final_image_runtime": "not_verified",
+  "published_windows_dll_motor_directions_verified": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "published_windows_dll_write_ms_range": [
+    33.2097,
+    61.3882
+  ],
+  "published_windows_dll_disconnects": 0
 }

@@ -1,0 +1,36 @@
+{
+  "result": "passed",
+  "tested_component": "Published Windows app DLL, loaded directly",
+  "windows_version": "1.2612.6-beta.1",
+  "app_dll_sha256": "3CE0984308506A9C56B4C6B8CB5274E0BD8B487681D60EDFE13E60676C2432C3",
+  "board_version": "1.2612.6",
+  "supply_v": 29.181,
+  "temperature_c": 31.25,
+  "saved_samples": 500,
+  "strictly_increasing_timestamps": true,
+  "saved_fault_event_ms": 418857,
+  "saved_capture_retained": true,
+  "latest_refresh_advances": true,
+  "settings_changed_verified_and_restored": true,
+  "motor_commands": [
+    {
+      "command": 1,
+      "write_ms": 55.7536
+    },
+    {
+      "command": 2,
+      "write_ms": 61.3882
+    },
+    {
+      "command": 3,
+      "write_ms": 40.7864
+    },
+    {
+      "command": 4,
+      "write_ms": 33.2097
+    }
+  ],
+  "disconnects": 0,
+  "final_output": 0,
+  "saved_history_event_simulated": true
+}
