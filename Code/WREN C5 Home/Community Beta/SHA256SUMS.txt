@@ -5,4 +5,4 @@ a5480cfbc640521ff98ff77c647133fad1e9bdf03ac3f198fc24055ecda0c4c4  Windows/WREN-C
 261d3d4a670c07cf4877fde1e29d9532532f886d2bb4bcb59af0a6a337cbaf27  Android/App 1.2612.6-beta.4/WREN-C5-Home-Android-1.2612.6-beta.4.apk
 a38a256bf8795e9eef458d9404396191ca8a53f08b5471c6da6cf545f448594f  Android/App 1.2612.6-beta.4/WREN-C5-Home-Android-1.2612.6-beta.4-source.zip
 1569a0dfe3e2c720f68a67c606bb9c86e05245b3501fa790cc4e71fba1b34b11  Android/App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5.apk
-9fa79b7f78929dcb395a6ec0f4d3b6598608ab9643de8eb040571a74ef038a21  Android/App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5-source.zip
+5399ba2146bb50ec8fc37c3cbd73f26908e8df50040ff056ccf9dcdd50f59611  Android/App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5-source.zip
