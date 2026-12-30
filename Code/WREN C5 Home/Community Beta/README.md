@@ -1,10 +1,10 @@
 # WREN C5 Home Community Beta
 
-> **Board and Android beta closed — 30 December 2026.** Their diagnostic features are now released in stable **1.2612.8**. Windows remains an active Community Beta.
+> **Board and Android beta closed — 30 December 2026.** Their diagnostic features are now released in stable **1.2612.8**. The archived board and Android beta versions are **unsupported**; use their stable replacements. Windows remains an active Community Beta.
 >
 > [Stable board firmware](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board) · [Stable Android APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20C5%20Home%20Android)
 
-**Updated 30 December 2026.** Community diagnostic builds for investigating motor behaviour, voltage dips and fault recovery. This release is offered separately from the current stable Home downloads.
+**Updated 30 December 2026.** Windows remains available for community testing. The board and Android downloads below are historical diagnostic builds retained for reference.
 
 ## Beta to stable release
 
@@ -16,7 +16,7 @@
 
 The board beta is **installed by USB**. It does not offer or install OTA updates. The portable Windows package is downloaded manually. Archived diagnostic downloads remain available; the stable OTA feed now offers 1.2612.8.
 
-Start with the board's hardware revision and the [installation notes](Board/). The beta adds USB motor commands, explicit USB fault acknowledgement and a rolling voltage history, readable over USB or the Windows Bluetooth app. The Windows app adds themed configuration/diagnostic panels, fault markers, zoom, optional averaging and CSV/clipboard export.
+The archived [board installation notes](Board/) describe the historical diagnostic build. That beta added USB motor commands, explicit USB fault acknowledgement and a rolling voltage history, readable over USB or the Windows Bluetooth app. The Windows app adds themed configuration/diagnostic panels, fault markers, zoom, optional averaging and CSV/clipboard export.
 
 ## Qualification and limits
 
