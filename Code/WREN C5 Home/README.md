@@ -39,6 +39,14 @@ Firmware **1.2612.4** provides a read-only status dashboard at the board’s Wi-
 
 **Android early access update.** Version **1.2612.4 (build 63)** was submitted on 8 December 2026 with the updated About panel and the DitroniX App Privacy link. It will reach eligible testers after Google Play approval. [Release status](../../README.md#updates)
 
+## How WREN C5 Home connects
+
+![WREN C5 board running ESPHome firmware, with Android phone or tablet over Bluetooth, Windows over Bluetooth or USB, and Home Assistant over local Wi-Fi](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20Home/Images/WREN-C5-Home-connections-overview.png)
+
+The Android app runs on a compatible **Android phone or tablet**. It connects directly to the board over Bluetooth.
+
+**ESPHome firmware runs on the WREN board.** Home Assistant communicates with it over your local Wi-Fi network. ESPHome development tools are optional for building or uploading firmware.
+
 ## Community diagnostic beta
 
 [Board, Windows, Android diagnostic app and testing](Community%20Beta/) — USB-only board diagnostics and the Android/Windows Home Bluetooth betas, with change notes, qualification results, plots and measurement downloads. The current stable firmware and Android early-access links remain below.
