@@ -4,6 +4,18 @@
 
 [Signed APK](1.2612.8/WREN-C5-Home-Android-1.2612.8.apk) · [Source ZIP](1.2612.8/WREN-C5-Home-Android-1.2612.8-source.zip) · [Source](1.2612.8/Source/) · [Checksums](1.2612.8/SHA256SUMS.txt) · [Release verification](RELEASE-VERIFICATION.md)
 
+## Update an existing Google Play installation
+
+<p><a class="code-download" href="https://play.google.com/store/apps/details?id=net.ditronix.wrenc5home">Check for updates in Google Play</a></p>
+
+Open this link on your Android phone or tablet. Tap **Update** if Google Play offers it. You can install an available update manually without waiting for automatic updates.
+
+**Google Play status — 30 December 2026:** version **1.2612.8 (70)** is available to enrolled early-access testers.
+
+Use the Google account enrolled in the test. [Join the test](https://play.google.com/apps/testing/net.ditronix.wrenc5home) with that account if you have been added to the tester list.
+
+If Play shows **Open** instead of **Update**, it is not currently offering a newer version to that account and device. Check that you are using your tester account, then try again later. This link opens the listing; it cannot force Google Play to make an update available.
+
 ## Version history
 
 | Release | Version | Released | What changed |
@@ -42,7 +54,7 @@ Screenshots use the release application code in a parallel verification package.
 
 The signed APK is available directly above. Google Play manages updates to Play-installed copies and may use a different signing certificate. A direct APK may therefore be unable to replace a Play installation. Keep the Play copy and use its Play update route.
 
-The direct APK release and Google Play have separate distribution routes. For a Play-installed app, check Google Play for the version currently available to your account.
+For a Play-installed copy, use [Check for updates in Google Play](#update-an-existing-google-play-installation) above. The direct APK remains a separate installation route.
 
 ## Build from source
 
