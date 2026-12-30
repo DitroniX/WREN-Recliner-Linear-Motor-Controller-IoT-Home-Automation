@@ -1,8 +1,8 @@
 # WREN C5 Home Android Community Beta
 
-**Updated 29 December 2026 - Android app 1.2612.6-beta.4** adds phone voltage traces and diagnostic sharing. It also makes post-fault control verification visible. This is a separate APK; the existing Google Play Home app and BLE Demo app remain available.
+**Updated 30 December 2026 - Android app 1.2612.6-beta.5** fixes Wi-Fi power-status compatibility on the diagnostic firmware. It includes phone voltage traces and diagnostic sharing. It also makes post-fault control verification visible. This is a separate APK; the existing Google Play Home app and BLE Demo app remain available.
 
-[Download Android Community Beta APK](<App 1.2612.6-beta.4/WREN-C5-Home-Android-1.2612.6-beta.4.apk>) | [Source ZIP](<App 1.2612.6-beta.4/WREN-C5-Home-Android-1.2612.6-beta.4-source.zip>) | [Browse source](<App 1.2612.6-beta.4/Source/>) | [Checksums](<App 1.2612.6-beta.4/SHA256SUMS.txt>) | [Test report](TEST-REPORT.md)
+[Download Android Community Beta APK](<App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5.apk>) | [Source ZIP](<App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5-source.zip>) | [Browse source](<App 1.2612.6-beta.5/Source/>) | [Checksums](<App 1.2612.6-beta.5/SHA256SUMS.txt>) | [Test report](TEST-REPORT.md)
 
 ## What is different from the standard Android app?
 
@@ -67,9 +67,13 @@ Reports include the configured device name and the board's existing six-hex-digi
 
 Network names, IP addresses, full Bluetooth addresses and passwords are excluded. Device identity accompanies the report, CSV and graph so detached attachments remain attributable. CSV preserves raw ADC values and timestamps alongside converted and averaged voltage. Current supply/temperature readings are labelled separately from the historical capture. Recovery records contain bounded local timing/state events, not network credentials.
 
+## Wi-Fi update
+
+This version reads the diagnostic firmware’s separate Wi-Fi power characteristic. Manual enrollment, Wi-Fi off/on recovery and restoration after a board restart passed on the test rig. Windows remains a separate beta task. [Wi-Fi verification report](WIFI-VERIFICATION.md)
+
 ## Remaining qualification
 
-The phone's working Wi-Fi debugging connection is separate from board Wi-Fi. Board Wi-Fi enrollment/Easy Connect qualification remains open. A phone Record voltage history switch needs a matching Bluetooth firmware command; current firmware uses USB HISTON/HISTOFF. Turning recording off must not disable motor protection.
+The phone's working Wi-Fi debugging connection is separate from board Wi-Fi. Manual board Wi-Fi enrollment, power recovery and saved-network restoration were verified on 30 December 2026. Easy Connect and wider network coverage remain unqualified. A phone Record voltage history switch needs a matching Bluetooth firmware command; current firmware uses USB HISTON/HISTOFF. Turning recording off must not disable motor protection.
 
 Wider phone/display/hardware coverage, multi-board switching, and longer independent runtime qualification remain open. See the [execution matrix](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Testing-and-Methodology) for scoped evidence.
 

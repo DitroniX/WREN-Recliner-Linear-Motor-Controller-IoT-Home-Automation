@@ -1,12 +1,12 @@
 # WREN C5 Home Community Beta
 
-**Updated 29 December 2026.** Community diagnostic builds for investigating motor behaviour, voltage dips and fault recovery. This release is offered separately from the current stable Home downloads.
+**Updated 30 December 2026.** Community diagnostic builds for investigating motor behaviour, voltage dips and fault recovery. This release is offered separately from the current stable Home downloads.
 
 | Component | Version / status | Download and information |
 | --- | --- | --- |
 | Board firmware | **1.2612.6 — community diagnostic beta**, hardware **1.2611.105** | [USB factory image and setup](Board/) |
 | Windows Bluetooth app | **1.2612.6-beta.1**, Windows x64 | [Portable app and operating notes](Windows/) |
-| Android Bluetooth app | **1.2612.6-beta.4**, Android 13+, separate APK | [Android APK, screenshots, differences and test report](Android/) |
+| Android Bluetooth app | **1.2612.6-beta.5**, Android 13+, separate APK | [Android APK, screenshots, differences and test report](Android/) |
 | Testing | Completed, partial and open checks are distinguished | [Methods, full execution matrix, plots and measurement data](Testing/) |
 
 The board beta is **installed by USB**. It does not offer or install OTA updates. The portable Windows package is downloaded manually. The stable OTA manifest is unchanged.

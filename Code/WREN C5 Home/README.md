@@ -1,8 +1,8 @@
 # WREN C5 Home
 
-> **Community Beta - updated 29 December 2026**
+> **Community Beta - updated 30 December 2026**
 >
-> [Android **1.2612.6-beta.4**](Community%20Beta/Android/) with voltage traces, sharing and updated configuration.
+> [Android **1.2612.6-beta.5**](Community%20Beta/Android/) with voltage traces, sharing and updated configuration.
 >
 > [Windows **1.2612.6-beta.1**](Community%20Beta/Windows/) | [Board firmware **1.2612.6**](Community%20Beta/Board/) | [All beta downloads and tests](Community%20Beta/)
 

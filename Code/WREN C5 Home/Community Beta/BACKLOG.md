@@ -24,7 +24,7 @@
 
 ## Android diagnostic update
 
-Released Android 1.2612.6-beta.4 includes circular-history download, raw/averaged fault graph, PNG/CSV/text sharing, grouped configuration, per-device icon preference, hold instructions, explicit recovery-state feedback and clear Beta identification. A manual fault-clear/control check was confirmed by the user and the app's readiness record.
+Released Android 1.2612.6-beta.5 includes circular-history download, raw/averaged fault graph, PNG/CSV/text sharing, grouped configuration, per-device icon preference, hold instructions, explicit recovery-state feedback and clear Beta identification. A manual fault-clear/control check was confirmed by the user and the app's readiness record.
 
 Remaining work:
 
@@ -35,3 +35,7 @@ Remaining work:
 - Add a reviewed issue/report flow with free-text context. Reports must remain user-initiated; no shared GitHub token or silent submission.
 
 The [execution matrix](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/wiki/WREN-C5-Testing-and-Methodology) remains the source for what was actually tested. Items here are not promises that an unfinished feature is already included.
+
+## Wi-Fi follow-up — 30 December 2026
+
+Manual enrollment through Android, confirmed Wi-Fi power/read-back, two observed recoveries and saved-network restoration after restart passed on board firmware 1.2612.6. Android beta.5 fixes power-status compatibility. Easy Connect, access-point interruption and wider network coverage remain separate. Windows is deferred. The diagnostic branch’s stable-feature parity items above still apply.
