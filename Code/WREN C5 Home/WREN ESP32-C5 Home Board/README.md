@@ -108,6 +108,13 @@ Use MD5 in `manifest.json`. The separate [SHA-256 checksum list](SHA256SUMS.txt)
 
 Choose whether to **keep the existing board settings** or **wipe the board for a fresh installation**. Both USB options install the released **1.2612.8** factory firmware for hardware **1.2611.105**.
 
+| Choice | What happens to saved board settings? | When to use it | Final check |
+| --- | --- | --- | --- |
+| **Option 1 — Fresh installation: wipe all settings** | **Deleted.** Clears saved board configuration, Wi-Fi credentials, API key and Bluetooth bonds. Erases the whole flash before installing the firmware. | A new board, a deliberate factory reset or a clean start. Set up Wi-Fi and Bluetooth again afterwards. | Reads back **1.2612.8**, checks outputs are stopped and releases the USB serial port. |
+| **Option 2 — Update: keep existing settings** | **Retained.** Leaves the compatible board settings partition untouched while installing the firmware. | Updating an existing compatible WREN C5 Home board without repeating setup. Stops before writing if the existing settings layout is incompatible. | Reads back **1.2612.8**, checks outputs are stopped and releases the USB serial port. |
+
+**The difference is whether the board settings are erased. Both options install the same firmware and perform the same version read-back check.** Neither option removes preferences saved separately in the Android app.
+
 Disconnect the motor loads, connect the board with a USB data cable, and close any app using its serial port. In Windows, use **Device Manager → Ports (COM & LPT)** to identify the board's port. USB power is sufficient to check startup and Bluetooth. Motor operation requires an in-range motor supply.
 
 A normal `write-flash` command does **not** erase the entire chip. However, the merged factory image includes the settings region, so omitting `erase-flash` does **not** guarantee that existing settings survive. Use Option 2 when you need to retain them.
@@ -140,7 +147,7 @@ For the **1.2612.8** factory binary, the expected SHA-256 is:
 4bc479289c07960cc152987f7d496464bfa6e9c549d729ea8705f53a7a388c55
 ```
 
-### Option 1 — Flash and wipe all board settings
+### Option 1 — Fresh installation: wipe all board settings
 
 Use this for a new board, a clean start or a deliberate factory reset. It removes the saved board configuration, Wi-Fi credentials, API key and Bluetooth bonds. It also erases old application slots and other stored flash data.
 
@@ -160,7 +167,7 @@ The reset affects the board. It does not remove preferences already saved in the
 
 If the connection is unreliable, retry at **460800 baud**. If the writer cannot enter the bootloader automatically, hold **BOOT**, tap **RESET**, and release **BOOT** before retrying. Full-chip erase uses esptool's RAM helper; do not add `--no-stub` to `erase-flash` on ESP32-C5.
 
-### Option 2 — Flash and keep existing board settings
+### Option 2 — Update: keep existing board settings
 
 For an existing, compatible WREN C5 Home installation:
 
