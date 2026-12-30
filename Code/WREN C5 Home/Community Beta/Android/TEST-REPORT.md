@@ -13,7 +13,7 @@ The APK was built and signature-verified, installed over the paired phone Wi-Fi 
 | Screens and identity | Final main heading is WREN C5 Home (Beta). Configuration, About, sectioned Diagnostics and Trace navigation were checked. Reports include configured name and short reference; privacy wording discloses this. |
 | Prior live trace consistency | Beta.3 exported all 500 timestamps and raw ADC values identically to USB. That remains scoped to beta.3; it is not relabelled as a new beta.4 endurance result. |
 | Prior bounded Motor 2 check | Beta.3 applied both directions and stopped on release, with no fault or forced-stop intervention. |
-| Installation | Separate app ID retains the stable Home and BLE Demo installations; grey BETA icon is user-approved. Source, APK and SHA-256 files identify the release. |
+| Installation | Separate app ID retains the stable Home and BLE Demo installations; grey BETA icon is user-approved. APK and SHA-256 files identify the release. |
 
 Automated injected holds ended before the one-second threshold, including one at approximately 987 ms. This is recorded as an automation limitation, not a passed app clear or a board failure. The manual check provides the clear evidence. The 211 ms observation is app readiness after the clear request, not physical motor-fault propagation timing or proof that the earlier physical-test wait is resolved.
 
@@ -23,7 +23,7 @@ No automatic recurring-fault clear, altered protection threshold, new board flas
 
 Wider phones/display scaling, multi-board selection, longer independent runtime and board Wi-Fi enrollment remain open. The phone's working Wi-Fi debugging link does not qualify board Wi-Fi. The Bluetooth recording switch needs matching firmware. Historical voltage is not a temperature/current timeline and does not establish a fault cause.
 
-The phone security app flagged the debug-signed preview. The notice was dismissed with Cancel during the test; no protection settings changed. It has not been classified as a false positive. Source and checksums are supplied for review.
+The phone security app flagged the debug-signed preview. The notice was dismissed with Cancel during the test; no protection settings changed. It has not been classified as a false positive. Checksums are supplied for download verification.
 
 ## Wi-Fi and Android follow-up — 30 December 2026
 

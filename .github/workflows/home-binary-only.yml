@@ -7,19 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Reject private Home implementation sources
-        shell: python
-        run: |
-          import subprocess
-          paths=subprocess.check_output(['git','ls-files'],text=True).splitlines()
-          blocked=[]
-          for p in paths:
-              if not p.startswith('Code/WREN C5 Home/'):
-                  continue
-              android='/WREN C5 Home Android/' in p or '/Community Beta/Android/' in p
-              board='/WREN ESP32-C5 Home Board/' in p
-              if (android and ('/Source/' in p or p.lower().endswith('-source.zip'))) or (board and '/Source/' in p):
-                  blocked.append(p)
-          if blocked:
-              raise SystemExit('Private Home implementation sources must not be published: '+str(len(blocked))+' forbidden files')
-          print('Home publication contains no private Android or firmware source paths.')
+      - name: Reject private Home implementation sources and source archives
+        run: python3 .github/scripts/check_home_publication.py

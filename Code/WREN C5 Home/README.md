@@ -15,7 +15,7 @@ WREN C5 is a compact controller board for compatible low-voltage linear actuator
 <!-- ditronix-code-index -->
 ## Example index
 
-Read the chosen example’s README, configuration and source header before building or flashing. Match its board or hardware revision, dependencies, upload port and serial settings to your setup.
+Read the release notes and installation instructions before flashing. Match the image to your board hardware revision and select the correct USB port.
 
 ### Integrations and applications
 
@@ -121,3 +121,7 @@ Electronics engineer, software developer, R&D support, RF engineering, product c
 Life is one long exciting learning curve, help others by setting the seed to knowledge.
 
 <p align="center"><a href="https://www.stem.org.uk/"><img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Learning.png" alt="DitroniX supporting STEM Learning" width="49%"></a> <img src="https://raw.githubusercontent.com/DitroniX/DitroniX/main/Files/STEM%20Ambassadors%20Volunteer.png" alt="STEM Ambassadors Volunteer" width="49%"></p>
+
+## Publication policy
+
+Home Android, firmware and Windows implementation sources are maintained privately. Public Home downloads contain approved compiled releases and end-user materials. [Maintainer publication checklist](PUBLICATION-CHECKLIST.md). BLE Demo community source remains available separately.

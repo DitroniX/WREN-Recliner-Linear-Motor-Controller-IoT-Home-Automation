@@ -41,7 +41,7 @@ Use Android 13 or later and a Bluetooth LE-capable phone. The diagnostic trace f
 
 The beta installs alongside the stable Home and BLE Demo apps. Its slate-grey icon has a white ring and BETA label. The main screen reads WREN C5 Home (Beta). Android manages saved Bluetooth pairings; the app reconnects to the last selected board. Disconnect another Bluetooth control client before connecting the phone. Select the correct board and review its reported status before movement.
 
-This is a debug-signed APK, not a Google Play update. The test phone's security software displayed a suspicious-app notice. That notice has not been classified as a false positive; no security protection was disabled. Source and checksums are supplied for review. The existing [Play early-access app](https://play.google.com/apps/testing/net.ditronix.wrenc5home) remains an alternative.
+This is a debug-signed APK, not a Google Play update. The test phone's security software displayed a suspicious-app notice. That notice has not been classified as a false positive; no security protection was disabled. Checksums are supplied for download verification. The existing [Play early-access app](https://play.google.com/apps/testing/net.ditronix.wrenc5home) remains an alternative.
 
 ## Movement and fault recovery
 

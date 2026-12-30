@@ -11,7 +11,7 @@
 | Component | Final community beta | Stable release / status | Downloads |
 | --- | --- | --- | --- |
 | Board firmware | <span style="white-space:nowrap">1.2612.6</span> | <span style="white-space:nowrap">1.2612.8</span> — released 30 December 2026 | [Stable firmware](../WREN%20ESP32-C5%20Home%20Board/) · [Archived beta](Board/) |
-| Android phone/tablet app | <span style="white-space:nowrap">1.2612.6-beta.5</span> | <span style="white-space:nowrap">1.2612.8 (70)</span> — released 30 December 2026 | [Stable APK and source](../WREN%20C5%20Home%20Android/) · [Archived beta](Android/) |
+| Android phone/tablet app | <span style="white-space:nowrap">1.2612.6-beta.5</span> | <span style="white-space:nowrap">1.2612.8 (70)</span> — released 30 December 2026 | [Stable Android APK](../WREN%20C5%20Home%20Android/) · [Archived beta](Android/) |
 | Windows app | <span style="white-space:nowrap">1.2612.6-beta.1</span> | **Active beta; stable release pending** | [Windows beta](Windows/) |
 
 The board beta is **installed by USB**. It does not offer or install OTA updates. The portable Windows package is downloaded manually. Archived diagnostic downloads remain available; the stable OTA feed now offers 1.2612.8.

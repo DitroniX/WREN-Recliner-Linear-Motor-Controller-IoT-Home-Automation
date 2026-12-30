@@ -37,7 +37,7 @@ Read the chosen example’s README, configuration and source header before build
 | Example or folder | What it provides |
 | --- | --- |
 | [WREN C5 BLE Demo](WREN%20C5%20BLE%20Demo/) | WREN BLE development example and companion files. |
-| [WREN C5 Home](WREN%20C5%20Home/) | WREN C5 Home example and companion source. |
+| [WREN C5 Home](WREN%20C5%20Home/) | WREN C5 Home binary releases, applications and user guides. |
 | [WREN C5 Home → Community Beta](WREN%20C5%20Home/Community%20Beta/) | Diagnostic board firmware, Android and Windows apps, USB tools and test results. |
 <!-- /ditronix-code-index -->
 

@@ -1,0 +1,9 @@
+#!/bin/sh
+if command -v python >/dev/null 2>&1; then
+  exec python .github/scripts/check_home_publication.py
+elif command -v py >/dev/null 2>&1; then
+  exec py .github/scripts/check_home_publication.py
+else
+  echo "BLOCKED: Python is required for the Home binary-only publication check." >&2
+  exit 1
+fi

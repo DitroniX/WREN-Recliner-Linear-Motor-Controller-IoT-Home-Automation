@@ -1,5 +1,6 @@
 
 # WREN C5 Home implementation sources are private. Publish binary releases only.
+__pycache__/
 /Code/WREN C5 Home/WREN C5 Home Android/**/Source/
 /Code/WREN C5 Home/WREN C5 Home Android/**/*-source.zip
 /Code/WREN C5 Home/Community Beta/Android/**/Source/
