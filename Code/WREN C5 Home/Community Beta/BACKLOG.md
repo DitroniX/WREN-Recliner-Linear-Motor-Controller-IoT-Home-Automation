@@ -12,7 +12,7 @@
 
 - Bring this diagnostic branch to full stable-feature parity before promoting it as a stable replacement, including dashboard and RS485 commissioning/address support.
 - Qualify multi-board individual/group/broadcast behaviour and provisional DMX with compatible equipment; document physical user-button functions and app-versus-wired multi-button behaviour separately.
-- Extend exact meter calibration and independent high-speed supply/current measurement; retain unchanged protection thresholds while investigating the customer's board-specific fault.
+- Extend exact meter calibration and independent high-speed supply/current measurement; retain unchanged protection thresholds while reviewing the single reported instance under comparable conditions.
 - Additional resistive-load endurance, one-hour qualification, wider board/supply/actuator coverage and separately recorded Home Assistant integration tests.
 
 ## Windows follow-up
