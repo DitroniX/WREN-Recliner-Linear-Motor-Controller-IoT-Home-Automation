@@ -1,11 +1,12 @@
 # WREN C5 Home
 
-> **Stable board and Android release — 30 December 2026: 1.2612.8**
->
-> [Board firmware](WREN%20ESP32-C5%20Home%20Board/) · [Android phone/tablet APK](WREN%20C5%20Home%20Android/) · [Windows Community Beta](Community%20Beta/Windows/)
+## Current releases
 
-
-
+| Component | <span style="white-space:nowrap">Current version</span> | Released | Status and download |
+| --- | --- | --- | --- |
+| **Board firmware** | <span style="white-space:nowrap"><strong>1.2612.8</strong></span> | <span style="white-space:nowrap">30 December 2026</span> | **Stable** · [Firmware download](WREN%20ESP32-C5%20Home%20Board/) |
+| **Android phone/tablet app** | <span style="white-space:nowrap"><strong>1.2612.8 (70)</strong></span> | <span style="white-space:nowrap">30 December 2026</span> | **Stable APK** · [Android download](WREN%20C5%20Home%20Android/) |
+| **Windows app** | <span style="white-space:nowrap"><strong>1.2612.6-beta.1</strong></span> | <span style="white-space:nowrap">29 December 2026</span> | **Community Beta** · [Windows beta page](Community%20Beta/Windows/) |
 
 <!-- ditronix-code-index -->
 ## Example index
