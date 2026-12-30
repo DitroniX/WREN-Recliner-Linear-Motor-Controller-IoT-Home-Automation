@@ -1,5 +1,9 @@
 # WREN C5 Home
 
+## What is WREN C5 Home?
+
+WREN C5 is a compact controller board for compatible low-voltage linear actuators. New boards ship with WREN C5 Home firmware installed. Use the original wired controls, the WREN C5 Home Android app on a phone or tablet over Bluetooth, or Home Assistant over Wi-Fi.
+
 ## Current releases
 
 | Component | <span style="white-space:nowrap">Current version</span> | Released | Status and download |
@@ -19,7 +23,7 @@ Read the chosen example’s README, configuration and source header before build
 | --- | --- |
 | [Board firmware](WREN%20ESP32-C5%20Home%20Board/) | Stable firmware, USB installation and source. |
 | [Android app (phone/tablet)](WREN%20C5%20Home%20Android/) | Stable Android app, diagnostic reports and voltage traces. |
-| [Windows app � Community Beta](Community%20Beta/Windows/) | Active Windows beta, downloads and notes. |
+| [Windows app — Community Beta](Community%20Beta/Windows/) | Active Windows beta, downloads and notes. |
 
 ### Firmware and reference
 

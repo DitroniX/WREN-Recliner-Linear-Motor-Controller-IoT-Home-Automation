@@ -4,6 +4,15 @@
 
 [Signed APK](1.2612.8/WREN-C5-Home-Android-1.2612.8.apk) · [Source ZIP](1.2612.8/WREN-C5-Home-Android-1.2612.8-source.zip) · [Source](1.2612.8/Source/) · [Checksums](1.2612.8/SHA256SUMS.txt) · [Release verification](RELEASE-VERIFICATION.md)
 
+## Version history
+
+| Release | Version | Released | What changed |
+| --- | --- | --- | --- |
+| **Current stable APK** | <span style="white-space:nowrap">1.2612.8 (70)</span> | <span style="white-space:nowrap">30 December 2026</span> | Adds diagnostic reports and recorded voltage traces. Includes fault markers, averaging and PNG/CSV/text sharing. Groups configuration options and makes fault-recovery status clearer. |
+| Previous published Android release | <span style="white-space:nowrap">1.2612.4 (63)</span> | <span style="white-space:nowrap">8 December 2026</span> | Bluetooth motor controls, configuration and board Wi-Fi setup. The About panel shows live supply voltage and PCB temperature. This is the baseline for the additions listed above. |
+
+The version includes the Android build number in brackets. Google Play availability is managed separately from the direct APK download.
+
 ## Included in this release
 
 - Grouped Configuration panels distinguish per-device options from app preferences. Motor-reversal options share a row, with Close at the bottom right.
@@ -33,7 +42,7 @@ Screenshots use the release application code in a parallel verification package.
 
 The signed APK is available directly above. Google Play manages updates to Play-installed copies and may use a different signing certificate. A direct APK may therefore be unable to replace a Play installation. Keep the Play copy and use its Play update route.
 
-The direct APK release and Google Play rollout are separate. The publisher bundle is prepared; this page does not claim Google Play has approved or distributed version 1.2612.8.
+The direct APK release and Google Play have separate distribution routes. For a Play-installed app, check Google Play for the version currently available to your account.
 
 ## Build from source
 
