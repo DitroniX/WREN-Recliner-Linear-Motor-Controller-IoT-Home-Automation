@@ -42,11 +42,15 @@ Firmware **1.2612.8** provides a read-only status dashboard at the board’s Wi-
 
 ## How WREN C5 Home connects
 
-![WREN C5 board running ESPHome firmware, with Android phone or tablet over Bluetooth, Windows over Bluetooth or USB, and Home Assistant over local Wi-Fi](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20Home/Images/WREN-C5-Home-connections-overview.png)
+![WREN C5 connection overview: Android phone or tablet, Windows Bluetooth app and USB tools, Home Assistant and voice control, ESPHome, RS485, motors and original wired handset](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20Home/Images/WREN-C5-Home-connections-overview.png)
 
 The Android app runs on a compatible **Android phone or tablet**. It connects directly to the board over Bluetooth.
 
-**ESPHome firmware runs on the WREN board.** Home Assistant communicates with it over your local Wi-Fi network. ESPHome development tools are optional for building or uploading firmware.
+**ESPHome firmware runs on the WREN board.** Home Assistant communicates with it over your local Wi-Fi network.
+
+ESPHome development tools are optional for building or uploading firmware. Voice control is available through a configured Home Assistant voice assistant.
+
+The original wired handset/buttons retain local priority, and RS485 provides a wired bus to an external controller or linked boards.
 
 ## Community diagnostic beta
 

@@ -18,6 +18,17 @@ The stable Home icon retains the official WREN logo, purple colour and white rin
 
 Per-device options provide room for future expansion. This release controls one board at a time; a saved-device selector is planned.
 
+## Screenshots
+
+<table>
+<tr><th width="50%">About — disconnected example</th><th width="50%">Configuration</th></tr>
+<tr><td width="50%" align="center"><img src="../Images/Android-1.2612.8/about-disconnected.png" width="330" alt="WREN C5 Home 1.2612.8 About, disconnected example"></td><td width="50%" align="center"><img src="../Images/Android-1.2612.8/configuration.png" width="330" alt="Grouped per-device and app configuration options"></td></tr>
+<tr><th width="50%">Diagnostics</th><th width="50%">Recorded voltage trace</th></tr>
+<tr><td width="50%" align="center"><img src="../Images/Android-1.2612.8/diagnostics.png" width="330" alt="Sectioned report with versions, voltage, temperature and a separate privacy footer"></td><td width="50%" align="center"><img src="../Images/Android-1.2612.8/trace.png" width="330" alt="Saved simulated-fault voltage trace with raw samples, averaging and sharing"></td></tr>
+</table>
+
+Screenshots use the release application code in a parallel verification package. The trace example is explicitly simulated.
+
 ## Installation and Google Play
 
 The signed APK is available directly above. Google Play manages updates to Play-installed copies and may use a different signing certificate. A direct APK may therefore be unable to replace a Play installation. Keep the Play copy and use its Play update route.
