@@ -19,7 +19,7 @@ The motor qualification includes rigorous reversal/nudge patterns, a 31-minute m
 
 This diagnostic branch is not a claim of complete stable-feature parity. Stable OTA/browser-dashboard support and RS485 address commissioning are not included in this branch; the RS485 port toggle remains available. DMX remains provisional and is not enabled in the app. Use the [current stable Home release](../) where those features are required.
 
-Windows Bluetooth long holds can hit the app's strict write deadline on some runs, ending movement and requiring reconnect. This is a documented beta limitation; protections have not been relaxed to conceal it. The separate Android Community Beta adds recorded voltage traces and PNG/CSV/text sharing; the standard Play app keeps its existing feature set. Factory-fresh Wi-Fi/Easy Connect qualification is listed individually in the matrix.
+The new Windows application remains a separate Community Beta under investigation. Its qualification does not determine the board firmware or Android results. Detailed Windows transport findings are retained locally. The Android Community Beta includes voltage traces, sharing and separately documented Wi-Fi verification.
 
 ## Feedback
 

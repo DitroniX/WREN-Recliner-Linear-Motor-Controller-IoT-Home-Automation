@@ -42,7 +42,7 @@ Android **1.2612.6-beta.5 (69)** was installed on the test phone. COM4 remained 
 
 The Android Wi-Fi power control previously expected the older embedded power-state format. This firmware supplies a separate 5012 power characteristic. The update reads that value, confirms requested changes, and accepts OFF/CONNECTING setup states. Legacy status support remains.
 
-The earlier Windows provisioning attempts include Bluetooth failures before credentials were sent. A masked editor value also differed from the revealed ESPHome value in one unsuccessful setup attempt. Those attempts cannot establish a firmware join cause. The verified phone checks succeeded with unchanged firmware, so the proposed Wi-Fi lifecycle firmware candidate remains unflashed and unqualified.
+The verified Android manual-enrollment and recovery checks succeeded with unchanged board firmware. Windows application qualification is separate and remains deferred. Detailed Windows investigation notes are retained locally.
 
 Interrupted Android screen inspections and one on request that remained off are retained as automation/test-path limitations. They are not counted as successful cycles or proof of a network rejection. Later explicit on and connection checks passed.
 
