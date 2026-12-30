@@ -1,0 +1,33 @@
+# WREN C5 Home for Android
+
+**Stable release 1.2612.8 (70) — 30 December 2026.** For compatible Android phones and tablets running Android 13 or later.
+
+[Signed APK](1.2612.8/WREN-C5-Home-Android-1.2612.8.apk) · [Source ZIP](1.2612.8/WREN-C5-Home-Android-1.2612.8-source.zip) · [Source](1.2612.8/Source/) · [Checksums](1.2612.8/SHA256SUMS.txt) · [Release verification](RELEASE-VERIFICATION.md)
+
+## Included in this release
+
+- Grouped Configuration panels distinguish per-device options from app preferences. Motor-reversal options share a row, with Close at the bottom right.
+- Diagnostics identify the configured name, short board reference, versions, supply voltage, PCB temperature and recovery events.
+- Trace downloads current voltage history or a saved fault capture. It shows the event marker, raw readings and optional averaging.
+- Share creates a PNG graph, CSV samples and text report. It includes the configured name and short reference. Network names, passwords, IP addresses and full Bluetooth addresses are omitted.
+- Movement controls are muted during recovery. They become available after normal status and the post-clear STOP acknowledgement. No automatic fault clearing is added.
+- Board Wi-Fi setup confirms reported power and connection state, retaining earlier status-format compatibility.
+- Firmware-update signalling has a separate authenticated command on diagnostic firmware, preserving the history interface.
+
+The stable Home icon retains the official WREN logo, purple colour and white ring. The grey BETA icon belongs to the archived beta.
+
+Per-device options provide room for future expansion. This release controls one board at a time; a saved-device selector is planned.
+
+## Installation and Google Play
+
+The signed APK is available directly above. Google Play manages updates to Play-installed copies and may use a different signing certificate. A direct APK may therefore be unable to replace a Play installation. Keep the Play copy and use its Play update route.
+
+The direct APK release and Google Play rollout are separate. The publisher bundle is prepared; this page does not claim Google Play has approved or distributed version 1.2612.8.
+
+## Build from source
+
+Use JDK 17, Gradle 8.11.1, Android SDK API 36 and Build Tools 35.0.0. Configure your SDK location locally.
+
+The assembleDebug task builds a parallel developer package. For signed production builds, provide WREN_UPLOAD_KEYSTORE, WREN_UPLOAD_ALIAS and WREN_UPLOAD_PASSWORD privately, then build assembleRelease and bundleRelease. No signing key, device API key or Wi-Fi credential is included.
+
+[Bluetooth and diagnostics guide](https://docs.ditronix.net/projects/wren/WREN-C5-Home-Bluetooth) · [Board firmware](../WREN%20ESP32-C5%20Home%20Board/) · [Testing and methodology](https://docs.ditronix.net/projects/wren/WREN-C5-Testing-and-Methodology)

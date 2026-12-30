@@ -1,10 +1,10 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
-> **Community Beta - updated 30 December 2026**
+> **Stable board and Android release — 30 December 2026: 1.2612.8**
 >
-> [Android **1.2612.6-beta.5**](WREN%20C5%20Home/Community%20Beta/Android/) with voltage traces, sharing and updated configuration.
->
-> [Windows **1.2612.6-beta.1**](WREN%20C5%20Home/Community%20Beta/Windows/) | [Board firmware **1.2612.6**](WREN%20C5%20Home/Community%20Beta/Board/) | [All beta downloads and tests](WREN%20C5%20Home/Community%20Beta/)
+> [Board firmware](WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/) · [Android phone/tablet APK](WREN%20C5%20Home/WREN%20C5%20Home%20Android/) · [Windows Community Beta](WREN%20C5%20Home/Community%20Beta/Windows/)
+
+
 
 
 <!-- ditronix-code-introduction -->

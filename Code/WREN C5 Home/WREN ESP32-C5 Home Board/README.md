@@ -2,14 +2,16 @@
 
 Use this firmware to set up a compatible WREN C5 for wired operation, direct Bluetooth control with the WREN C5 Home Android app, and optional Home Assistant control through ESPHome.
 
-- **Latest board firmware:** 1.2612.4
+- **Latest board firmware:** 1.2612.8
 - **Board hardware:** 1.2611.105 with the ESP32-C5-WROOM-1-N8R8 module
+
+[Release verification](../WREN%20C5%20Home%20Android/RELEASE-VERIFICATION.md) · [Qualified source](Source/1.2612.8/)
 
 ## Start here
 
-**[Download firmware 1.2612.4 for USB flashing](WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true)**
+**[Download firmware 1.2612.8 for USB flashing](WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin?raw=true)**
 
-**Released 8 December 2026.**
+**Released 30 December 2026.**
 
 Use this factory binary for a fresh USB flash or the one-time upgrade from firmware `1.2612.1` on hardware `1.2611.105`. Follow the [USB flashing instructions](#before-you-flash).
 
@@ -20,8 +22,10 @@ The app-only `-ota.bin` is for Wi-Fi updates. If your board already runs OTA-ena
 
 | Board hardware | Firmware | Image | Changes | Download |
 | --- | --- | --- | --- | --- |
-| 1.2611.105 | 1.2612.4 | USB factory | Current image for USB flashing. Adds a read-only browser dashboard and reports Home Assistant connection status to Android. | [Factory binary](WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true) |
-| 1.2611.105 | 1.2612.4 | App-only OTA | Current firmware offered by the HTTPS update feed. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-ota.bin?raw=true) |
+| 1.2611.105 | **1.2612.8** | USB factory | Stable diagnostics, USB control, voltage history and guarded OTA updates. | [Factory binary](WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin?raw=true) |
+| 1.2611.105 | **1.2612.8** | App-only OTA | Current stable HTTPS update. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-ota.bin?raw=true) |
+| 1.2611.105 | 1.2612.4 | USB factory | Previous stable USB image. Adds a read-only browser dashboard and reports Home Assistant connection status to Android. | [Factory binary](WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true) |
+| 1.2611.105 | 1.2612.4 | App-only OTA | Previous stable OTA image. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-ota.bin?raw=true) |
 | 1.2611.105 | 1.2612.2 | USB factory and OTA bootstrap | Adds the Home Assistant firmware update entity, the GitHub HTTPS feed, and a rollback-capable bootloader. | [Factory binary](WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true) |
 | 1.2611.105 | 1.2612.2 | App-only OTA | Firmware image for the HTTPS update feed. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin?raw=true) |
 | 1.2611.105 | 1.2612.1 | USB factory | Initial WREN C5 Home release. | [Factory binary](WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin?raw=true) |

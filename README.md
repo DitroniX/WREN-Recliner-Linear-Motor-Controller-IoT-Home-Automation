@@ -1,5 +1,7 @@
 # WREN | ESP32-C5 Recliner Linear Motor Controller | IoT Home Automation
 
+**30 December 2026 — stable 1.2612.8:** [Board firmware](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board) and [Android phone/tablet APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20C5%20Home%20Android) released. Board/Android beta testing is closed; Windows remains Community Beta.
+
 <!-- ditronix-project-overview -->
 WREN C5 controls one or two compatible low-voltage DC linear actuators, adding connected control while retaining the original buttons and wired handsets on compatible equipment.
 <!-- /ditronix-project-overview -->

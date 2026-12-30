@@ -1,10 +1,10 @@
 # WREN C5 Home
 
-> **Community Beta - updated 30 December 2026**
+> **Stable board and Android release — 30 December 2026: 1.2612.8**
 >
-> [Android **1.2612.6-beta.5**](Community%20Beta/Android/) with voltage traces, sharing and updated configuration.
->
-> [Windows **1.2612.6-beta.1**](Community%20Beta/Windows/) | [Board firmware **1.2612.6**](Community%20Beta/Board/) | [All beta downloads and tests](Community%20Beta/)
+> [Board firmware](WREN%20ESP32-C5%20Home%20Board/) · [Android phone/tablet APK](WREN%20C5%20Home%20Android/) · [Windows Community Beta](Community%20Beta/Windows/)
+
+
 
 
 <!-- ditronix-code-index -->
@@ -17,6 +17,7 @@ Read the chosen example’s README, configuration and source header before build
 | Example or folder | What it provides |
 | --- | --- |
 | [Community Beta](Community%20Beta/) | Diagnostic board firmware, Windows Bluetooth app, Android diagnostic app, USB tools and test results. |
+| [WREN C5 Home Android](WREN%20C5%20Home%20Android/) | Stable Android phone/tablet app, diagnostic reports and voltage traces. |
 | [WREN C5 Home Windows](WREN%20C5%20Home%20Windows/) | Windows client for WREN C5 Home. |
 | [WREN ESP32-C5 Home Board](WREN%20ESP32-C5%20Home%20Board/) | WREN C5 Home example and companion source. |
 
@@ -35,9 +36,9 @@ The wired handset works offline and takes priority.
 
 After adding the board to Home Assistant over Wi-Fi, you can control it from a web browser or the Home Assistant app.
 
-Firmware **1.2612.4** provides a read-only status dashboard at the board’s Wi-Fi IP address. Find the address in **About** in the Android app. [OTA release history](OTA/README.md)
+Firmware **1.2612.8** provides a read-only status dashboard at the board’s Wi-Fi IP address. Find the address in **About** in the Android app. [OTA release history](OTA/README.md)
 
-**Android early access update.** Version **1.2612.4 (build 63)** was submitted on 8 December 2026 with the updated About panel and the DitroniX App Privacy link. It will reach eligible testers after Google Play approval. [Release status](../../README.md#updates)
+**Android stable APK:** **1.2612.8 (70)** is available in the [Android downloads](WREN%20C5%20Home%20Android/). Google Play distribution is a separate publisher step.
 
 ## How WREN C5 Home connects
 
@@ -49,7 +50,7 @@ The Android app runs on a compatible **Android phone or tablet**. It connects di
 
 ## Community diagnostic beta
 
-[Board, Windows, Android diagnostic app and testing](Community%20Beta/) — USB-only board diagnostics and the Android/Windows Home Bluetooth betas, with change notes, qualification results, plots and measurement downloads. The current stable firmware and Android early-access links remain below.
+Board and Android beta testing is **closed**. Use the stable **1.2612.8** downloads above. [Windows remains an active Community Beta](Community%20Beta/Windows/). [Historical beta records and measurements](Community%20Beta/).
 
 ## WREN C5 Home comes pre-installed
 

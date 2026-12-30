@@ -1,15 +1,19 @@
 # WREN C5 Home Community Beta
 
+> **Board and Android beta closed — 30 December 2026.** Their diagnostic features are now released in stable **1.2612.8**. Windows remains an active Community Beta.
+>
+> [Stable board firmware](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board) · [Stable Android APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20C5%20Home%20Android)
+
 **Updated 30 December 2026.** Community diagnostic builds for investigating motor behaviour, voltage dips and fault recovery. This release is offered separately from the current stable Home downloads.
 
 | Component | Version / status | Download and information |
 | --- | --- | --- |
-| Board firmware | **1.2612.6 — community diagnostic beta**, hardware **1.2611.105** | [USB factory image and setup](Board/) |
+| Board firmware | **Archived 1.2612.6 — beta closed**, hardware **1.2611.105** | [USB factory image and setup](Board/) |
 | Windows Bluetooth app | **1.2612.6-beta.1**, Windows x64 | [Portable app and operating notes](Windows/) |
-| Android Bluetooth app | **1.2612.6-beta.5**, Android 13+, separate APK | [Android APK, screenshots, differences and test report](Android/) |
+| Android Bluetooth app | **Archived 1.2612.6-beta.5 — beta closed**, Android 13+, separate APK | [Android APK, screenshots, differences and test report](Android/) |
 | Testing | Completed, partial and open checks are distinguished | [Methods, full execution matrix, plots and measurement data](Testing/) |
 
-The board beta is **installed by USB**. It does not offer or install OTA updates. The portable Windows package is downloaded manually. The stable OTA manifest is unchanged.
+The board beta is **installed by USB**. It does not offer or install OTA updates. The portable Windows package is downloaded manually. Archived diagnostic downloads remain available; the stable OTA feed now offers 1.2612.8.
 
 Start with the board's hardware revision and the [installation notes](Board/). The beta adds USB motor commands, explicit USB fault acknowledgement and a rolling voltage history, readable over USB or the Windows Bluetooth app. The Windows app adds themed configuration/diagnostic panels, fault markers, zoom, optional averaging and CSV/clipboard export.
 

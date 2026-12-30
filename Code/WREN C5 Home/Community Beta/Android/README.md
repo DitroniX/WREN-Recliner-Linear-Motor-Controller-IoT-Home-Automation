@@ -1,5 +1,9 @@
 # WREN C5 Home Android Community Beta
 
+> **Board and Android beta closed — 30 December 2026.** Their diagnostic features are now released in stable **1.2612.8**. Windows remains an active Community Beta.
+>
+> [Stable board firmware](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board) · [Stable Android APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20C5%20Home%20Android)
+
 The WREN C5 Home Android app can be used on a compatible **Android phone or tablet**.
 
 **Updated 30 December 2026 - Android app 1.2612.6-beta.5** fixes Wi-Fi power-status compatibility on the diagnostic firmware. It includes phone voltage traces and diagnostic sharing. It also makes post-fault control verification visible. This is a separate APK; the existing Google Play Home app and BLE Demo app remain available.
