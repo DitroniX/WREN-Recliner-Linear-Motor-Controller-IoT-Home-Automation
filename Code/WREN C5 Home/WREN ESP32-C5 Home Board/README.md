@@ -15,20 +15,22 @@ Use this firmware to set up a compatible WREN C5 for wired operation, direct Blu
 
 Use this factory binary for a fresh USB flash or the one-time upgrade from firmware `1.2612.1` on hardware `1.2611.105`. Follow the [USB flashing instructions](#before-you-flash).
 
+The archived diagnostic beta **1.2612.6** has no OTA updater. Use the **1.2612.8 USB factory image** once to move from that beta to stable firmware. Record settings before flashing and reconfigure if needed.
+
 The app-only `-ota.bin` is for Wi-Fi updates. If your board already runs OTA-enabled firmware, install the offered update through Home Assistant or a compatible WREN C5 Home Android app. The board needs Wi-Fi and internet access for either route.
 
 
 ## Firmware downloads
 
-| Board hardware | Firmware | Image | Changes | Download |
+| <span style="white-space:nowrap">Board hardware</span> | <span style="white-space:nowrap">Firmware</span> | Image | Changes | Download |
 | --- | --- | --- | --- | --- |
-| 1.2611.105 | **1.2612.8** | USB factory | Stable diagnostics, USB control, voltage history and guarded OTA updates. | [Factory binary](WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin?raw=true) |
-| 1.2611.105 | **1.2612.8** | App-only OTA | Current stable HTTPS update. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-ota.bin?raw=true) |
-| 1.2611.105 | 1.2612.4 | USB factory | Previous stable USB image. Adds a read-only browser dashboard and reports Home Assistant connection status to Android. | [Factory binary](WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true) |
-| 1.2611.105 | 1.2612.4 | App-only OTA | Previous stable OTA image. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-ota.bin?raw=true) |
-| 1.2611.105 | 1.2612.2 | USB factory and OTA bootstrap | Adds the Home Assistant firmware update entity, the GitHub HTTPS feed, and a rollback-capable bootloader. | [Factory binary](WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true) |
-| 1.2611.105 | 1.2612.2 | App-only OTA | Firmware image for the HTTPS update feed. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin?raw=true) |
-| 1.2611.105 | 1.2612.1 | USB factory | Initial WREN C5 Home release. | [Factory binary](WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin?raw=true) |
+| <span style="white-space:nowrap">1.2611.105</span> | <span style="white-space:nowrap"><strong>1.2612.8</strong></span> | USB factory | Stable diagnostics, USB control, voltage history and guarded OTA updates. | [Factory binary](WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin?raw=true) |
+| <span style="white-space:nowrap">1.2611.105</span> | <span style="white-space:nowrap"><strong>1.2612.8</strong></span> | App-only OTA | Current stable HTTPS update. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-ota.bin?raw=true) |
+| <span style="white-space:nowrap">1.2611.105</span> | <span style="white-space:nowrap">1.2612.4</span> | USB factory | Previous stable USB image. Adds a read-only browser dashboard and reports Home Assistant connection status to Android. | [Factory binary](WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-factory.bin?raw=true) |
+| <span style="white-space:nowrap">1.2611.105</span> | <span style="white-space:nowrap">1.2612.4</span> | App-only OTA | Previous stable OTA image. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.4-hw-1.2611.105-ota.bin?raw=true) |
+| <span style="white-space:nowrap">1.2611.105</span> | <span style="white-space:nowrap">1.2612.2</span> | USB factory and OTA bootstrap | Adds the Home Assistant firmware update entity, the GitHub HTTPS feed, and a rollback-capable bootloader. | [Factory binary](WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-factory.bin?raw=true) |
+| <span style="white-space:nowrap">1.2611.105</span> | <span style="white-space:nowrap">1.2612.2</span> | App-only OTA | Firmware image for the HTTPS update feed. | [OTA binary](../OTA/1.2611.105/WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin?raw=true) |
+| <span style="white-space:nowrap">1.2611.105</span> | <span style="white-space:nowrap">1.2612.1</span> | USB factory | Initial WREN C5 Home release. | [Factory binary](WREN-C5-Home-fw-1.2612.1-hw-1.2611.105-factory.bin?raw=true) |
 
 [SHA-256 checksums](SHA256SUMS.txt) · [GitHub HTTPS update manifest](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20Home/OTA/1.2611.105/manifest.json)
 

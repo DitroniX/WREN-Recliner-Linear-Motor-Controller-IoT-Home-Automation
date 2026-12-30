@@ -1,5 +1,7 @@
 # WREN C5 Home board diagnostic beta 1.2612.6
 
+**Board firmware:** final beta <span style="white-space:nowrap">1.2612.6</span> → stable <span style="white-space:nowrap">1.2612.8</span> (**30 December 2026**).
+
 > **Board and Android beta closed — 30 December 2026.** Their diagnostic features are now released in stable **1.2612.8**. Windows remains an active Community Beta.
 >
 > [Stable board firmware](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board) · [Stable Android APK](https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20C5%20Home%20Android)
