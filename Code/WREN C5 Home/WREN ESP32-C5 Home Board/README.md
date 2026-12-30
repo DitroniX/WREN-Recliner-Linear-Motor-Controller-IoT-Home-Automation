@@ -5,7 +5,7 @@ Use this firmware to set up a compatible WREN C5 for wired operation, direct Blu
 - **Latest board firmware:** 1.2612.8
 - **Board hardware:** 1.2611.105 with the ESP32-C5-WROOM-1-N8R8 module
 
-[Release verification](../WREN%20C5%20Home%20Android/RELEASE-VERIFICATION.md) · [Qualified source](Source/1.2612.8/)
+[Release verification](../WREN%20C5%20Home%20Android/RELEASE-VERIFICATION.md)
 
 ## Start here
 

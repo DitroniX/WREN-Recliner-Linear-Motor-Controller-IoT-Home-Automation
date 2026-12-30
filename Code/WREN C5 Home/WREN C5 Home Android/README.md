@@ -2,7 +2,7 @@
 
 **Stable release 1.2612.8 (70) — 30 December 2026.** For compatible Android phones and tablets running Android 13 or later.
 
-[Signed APK](1.2612.8/WREN-C5-Home-Android-1.2612.8.apk) · [Source ZIP](1.2612.8/WREN-C5-Home-Android-1.2612.8-source.zip) · [Source](1.2612.8/Source/) · [Checksums](1.2612.8/SHA256SUMS.txt) · [Release verification](RELEASE-VERIFICATION.md)
+[Signed APK](1.2612.8/WREN-C5-Home-Android-1.2612.8.apk) · [Checksums](1.2612.8/SHA256SUMS.txt) · [Release verification](RELEASE-VERIFICATION.md)
 
 ## Update an existing Google Play installation
 
@@ -56,10 +56,8 @@ The signed APK is available directly above. Google Play manages updates to Play-
 
 For a Play-installed copy, use [Check for updates in Google Play](#update-an-existing-google-play-installation) above. The direct APK remains a separate installation route.
 
-## Build from source
+## Distribution
 
-Use JDK 17, Gradle 8.11.1, Android SDK API 36 and Build Tools 35.0.0. Configure your SDK location locally.
-
-The assembleDebug task builds a parallel developer package. For signed production builds, provide WREN_UPLOAD_KEYSTORE, WREN_UPLOAD_ALIAS and WREN_UPLOAD_PASSWORD privately, then build assembleRelease and bundleRelease. No signing key, device API key or Wi-Fi credential is included.
+The Android app is distributed through Google Play and signed APK downloads. Its implementation source is maintained privately.
 
 [Bluetooth and diagnostics guide](https://docs.ditronix.net/projects/wren/WREN-C5-Home-Bluetooth) · [Board firmware](../WREN%20ESP32-C5%20Home%20Board/) · [Testing and methodology](https://docs.ditronix.net/projects/wren/WREN-C5-Testing-and-Methodology)

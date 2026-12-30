@@ -10,7 +10,7 @@ The WREN C5 Home Android app can be used on a compatible **Android phone or tabl
 
 **Updated 30 December 2026 - Android app 1.2612.6-beta.5** fixes Wi-Fi power-status compatibility on the diagnostic firmware. It includes phone voltage traces and diagnostic sharing. It also makes post-fault control verification visible. This is a separate APK; the existing Google Play Home app and BLE Demo app remain available.
 
-[Download Android Community Beta APK](<App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5.apk>) | [Source ZIP](<App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5-source.zip>) | [Browse source](<App 1.2612.6-beta.5/Source/>) | [Checksums](<App 1.2612.6-beta.5/SHA256SUMS.txt>) | [Test report](TEST-REPORT.md)
+[Download Android Community Beta APK](<App 1.2612.6-beta.5/WREN-C5-Home-Android-1.2612.6-beta.5.apk>) | [Checksums](<App 1.2612.6-beta.5/SHA256SUMS.txt>) | [Test report](TEST-REPORT.md)
 
 ## What is different from the standard Android app?
 

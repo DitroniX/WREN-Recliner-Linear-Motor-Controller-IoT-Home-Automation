@@ -1,0 +1,7 @@
+
+# WREN C5 Home implementation sources are private. Publish binary releases only.
+/Code/WREN C5 Home/WREN C5 Home Android/**/Source/
+/Code/WREN C5 Home/WREN C5 Home Android/**/*-source.zip
+/Code/WREN C5 Home/Community Beta/Android/**/Source/
+/Code/WREN C5 Home/Community Beta/Android/**/*-source.zip
+/Code/WREN C5 Home/WREN ESP32-C5 Home Board/Source/

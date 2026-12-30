@@ -21,7 +21,7 @@ Read the chosen example’s README, configuration and source header before build
 
 | Example or folder | What it provides |
 | --- | --- |
-| [Board firmware](WREN%20ESP32-C5%20Home%20Board/) | Stable firmware, USB installation and source. |
+| [Board firmware](WREN%20ESP32-C5%20Home%20Board/) | Stable firmware downloads and USB installation. |
 | [Android app (phone/tablet)](WREN%20C5%20Home%20Android/) | Stable Android app, diagnostic reports and voltage traces. |
 | [Windows app — Community Beta](Community%20Beta/Windows/) | Active Windows beta, downloads and notes. |
 
