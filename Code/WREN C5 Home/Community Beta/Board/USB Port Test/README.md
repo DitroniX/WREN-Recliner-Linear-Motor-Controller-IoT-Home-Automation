@@ -5,8 +5,8 @@
 Default command-line mode is **read-only**: open, read history/connection status, close and reopen three times. Opening the executable interactively asks for a port; motor jogs run only after entering `TEST` with the rig clear. Close other serial programs first.
 
 ```text
-WrenC5UsbPortTest.exe --port COM4
-WrenC5UsbPortTest.exe --port COM4 --motor-test --confirm-clear
+WrenC5UsbPortTest.exe --port SERIAL_PORT
+WrenC5UsbPortTest.exe --port SERIAL_PORT --motor-test --confirm-clear
 ```
 
 The opt-in motor test makes eight short, bounded individual-motor requests, each followed by STOP, a read and port closure. Keep the mechanism clear and verify direction. Replies confirm requests/output records, not independent physical position. A timestamped local report records open/read/close results. USB device/driver failures are reported separately from board fault flags.

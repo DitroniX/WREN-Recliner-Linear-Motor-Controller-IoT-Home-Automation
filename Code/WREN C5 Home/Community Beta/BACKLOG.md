@@ -23,7 +23,7 @@
 
 ## Android diagnostic update
 
-Released Android 1.2612.6-beta.5 includes circular-history download, raw/averaged fault graph, PNG/CSV/text sharing, grouped configuration, per-device icon preference, hold instructions, explicit recovery-state feedback and clear Beta identification. A manual fault-clear/control check was confirmed by the user and the app's readiness record.
+Released Android 1.2612.6-beta.5 includes circular-history download, raw/averaged fault graph, PNG/CSV/text sharing, grouped configuration, per-device icon preference, hold instructions, explicit recovery-state feedback and clear Beta identification. A manual fault-clear/control check was verified through an operator check and the app’s readiness record.
 
 Remaining work:
 

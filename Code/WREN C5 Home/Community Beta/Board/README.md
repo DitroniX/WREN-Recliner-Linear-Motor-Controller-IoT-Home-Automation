@@ -20,10 +20,10 @@ Existing wired controls, motor fault protection, direction dead time and Bluetoo
 
 The merged factory image replaces the application/bootloader/partition image and clears configuration in that region, including saved Wi-Fi and Bluetooth bonding. Record any settings needed for reconfiguration. Match hardware revision before flashing and keep outputs stopped during installation.
 
-The validated command used esptool 5.6.0. Replace `COM4` with your board's USB port:
+The validated command used esptool 5.6.0. Replace `SERIAL_PORT` with the USB serial port assigned to the board on the host computer:
 
 ```text
-python -m esptool --chip esp32c5 --port COM4 --baud 460800 write-flash 0x0 WREN-C5-Home-fw-1.2612.6-hw-1.2611.105-community-beta-factory.bin
+python -m esptool --chip esp32c5 --port SERIAL_PORT --baud 460800 write-flash 0x0 WREN-C5-Home-fw-1.2612.6-hw-1.2611.105-community-beta-factory.bin
 ```
 
 Reconnect through C5 Home over Bluetooth. A previous Windows/phone bond may need removing and pairing again after a factory install. The initial passkey is the normal Home default, `000000`. Check live supply/temperature and a healthy stopped status before testing movement.
