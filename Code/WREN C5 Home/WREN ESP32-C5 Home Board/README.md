@@ -110,15 +110,17 @@ Choose whether to **keep the existing board settings** or **wipe the board for a
 
 Disconnect the motor loads, connect the board with a USB data cable, and close any app using its serial port. In Windows, use **Device Manager → Ports (COM & LPT)** to identify the board's port. USB power is sufficient to check startup and Bluetooth. Motor operation requires an in-range motor supply.
 
-A normal `write-flash` command does **not** erase the entire chip. However, the merged factory image includes the settings region, so omitting `erase-flash` does **not** guarantee that existing settings survive. Use Option 1 when you need to retain them.
+A normal `write-flash` command does **not** erase the entire chip. However, the merged factory image includes the settings region, so omitting `erase-flash` does **not** guarantee that existing settings survive. Use Option 2 when you need to retain them.
 
 ### PowerShell setup — choose the port once
 
 Save the [current factory binary](WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin?raw=true) in a folder and open PowerShell there. Change **COM6** below to your board's port. Both options reuse `$port` and `$image`.
 
 ```powershell
-$port = "COM6"
 $image = ".\WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin"
+
+$port = "COM6"
+
 py -m pip install --upgrade esptool
 ```
 
@@ -138,21 +140,7 @@ For the **1.2612.8** factory binary, the expected SHA-256 is:
 4bc479289c07960cc152987f7d496464bfa6e9c549d729ea8705f53a7a388c55
 ```
 
-### Option 1 — Flash and keep existing board settings
-
-For an existing, compatible WREN C5 Home installation:
-
-```powershell
-py .\flash_wren.py --port $port --image $image --keep-settings
-```
-
-The helper checks the released image checksum and the existing settings-partition layout before writing. It installs the bootloader, partition table and application while leaving the board's settings partition untouched. Saved board configuration, Wi-Fi credentials, API key and Bluetooth bonds remain in that partition. No settings backup file is created.
-
-If the board has an incompatible or blank partition layout, the helper stops before writing firmware. Choose the fresh-installation option instead, or use an available OTA update. Keeping stored settings does not convert settings from unrelated firmware.
-
-Boards already running OTA-enabled Home firmware can also use the [Home Assistant update route](#update-through-home-assistant), which retains board settings.
-
-### Option 2 — Flash and wipe all board settings
+### Option 1 — Flash and wipe all board settings
 
 Use this for a new board, a clean start or a deliberate factory reset. It removes the saved board configuration, Wi-Fi credentials, API key and Bluetooth bonds. It also erases old application slots and other stored flash data.
 
@@ -172,6 +160,20 @@ The reset affects the board. It does not remove preferences already saved in the
 
 If the connection is unreliable, retry at **460800 baud**. If the writer cannot enter the bootloader automatically, hold **BOOT**, tap **RESET**, and release **BOOT** before retrying. Full-chip erase uses esptool's RAM helper; do not add `--no-stub` to `erase-flash` on ESP32-C5.
 
+### Option 2 — Flash and keep existing board settings
+
+For an existing, compatible WREN C5 Home installation:
+
+```powershell
+py .\flash_wren.py --port $port --image $image --keep-settings
+```
+
+The helper checks the released image checksum and the existing settings-partition layout before writing. It installs the bootloader, partition table and application while leaving the board's settings partition untouched. Saved board configuration, Wi-Fi credentials, API key and Bluetooth bonds remain in that partition. No settings backup file is created.
+
+If the board has an incompatible or blank partition layout, the helper stops before writing firmware. Choose the fresh-installation option instead, or use an available OTA update. Keeping stored settings does not convert settings from unrelated firmware.
+
+Boards already running OTA-enabled Home firmware can also use the [Home Assistant update route](#update-through-home-assistant), which retains board settings.
+
 ### Alternative fresh installation — Espressif Flash Download Tool
 
 1. Open the [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/all) and select **ESP32-C5**, **Develop**, and **UART**.
@@ -179,7 +181,7 @@ If the connection is unreliable, retry at **460800 baud**. If the writer cannot 
 3. Select the WREN COM port and **921600 baud**. Use **ERASE** for a complete wipe, then **START** to write the factory image. Wait for **FINISH**. Retry at **460800 baud** if needed.
 4. Close the tool to release the COM port, then reset the board.
 
-Use the PowerShell helper in Option 1 when retaining settings. Writing the merged image with the graphical tool is a fresh installation, even if a full-chip erase is omitted.
+Use the PowerShell helper in Option 2 when retaining settings. Writing the merged image with the graphical tool is a fresh installation, even if a full-chip erase is omitted.
 
 ## After flashing
 
