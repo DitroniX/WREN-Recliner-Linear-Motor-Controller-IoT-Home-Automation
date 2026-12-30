@@ -183,6 +183,8 @@ Use the PowerShell helper in Option 1 when retaining settings. Writing the merge
 
 ## After flashing
 
+**USB-only power:** the yellow **Alert** indicator is expected to flash when no motor supply is connected. This indicates the low motor-supply voltage; it does not mean the firmware flash failed. USB power is sufficient for startup, USB communication and Bluetooth setup. Connect an in-range motor supply before testing motor movement.
+
 - Both PowerShell options finish with a USB read-back check. A successful check prints **PASS: board reports firmware 1.2612.8; outputs stopped; serial port released.** An unexpected version, missing reply or active output fails the check. It sends only read-only `OTASTAT` and `STATUS` commands and closes the serial port on success or failure.
 - To repeat only that check, run `py .\flash_wren.py --port $port --verify-only`. It does not erase or flash the board.
 - Open a serial monitor on the board port at **115200 baud**. Press **RESET** if the monitor missed the startup output.
