@@ -48,7 +48,7 @@ Once connected to Wi-Fi, the board checks for firmware updates automatically. To
 
 Each board checks the OTA manifest for its hardware revision. The folder name is the hardware revision, and the manifest identifies the firmware release offered to that revision.
 
-- **Firmware update for existing hardware.** To offer firmware `1.2612.5` to boards with hardware `1.2611.105`, add the new OTA binary to `OTA/1.2611.105/`. Update that folder's existing `manifest.json` with the new firmware version, binary filename and checksum.
+- **Firmware update for existing hardware.** The current **1.2612.8** OTA binary is in `OTA/1.2611.105/`. For the next release, add its new OTA binary to the same hardware folder. Update the existing `manifest.json` with the new firmware version, binary filename and checksum.
 - **New hardware revision.** For hardware `1.2611.106`, add `OTA/1.2611.106/` alongside `OTA/1.2611.105/`. Give it its own manifest and compatible OTA binary, and configure firmware for the new board to check that manifest.
 
 ```text
@@ -56,34 +56,36 @@ Code/WREN C5 Home/OTA/
 ├── 1.2611.105/
 │   ├── manifest.json
 │   ├── WREN-C5-Home-fw-1.2612.2-hw-1.2611.105-ota.bin
-│   └── WREN-C5-Home-fw-1.2612.5-hw-1.2611.105-ota.bin  (example update)
+│   └── WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-ota.bin  (current release)
 └── 1.2611.106/                                        (example hardware)
     ├── manifest.json
-    └── WREN-C5-Home-fw-1.2612.5-hw-1.2611.106-ota.bin  (example binary)
+    └── WREN-C5-Home-fw-NEXT_VERSION-hw-1.2611.106-ota.bin  (template only)
 ```
 
 
-### Example OTA manifest
+### Current OTA manifest — firmware 1.2612.8
 
-This draft shows how a future `1.2612.5` release for hardware `1.2611.105` would be described in `OTA/1.2611.105/manifest.json`. Replace the checksum placeholder before publishing.
+This matches the published **1.2612.8** manifest for hardware **1.2611.105**. The checksum is calculated from the released app-only OTA binary.
 
 ```json
 {
   "name": "WREN C5 Home",
-  "version": "1.2612.5",
+  "version": "1.2612.8",
   "builds": [
     {
       "chipFamily": "ESP32-C5",
       "ota": {
-        "path": "WREN-C5-Home-fw-1.2612.5-hw-1.2611.105-ota.bin",
-        "md5": "<replace with the 32-character MD5 of the OTA binary>",
-        "summary": "Describe what changed in firmware 1.2612.5.",
-        "release_url": "https://github.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/tree/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board#firmware-downloads"
+        "md5": "819c51a326f0a0a3400cd0477094cd0a",
+        "summary": "Stable diagnostics, USB control, saved voltage history, guarded OTA updates and the read-only dashboard.",
+        "release_url": "https://docs.ditronix.net/projects/wren/WREN-C5-Home",
+        "path": "WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-ota.bin"
       }
     }
   ]
 }
 ```
+
+For each subsequent release, update the USB factory filename, OTA binary and manifest, checksums, flashing helper's expected image/version, and verification examples together. Keep previous releases labelled as historical downloads.
 
 | Field | What to do for the next firmware release |
 | --- | --- |
@@ -97,8 +99,8 @@ This draft shows how a future `1.2612.5` release for hardware `1.2611.105` would
 From the folder containing the final OTA binary, run this in PowerShell:
 
 ```powershell
-$ota = '.\WREN-C5-Home-fw-1.2612.5-hw-1.2611.105-ota.bin'
-(Get-FileHash -LiteralPath $ota -Algorithm MD5).Hash.ToLowerInvariant()
+$ota = '.\WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-ota.bin'
+py -c "import hashlib,sys; print(hashlib.md5(open(sys.argv[1], 'rb').read()).hexdigest())" $ota
 ```
 
 Use MD5 in `manifest.json`. The separate [SHA-256 checksum list](SHA256SUMS.txt) is for download verification and has one entry per published binary. Add a SHA-256 entry for each new binary, then publish the OTA binary and its updated manifest together so the manifest points to an available file.
