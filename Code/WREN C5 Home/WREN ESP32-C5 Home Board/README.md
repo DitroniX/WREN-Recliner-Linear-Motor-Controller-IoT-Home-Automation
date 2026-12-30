@@ -200,6 +200,20 @@ Use the PowerShell helper in Option 2 when retaining settings. Writing the merge
 - Search in the WREN C5 Home Android app. Select the board by its name or short ID and open **About**. Check that the reported firmware version matches the [download table](#firmware-downloads) entry for the binary you flashed and that the reported hardware version matches the revision marked on your board. Verify that motion reports **Stopped** before reconnecting the loads. If an old Bluetooth bond prevents pairing, forget the WREN device in Android Bluetooth settings and pair again.
 - For Home Assistant, provision Wi-Fi under **Configuration → Wi-Fi setup for Home Assistant**, then add WREN under **Discovered** in Home Assistant.
 
+### Example — successful write and firmware read-back
+
+This excerpt from a successful USB flashing run shows the two checks: esptool verifies the written data, then the helper reads the running firmware version. Board-address lines are omitted. Transfer speed and timing vary between PCs.
+
+```text
+Wrote 1712208 bytes (1045007 compressed) at 0x00000000 in 13.1 seconds (1041.8 kbit/s).
+Hash of data verified.
+
+Hard resetting via RTS pin...
+PASS: board reports firmware 1.2612.8; outputs stopped; serial port released.
+```
+
+Look for both **Hash of data verified** and the final **PASS** line. If the read-back check fails, the script reports an error instead of confirming success.
+
 ### Fresh installation defaults
 
 **On a freshly provisioned board**
