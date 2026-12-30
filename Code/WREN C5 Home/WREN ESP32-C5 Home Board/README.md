@@ -121,25 +121,22 @@ Disconnect the motor loads, connect the board with a USB data cable, and close a
 
 A normal `write-flash` command does **not** erase the entire chip. However, the merged factory image includes the settings region, so omitting `erase-flash` does **not** guarantee that existing settings survive. Use Option 2 when you need to retain them.
 
-### PowerShell setup — choose the port once
+### One-time preparation
 
-Save the [current factory binary](WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin?raw=true) in a folder and open PowerShell there. Change **COM6** below to your board's port. Both options reuse `$port` and `$image`.
+Save the [current factory binary](WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin?raw=true) in a folder and open PowerShell there. Install esptool once:
 
 ```powershell
-$image = ".\WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin"
-
-$port = "COM6"
-
 py -m pip install --upgrade esptool
 ```
 
-For subsequent boards, change `$port` if necessary and repeat only your chosen flashing option.
+Each flashing option below is a complete command block. Use **Copy code** on your chosen option and change its single `$port = "COM6"` line to the board's port. The blank lines around it make the editable line easy to find. For subsequent boards, repeat the whole chosen block with the appropriate port; you do not need to repeat the installation command.
 
 Download [flash_wren.py](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Code/WREN%20C5%20Home/WREN%20ESP32-C5%20Home%20Board/flash_wren.py) into the same folder. It provides the keep-settings option and the USB version read-back check for both options.
 
 Check the image against [SHA-256 checksums](SHA256SUMS.txt) before flashing. This command uses Python and does not depend on PowerShell's `Get-FileHash` cmdlet:
 
 ```powershell
+$image = ".\WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin"
 py -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest())" $image
 ```
 
@@ -154,6 +151,10 @@ For the **1.2612.8** factory binary, the expected SHA-256 is:
 Use this for a new board, a clean start or a deliberate factory reset. It removes the saved board configuration, Wi-Fi credentials, API key and Bluetooth bonds. It also erases old application slots and other stored flash data.
 
 ```powershell
+$image = ".\WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin"
+
+$port = "COM6"
+
 py -m esptool --chip esp32c5 --port $port erase-flash
 if ($LASTEXITCODE -eq 0) {
     py -m esptool --chip esp32c5 --port $port --baud 921600 write-flash 0x0 $image
@@ -174,6 +175,10 @@ If the connection is unreliable, retry at **460800 baud**. If the writer cannot 
 For an existing, compatible WREN C5 Home installation:
 
 ```powershell
+$image = ".\WREN-C5-Home-fw-1.2612.8-hw-1.2611.105-factory.bin"
+
+$port = "COM6"
+
 py .\flash_wren.py --port $port --image $image --keep-settings
 ```
 
@@ -197,10 +202,20 @@ Use the PowerShell helper in Option 2 when retaining settings. Writing the merge
 **USB-only power:** the yellow **Alert** indicator is expected to flash when no motor supply is connected. This indicates the low motor-supply voltage; it does not mean the firmware flash failed. USB power is sufficient for startup, USB communication and Bluetooth setup. Connect an in-range motor supply before testing motor movement.
 
 - Both PowerShell options finish with a USB read-back check. A successful check prints **PASS: board reports firmware 1.2612.8; outputs stopped; serial port released.** An unexpected version, missing reply or active output fails the check. It sends only read-only `OTASTAT` and `STATUS` commands and closes the serial port on success or failure.
-- To repeat only that check, run `py .\flash_wren.py --port $port --verify-only`. It does not erase or flash the board.
+- The separate version-check block below repeats only the read-back check. It does not erase or flash the board.
 - Open a serial monitor on the board port at **115200 baud**. Press **RESET** if the monitor missed the startup output.
 - Search in the WREN C5 Home Android app. Select the board by its name or short ID and open **About**. Check that the reported firmware version matches the [download table](#firmware-downloads) entry for the binary you flashed and that the reported hardware version matches the revision marked on your board. Verify that motion reports **Stopped** before reconnecting the loads. If an old Bluetooth bond prevents pairing, forget the WREN device in Android Bluetooth settings and pair again.
 - For Home Assistant, provision Wi-Fi under **Configuration → Wi-Fi setup for Home Assistant**, then add WREN under **Discovered** in Home Assistant.
+
+### Check the running version without flashing
+
+Change the port line below, then copy and run the whole block:
+
+```powershell
+$port = "COM6"
+
+py .\flash_wren.py --port $port --verify-only
+```
 
 ### Example — successful write and firmware read-back
 
