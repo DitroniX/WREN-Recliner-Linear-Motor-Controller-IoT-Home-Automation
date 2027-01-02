@@ -36,7 +36,7 @@ WREN C5 controls one or two compatible low-voltage DC linear actuators in electr
 
 The WREN C5 Home app gives you direct Bluetooth control from a compatible Android phone or tablet. With Home Assistant set up, you can also control WREN from a web browser or the Home Assistant app, and add voice control or compatible assistive controls.
 
-<a href="https://ditronix.net/collections/all?filter.v.price.lte=&amp;product_search=wren"><img align="right" src="Images/wren-c5-recliner-rounded.svg" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="30%"></a>
+<a href="https://ditronix.net/collections/all?filter.v.price.lte=&amp;product_search=wren"><img align="right" src="Images/wren-c5-recliner-rounded.png" alt="Shop the WREN kit. A cheerful wren using a remote in an electric recliner, with a purple WREN C5 controller board in the foreground" width="30%"></a>
 
 **Examples**
 
@@ -173,13 +173,13 @@ Choose controls the person can activate deliberately and make sure they can stop
 
 WREN C5 plugs in line with a compatible electric recliner. Keep using the original wired controls and add phone or voice control through a Home Assistant and ESPHome setup.
 
-![Before and after: a wired recliner control, with WREN C5 added inline for phone and voice control](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-plug-and-play-rounded.svg)
+![Before and after: a wired recliner control, with WREN C5 added inline for phone and voice control](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-plug-and-play-rounded.png)
 
 ### Connect a row of home cinema recliners
 
 For a home cinema, fit one WREN C5 per compatible seat. Link the controllers over RS-485 to bring the row into your automation setup while keeping the original controls at each seat.
 
-![Three home cinema recliners, each with its own WREN C5 controller, linked over RS-485](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-home-cinema-rounded.svg)
+![Three home cinema recliners, each with its own WREN C5 controller, linked over RS-485](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-home-cinema-rounded.png)
 
 ### Add smart control to an electric adjustable bed
 
@@ -189,7 +189,7 @@ On a compatible electric adjustable bed, WREN C5 can add control through Home As
 
 Before connecting, confirm the number and types of low-voltage DC motors, verify that the control interface uses low-voltage DC only, and check the connector and pinout. The bed may use a 5-pin DIN, an 8-pin DIN, or another connector.
 
-![WREN C5 electric bed control with the original handset, Home Assistant, ESPHome, voice control, and a compatibility checklist](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-electric-bed-compatibility-rounded.svg)
+![WREN C5 electric bed control with the original handset, Home Assistant, ESPHome, voice control, and a compatibility checklist](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-electric-bed-compatibility-rounded.png)
 
 ### Automate greenhouse roof vents
 
@@ -201,7 +201,7 @@ Before installation, check that the actuator voltage and current suit the contro
 
 [Linear motor applications and actuator selection](https://ditronix.github.io/projects/wren/Linear-Motors)
 
-![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-greenhouse-ventilation-rounded.svg)
+![A WREN C5 and linear actuator open a greenhouse roof vent, with automatic, phone and voice control](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-greenhouse-ventilation-rounded.png)
 
 ### Adjust solar-panel tilt
 
@@ -213,7 +213,7 @@ Check the actuator voltage, current, stroke and force against the controller and
 
 [Linear motor applications and actuator selection](https://ditronix.github.io/projects/wren/Linear-Motors)
 
-![WREN C5 solar-panel tilting concept with two linear actuators lifting a rigid frame about fixed front hinges](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-solar-panel-tilting-rounded.svg)
+![WREN C5 solar-panel tilting concept with two linear actuators lifting a rigid frame about fixed front hinges](https://raw.githubusercontent.com/DitroniX/WREN-Recliner-Linear-Motor-Controller-IoT-Home-Automation/main/Images/wren-c5-solar-panel-tilting-rounded.png)
 
 
 ## Top Level Features

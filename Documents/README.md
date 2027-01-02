@@ -49,17 +49,17 @@ Hardware reference files, component documents and design graphics available in t
 - [WREN Comparison Diagram](Diagrams/WREN%20Comparison%20Diagram.jpg)
 - [WREN DIN Connections](Diagrams/WREN%20DIN%20Connections.png)
 - [WREN Test Jig with Controller](../Images/WREN%20Test%20Jig%20with%20Controller.jpg)
-- [wren-c5-electric-bed-compatibility-rounded](../Images/wren-c5-electric-bed-compatibility-rounded.svg)
+- 
 - [wren-c5-electric-bed-compatibility](../Images/wren-c5-electric-bed-compatibility.png)
-- [wren-c5-greenhouse-ventilation-rounded](../Images/wren-c5-greenhouse-ventilation-rounded.svg)
+- 
 - [wren-c5-greenhouse-ventilation](../Images/wren-c5-greenhouse-ventilation.png)
-- [wren-c5-home-cinema-rounded](../Images/wren-c5-home-cinema-rounded.svg)
+- 
 - [wren-c5-home-cinema](../Images/wren-c5-home-cinema.png)
-- [wren-c5-plug-and-play-rounded](../Images/wren-c5-plug-and-play-rounded.svg)
+- 
 - [wren-c5-plug-and-play](../Images/wren-c5-plug-and-play.png)
-- [wren-c5-recliner-rounded](../Images/wren-c5-recliner-rounded.svg)
+- 
 - [wren-c5-recliner](../Images/wren-c5-recliner.png)
-- [wren-c5-solar-panel-tilting-rounded](../Images/wren-c5-solar-panel-tilting-rounded.svg)
+- 
 - [wren-c5-solar-panel-tilting](../Images/wren-c5-solar-panel-tilting.png)
 
 ## Repository notes
